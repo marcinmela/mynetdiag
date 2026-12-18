@@ -252,7 +252,7 @@ function summaryLines(t: T, s: Summary): string[] {
  */
 export function copyText(t: T, run: ToolRun, formatDateTime: (ms: number) => string): string {
   const lines = [
-    `MyNetDiag · ${toolName(t, run.request.tool)} · ${subject(run)}`.replace(/ · $/, ''),
+    `Lagtrail · ${toolName(t, run.request.tool)} · ${subject(run)}`.replace(/ · $/, ''),
     `${formatDateTime(run.startedAt)} · ${stateText(t, run.state)}`,
   ];
   if (run.failure) lines.push(failureText(t, run.failure));

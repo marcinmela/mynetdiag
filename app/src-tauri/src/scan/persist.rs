@@ -4,17 +4,17 @@
 //! - `result`: one row per part, in order: `fingerprint`, then each step (`test_id` is the
 //!   step's kind: `series`, `flow_test`, `trace`, `dead_flow_path`, `loss_direction`), then
 //!   `multipath`, then `wifi` for a run over Wi-Fi (S20). The data is the part's own JSON, as in
-//!   `mynetdiag scan --json`.
+//!   `lagtrail scan --json`.
 //! - `finding`: one row per finding, in the diagnosis order; `evidence` is the whole finding.
 //!
 //! Times are stored in milliseconds, so a report read back loses its sub-millisecond digits.
 
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use mynetdiag_core::scan::{ScanOutcome, ScanReport, StepReport};
-use mynetdiag_core::suite::{StepKind, SuiteId};
-use mynetdiag_diagnosis::{Diagnosis, Finding};
-use mynetdiag_store::{FindingRow, FinishedRun, ResultRow, StoredRun};
+use lagtrail_core::scan::{ScanOutcome, ScanReport, StepReport};
+use lagtrail_core::suite::{StepKind, SuiteId};
+use lagtrail_diagnosis::{Diagnosis, Finding};
+use lagtrail_store::{FindingRow, FinishedRun, ResultRow, StoredRun};
 use serde::Serialize;
 
 const FINGERPRINT: &str = "fingerprint";

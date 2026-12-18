@@ -2,9 +2,9 @@
 
 use std::time::Duration;
 
-use mynetdiag_probe::DnsRecordType;
-use mynetdiag_probe::dig::Transport;
-use mynetdiag_probe::http_timing::HttpMethod;
+use lagtrail_probe::DnsRecordType;
+use lagtrail_probe::dig::Transport;
+use lagtrail_probe::http_timing::HttpMethod;
 use serde::{Deserialize, Serialize};
 
 /// The protocol of a traceroute's flow.
@@ -134,7 +134,7 @@ impl ToolRequest {
                 within(*count, PING_COUNT, "count")?;
                 within(*interval_ms, PING_INTERVAL_MS, "interval")?;
                 within(*timeout_ms, PROBE_TIMEOUT_MS, "timeout")?;
-                within(*payload, (0, mynetdiag_probe::MAX_ECHO_PAYLOAD), "payload")
+                within(*payload, (0, lagtrail_probe::MAX_ECHO_PAYLOAD), "payload")
             }
             ToolRequest::Trace {
                 target,
@@ -184,7 +184,7 @@ impl ToolRequest {
             ToolRequest::Http {
                 url, timeout_ms, ..
             } => {
-                if mynetdiag_probe::http_timing::parse_url(&normalize_url(url)).is_none() {
+                if lagtrail_probe::http_timing::parse_url(&normalize_url(url)).is_none() {
                     return Err(Invalid("url"));
                 }
                 within(*timeout_ms, HTTP_TIMEOUT_MS, "timeout")

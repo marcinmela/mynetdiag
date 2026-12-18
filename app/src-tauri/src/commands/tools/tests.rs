@@ -6,10 +6,10 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime};
 
-use mynetdiag_probe::dig::Transport;
-use mynetdiag_probe::http_timing::HttpMethod;
-use mynetdiag_probe::trace::HopVerdict;
-use mynetdiag_probe::{
+use lagtrail_probe::dig::Transport;
+use lagtrail_probe::http_timing::HttpMethod;
+use lagtrail_probe::trace::HopVerdict;
+use lagtrail_probe::{
     Attribution, CancellationToken, DnsAnswer, ErrorCode, IcmpReport, ProbeKind, ProbeResult,
     ProbeRunner, ProbeSpec, ProbeStatus, Reply, SkipReason,
 };
@@ -73,7 +73,7 @@ fn txt(name: &str) -> Vec<String> {
     let public: IpAddr = "203.0.113.7".parse().unwrap();
     if name == "whoami.cloudflare" {
         vec![public.to_string()]
-    } else if name == mynetdiag_core::fingerprint::cymru_origin_name(public) {
+    } else if name == lagtrail_core::fingerprint::cymru_origin_name(public) {
         vec!["64496 | 203.0.113.0/24 | ZZ | ripencc | 2001-01-01".into()]
     } else if name == "AS64496.asn.cymru.com" {
         vec!["64496 | ZZ | ripencc | 2001-01-01 | EXAMPLENET - ExampleNet, ZZ".into()]
@@ -312,7 +312,7 @@ fn dns_servers_may_name_a_port() {
 
 #[test]
 fn ptr_queries_of_an_address_ask_its_reverse_name() {
-    use mynetdiag_probe::DnsRecordType;
+    use lagtrail_probe::DnsRecordType;
     let name = probes::query_name("192.0.2.1", DnsRecordType::Ptr);
     let reversed = name
         .strip_suffix(".in-addr.arpa")
@@ -554,7 +554,7 @@ fn tcp_dns_and_http_tools_run_on_the_engine_against_loopback() {
         server: format!("127.0.0.1:{dns_port}"),
         protocol: Transport::Tcp,
         name: "nonexistent.example".into(),
-        record_type: mynetdiag_probe::DnsRecordType::A,
+        record_type: lagtrail_probe::DnsRecordType::A,
         timeout_ms: 2000,
         tls_name: None,
         doh_path: None,

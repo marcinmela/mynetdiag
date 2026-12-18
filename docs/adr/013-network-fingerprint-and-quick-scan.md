@@ -7,7 +7,7 @@
 
 ## Context
 
-S08 turns the measurements of S05–S07 into something a person can run: `mynetdiag scan`. It needs
+S08 turns the measurements of S05–S07 into something a person can run: `lagtrail scan`. It needs
 four things:
 
 - a network fingerprint (DESIGN §9.1): gateway and MAC, DHCP, DNS, first public hop, public
@@ -22,13 +22,13 @@ The scan reports measurements and statuses only. Findings and evidence levels be
 
 ### 1. Where the code lives
 
-The fingerprint, the suites and the runner are in `mynetdiag-core`, in the modules `fingerprint`,
+The fingerprint, the suites and the runner are in `lagtrail-core`, in the modules `fingerprint`,
 `suite` and `scan`. The CLI only renders.
 
-PLAN.md §3 listed the fingerprint under `mynetdiag-diagnosis` (now updated). It did not go there: the
-fingerprint is measured, so it needs `mynetdiag-platform` (the snapshot, DHCP) and
-`mynetdiag-probe` (the lookups, the traceroute). The diagnosis is better kept as pure rules over
-results. S10 depends on `mynetdiag-core` and reads its types.
+PLAN.md §3 listed the fingerprint under `lagtrail-diagnosis` (now updated). It did not go there: the
+fingerprint is measured, so it needs `lagtrail-platform` (the snapshot, DHCP) and
+`lagtrail-probe` (the lookups, the traceroute). The diagnosis is better kept as pure rules over
+results. S10 depends on `lagtrail-core` and reads its types.
 
 The runner is generic over `ProbeRunner` (ADR 011) and over a small `ScanEnv` trait, which gives
 the local fingerprint and a receive counter. `SystemEnv` is the real computer. The unit tests run
@@ -60,7 +60,7 @@ the computer its own address.
   "what is my IP" services and RIPEstat, which need an HTTP probe (S21) and another party.
 
 **Disclosure and opting out (DESIGN §15).** The Cymru query necessarily contains the public
-address. The usage text of `mynetdiag scan` names both services. The lookups are on by default,
+address. The usage text of `lagtrail scan` names both services. The lookups are on by default,
 and `--no-public-lookup` turns them off (the maintainer's decision on PR 15). With it, nothing is
 sent to Cloudflare's `whoami` or to Team Cymru, and the address and the AS are reported as
 `disabled`, a status of their own, not "unknown" or a failure. The first public hop still comes
@@ -176,7 +176,7 @@ message id would be printed.
 
 ### 7. The command
 
-`mynetdiag scan [--json] [--no-lan-check] [--no-public-lookup]`.
+`lagtrail scan [--json] [--no-lan-check] [--no-public-lookup]`.
 
 - **Output.** Progress goes to standard error, one line per stage. The report goes to standard
   output.
@@ -194,7 +194,7 @@ message id would be printed.
 
 ## Results
 
-`mynetdiag scan` on the maintainer's Mac (macOS 27, Ethernet), run from this app's shell
+`lagtrail scan` on the maintainer's Mac (macOS 27, Ethernet), run from this app's shell
 (2026-12-13). Only statuses and counts are recorded here.
 
 - **Runs:** four. One `--json`, one text in Polish (the system language), one text with
@@ -217,7 +217,7 @@ message id would be printed.
 
 **A network change during a real scan** (the second acceptance criterion; the maintainer,
 2026-12-13). With the cable as the default route and Wi-Fi connected, the maintainer unplugged
-the cable during stage 1 of `mynetdiag scan`. The scan stopped there and showed no measurements.
+the cable during stage 1 of `lagtrail scan`. The scan stopped there and showed no measurements.
 Its last line was "The scan was stopped because the network changed. The connection moved from
 en… (Ethernet) to en… (Wi-Fi). …", and the exit status was 3. This exercised the whole path: the
 watcher, the bridge thread and the run.
@@ -250,7 +250,7 @@ Unit tests on the fake network (paused clock, no packets):
 - **S10** reads `ScanReport`: `FlowTestReport`, `PathTrace`, `DeadFlowPath`, `RxMeasurement`,
   `LossDirection` and the series summaries. It turns them into findings and adds them to the
   output. The fixture from the original session can be written as a hand-made `ScanReport`.
-- **S11/S13** call `mynetdiag_core::scan::run` with the app's own change source and progress
+- **S11/S13** call `lagtrail_core::scan::run` with the app's own change source and progress
   callback.
 - **S15:**
   - recognizes networks by their fingerprint (a stable network id is not defined yet);

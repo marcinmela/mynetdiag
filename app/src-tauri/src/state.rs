@@ -6,9 +6,9 @@
 use std::path::Path;
 use std::sync::{Arc, Mutex};
 
-use mynetdiag_core::scan::ScanOptions;
-use mynetdiag_i18n::{Localizer, negotiate};
-use mynetdiag_store::RunId;
+use lagtrail_core::scan::ScanOptions;
+use lagtrail_i18n::{Localizer, negotiate};
+use lagtrail_store::RunId;
 
 use crate::commands::i18n::builtin;
 use crate::db::Db;
@@ -69,7 +69,7 @@ impl AppState {
     }
 
     /// Starts the suite `id` (the Quick scan or the Full diagnostics, S21).
-    pub fn start_suite(&self, id: mynetdiag_core::suite::SuiteId) -> Result<RunId, StartError> {
+    pub fn start_suite(&self, id: lagtrail_core::suite::SuiteId) -> Result<RunId, StartError> {
         self.scans
             .start_suite(&self.engine, ScanOptions::default(), id)
     }

@@ -23,7 +23,7 @@ ADR 006's limits; sleep shows up as a gap, not as loss.
 
 ### 1. One scheduler loop on the engine thread
 
-`mynetdiag_core::monitor::scheduler::run` is one task on the engine's `LocalSet` (ADR 015): it
+`lagtrail_core::monitor::scheduler::run` is one task on the engine's `LocalSet` (ADR 015): it
 sleeps until the next run is due, starts the due runs as local tasks on the app's one prober, and
 hands their results to a sink. Commands talk to it through a channel (`Control`: upsert, remove,
 pause, network changed, run now) and read a shared `SchedulerStatus`.
@@ -79,7 +79,7 @@ address or a host name (resolved by the system before each run).
 
 The longest interval is 24 hours. Wi-Fi (S20), bufferbloat and speed (S22) are not in S15.
 
-- **HTTP(S)** uses S14's `mynetdiag_probe::http_timing` (ADR 018): one GET, redirects not
+- **HTTP(S)** uses S14's `lagtrail_probe::http_timing` (ADR 018): one GET, redirects not
   followed (a 3xx is an answer), the body read up to 256 KiB, with the dns/connect/tls/first
   byte/body breakdown. It verifies certificates with the **system's trust store**
   (`rustls-platform-verifier`), so a network whose intercepting proxy the system trusts does not
@@ -90,7 +90,7 @@ The longest interval is 24 hours. Wi-Fi (S20), bufferbloat and speed (S22) are n
   - _Rejected:_ S15's own client (rustls with Mozilla's roots, written in parallel with S14's).
     Two HTTP clients with two trust stores would answer the same URL differently; the maintainer
     kept S14's.
-- **NTP** is a new probe, `mynetdiag_probe::ntp`: one SNTP request whose answer must echo our
+- **NTP** is a new probe, `lagtrail_probe::ntp`: one SNTP request whose answer must echo our
   transmit time; offset `((T2 − T1) + (T3 − T4)) / 2`, round trip on the monotonic clock minus the
   server's processing time. A kiss-o'-death answer is an error.
 - NTP and HTTP use their own sockets and take one packet from the prober's budget, like every
@@ -112,7 +112,7 @@ While measurements are paused, nothing is written per monitor; one row in `gap` 
 - **A network path change** (`Change::affects_path`, ADR 010): runs in flight are cancelled and
   discarded; measurements resume 5 s after the last change, once the network is identified again,
   with the new `network_id`. Public-IP monitors run again at once (DESIGN §10.1).
-- **A metered connection** (`mynetdiag_platform::local::metered`): macOS Network.framework's path
+- **A metered connection** (`lagtrail_platform::local::metered`): macOS Network.framework's path
   monitor (`nw_path_is_expensive` or `nw_path_is_constrained`, i.e. a phone hotspot or Low Data
   Mode); Windows' connection cost (fixed or variable, roaming, over the limit); Linux
   NetworkManager's `GENERAL.METERED`. Unknown counts as not metered. Checked with every
@@ -187,13 +187,13 @@ the other's rows. Nothing is sent to identify a network.
   that comes and goes would flip the key and duplicate rows (S12's review).
 - Limit: two homes with the same router address and nothing else known look the same. S20 adds
   the SSID and BSSID.
-- The rule is S12's `mynetdiag_core::network` (`best_match`, `merge`); `monitor::identity`
+- The rule is S12's `lagtrail_core::network` (`best_match`, `merge`); `monitor::identity`
   applies it to the stored rows. S12's `add_network` sets `last_seen` too.
 
 ### 8. App Nap
 
 While at least one monitor is enabled, the engine thread holds
-`mynetdiag_platform::activity::Activity` without `NSActivityLatencyCritical` (ADR 006, decision 4;
+`lagtrail_platform::activity::Activity` without `NSActivityLatencyCritical` (ADR 006, decision 4;
 that option waits for the battery run).
 
 ### 9. Commands
@@ -209,10 +209,10 @@ needs them (ADR 015: everything is readable through a command).
 
 ADR 015 deferred the single-instance guard; with monitors in the background a second process on the
 same database would send every probe twice. At startup, before the database is opened, the app takes
-an exclusive lock on `mynetdiag.lock` next to it (`File::try_lock`). A second process that finds it
+an exclusive lock on `lagtrail.lock` next to it (`File::try_lock`). A second process that finds it
 held exits. The OS releases the lock when the process ends, even after a crash.
 
-- The lock follows `MYNETDIAG_DATA_DIR`, so development builds of parallel sessions with their own
+- The lock follows `LAGTRAIL_DATA_DIR`, so development builds of parallel sessions with their own
   folders do not block each other.
 - The S04 spike modes (`--spike=…`) start several instances on purpose; they skip the lock and run
   no monitors.
@@ -250,10 +250,10 @@ pasted into a pull request.
 
 Automated (all synthetic):
 
-- `mynetdiag-store`: monitors, samples, gaps, networks; quantiles and buckets (stalled ticks out
+- `lagtrail-store`: monitors, samples, gaps, networks; quantiles and buckets (stalled ticks out
   of the percentiles); aggregation of every level and late samples; retention that waits for the
   aggregates; the resolution rules of ADR 006; series with the live tail.
-- `mynetdiag-core`: configuration parsing, limits and the budget; the schedule (stagger, skip,
+- `lagtrail-core`: configuration parsing, limits and the budget; the schedule (stagger, skip,
   half-interval rule, budget deferral, extra runs); and the loop on `tokio`'s paused clock with a
   simulated wall clock:
   - **a simulated day** of the soak set on a real database file, with a two-hour sleep in the
@@ -266,9 +266,9 @@ Automated (all synthetic):
   - a 2.5 s stall: one run flagged as stalled, no burst, not taken for a sleep;
   - metered, offline and the user's pause as gaps, in order;
   - a monitor removed during a run writes nothing.
-- `mynetdiag-probe`: NTP on loopback (offset, timeout). Core: an HTTP result maps to a sample
+- `lagtrail-probe`: NTP on loopback (offset, timeout). Core: an HTTP result maps to a sample
   (expected code, timeouts, errors with their phase).
-- `mynetdiag-platform`: the metered reader answers on macOS within 2 s.
+- `lagtrail-platform`: the metered reader answers on macOS within 2 s.
 - App: commands' logic (defaults, refusals, the budget, enabling, deleting, the binary series,
   the soak set) and the instance lock.
 
@@ -287,7 +287,7 @@ needs the user's Mac for a day; the S15 PR did not wait for it.
 ### Result (2026-12-13 22:15 to 2026-12-14 22:43)
 
 macOS 27 on a laptop on AC power, a debug bundle built from the S15 merge, started as below and
-left in the tray with the window closed. Another MyNetDiag build ran on its own data folder for
+left in the tray with the window closed. Another Lagtrail build ran on its own data folder for
 part of the day. The Mac slept on its own overnight and in the evening, and was in use in between.
 
 ```text
@@ -346,13 +346,13 @@ Not verified live: a metered connection (a phone hotspot or Low Data Mode).
 ```bash
 npm ci
 APPLE_SIGNING_IDENTITY=- npm run tauri -- build --debug --bundles app
-rm -rf ~/MyNetDiag-soak.app && cp -R target/debug/bundle/macos/MyNetDiag.app ~/MyNetDiag-soak.app
+rm -rf ~/Lagtrail-soak.app && cp -R target/debug/bundle/macos/Lagtrail.app ~/Lagtrail-soak.app
 ```
 
-**Start** (quit other MyNetDiag instances first; the soak run gets its own database folder):
+**Start** (quit other Lagtrail instances first; the soak run gets its own database folder):
 
 ```bash
-open -n --env MYNETDIAG_DATA_DIR="$HOME/MyNetDiag-soak" ~/MyNetDiag-soak.app --args --monitors-soak
+open -n --env LAGTRAIL_DATA_DIR="$HOME/Lagtrail-soak" ~/Lagtrail-soak.app --args --monitors-soak
 ```
 
 Leave it running for 24 hours on AC power, with the window closed (the app stays in the tray).
@@ -361,7 +361,7 @@ At least once, put the Mac to sleep (close the lid) for half an hour or more.
 **Check** (any time; counts only, safe to paste):
 
 ```bash
-python3 tools/monitors-soak/check.py "$HOME/MyNetDiag-soak"
+python3 tools/monitors-soak/check.py "$HOME/Lagtrail-soak"
 ```
 
 Then quit the app from the tray. Expected: `PASS`, below 10 MiB per 24 h, a `sleep` gap per sleep,

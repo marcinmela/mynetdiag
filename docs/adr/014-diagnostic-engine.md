@@ -10,7 +10,7 @@
 S05–S08 measure; nothing yet concludes. S10 turns a `ScanReport` (ADR 013) into findings with
 an evidence level (DESIGN §8.3), the path segments they blame or clear (§8.1), the evidence behind
 each one ("Why do we think so?") and what to do next. It applies the §8.4 safeguards against
-false alarms and the §8.2 decision tree without experiments, and `mynetdiag scan` prints the
+false alarms and the §8.2 decision tree without experiments, and `lagtrail scan` prints the
 findings (milestone M1).
 
 PLAN.md leaves the rule format open ("YAML or a DSL in Rust") and asks for a hand-written
@@ -19,7 +19,7 @@ findings.
 
 ## Decisions
 
-### 1. Two pure layers in `mynetdiag-diagnosis`
+### 1. Two pure layers in `lagtrail-diagnosis`
 
 `diagnose(&ScanReport) -> Diagnosis`, with no I/O and no text:
 
@@ -34,8 +34,8 @@ Rules for future suites need only new facts.
 - **A fact that was not measured is absent, never zero.** Every numeric condition is false on a
   missing fact, so a skipped step (the Local Network permission, no dead flows, a time limit) is
   never evidence (DESIGN §5.3). A unit test checks that empty facts produce no finding.
-- The crate depends on `mynetdiag-core` (the report), `mynetdiag-probe` and
-  `mynetdiag-platform` (the types in the report) and `serde`. Nothing new in `Cargo.lock` besides
+- The crate depends on `lagtrail-core` (the report), `lagtrail-probe` and
+  `lagtrail-platform` (the types in the report) and `serde`. Nothing new in `Cargo.lock` besides
   the workspace's own crates.
 
 ### 2. The rule format: a Rust DSL
@@ -187,7 +187,7 @@ destination" sooner than the ICMP sweep to the same address.
   - every message exists in English and Polish;
   - every finding's texts use only facts that each of its rules guarantees.
 
-### 8. `mynetdiag scan`
+### 8. `lagtrail scan`
 
 - **Text.** After the measurements comes a "Diagnosis" section. The main finding is first, then
   the other problems and locations, then warnings, then notes. Each problem and location shows:
@@ -220,7 +220,7 @@ destination" sooner than the ICMP sweep to the same address.
 - **Generated, not typed.** `fixture::original_session()` describes the run in a few lines and
   builds it with S07's own analysis functions (flow statistics, hop classification, path
   comparison, the counter verdict), so the fixture is consistent with the engine. The JSON is
-  its output (`cargo run -p mynetdiag-diagnosis --example original_session`). A test compares
+  its output (`cargo run -p lagtrail-diagnosis --example original_session`). A test compares
   the two as text, because serde_json's default float parsing may be one unit off.
 - **No real data.** Only documentation addresses (RFC 5737), the synthetic LAN, an RFC 7042 MAC,
   AS64500 and "ExampleNet" appear. A test checks every IPv4 address in it. The targets are
@@ -312,7 +312,7 @@ Ubuntu 24.04 container under Colima, with kernel 6.8 and nftables 1.0.9. The dia
   - The TCP flow group showed no loss, because TCP retransmits a lost SYN within the 2 s
     timeout.
 
-**A real connection.** One `mynetdiag scan` on the maintainer's Mac (macOS 27, Ethernet, 23 s)
+**A real connection.** One `lagtrail scan` on the maintainer's Mac (macOS 27, Ethernet, 23 s)
 gave:
 
 - `local_network_blocked` (the CLI inherits the terminal's permission, ADR 010);

@@ -1,17 +1,17 @@
 //! Monitors in the app (S15, ADR 019): the scheduler on the engine thread, the database writer,
 //! network changes, the App Nap activity, and what the commands of `commands/monitors.rs` do.
 //!
-//! - **Scheduler:** `mynetdiag_core::monitor::scheduler::run` as one job on the engine (ADR 015),
+//! - **Scheduler:** `lagtrail_core::monitor::scheduler::run` as one job on the engine (ADR 015),
 //!   with the app's prober ([`ProbeExecutor`]). Commands talk to it through a channel
 //!   ([`Control`]) and read its [`SchedulerStatus`].
 //! - **Writer:** one thread owns writing: it takes the loop's [`Record`]s, writes them in
 //!   batches (one lock of the database per second at most), and aggregates and applies
 //!   retention once a minute. SQLite never runs on the engine thread, so a slow disk cannot delay
 //!   a probe.
-//! - **Network changes:** the platform watcher (`mynetdiag_core::changes`), path changes only
+//! - **Network changes:** the platform watcher (`lagtrail_core::changes`), path changes only
 //!   (ADR 010).
 //! - **App Nap:** while at least one monitor is enabled, the engine thread holds
-//!   `mynetdiag_platform::activity::Activity` (ADR 006, decision 4).
+//!   `lagtrail_platform::activity::Activity` (ADR 006, decision 4).
 
 pub mod alert_rules;
 pub mod notify;
@@ -25,16 +25,16 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use mynetdiag_core::monitor::alerts::{self, AlertNotice};
-use mynetdiag_core::monitor::config::{ConfigError, check_budget, packets_per_second};
-use mynetdiag_core::monitor::exec::ProbeExecutor;
-use mynetdiag_core::monitor::scheduler::{self, StoreWriter, record_downtime};
-use mynetdiag_core::monitor::{
+use lagtrail_core::monitor::alerts::{self, AlertNotice};
+use lagtrail_core::monitor::config::{ConfigError, check_budget, packets_per_second};
+use lagtrail_core::monitor::exec::ProbeExecutor;
+use lagtrail_core::monitor::scheduler::{self, StoreWriter, record_downtime};
+use lagtrail_core::monitor::{
     Control, Environment, Monitor, MonitorConfig, NetworkContext, Record, SchedulerStatus,
     SharedStatus, Sink, identity,
 };
-use mynetdiag_core::scan::{ScanEnv, SystemEnv};
-use mynetdiag_store::{
+use lagtrail_core::scan::{ScanEnv, SystemEnv};
+use lagtrail_store::{
     GapRow, MonitorId, MonitorRow, NewMonitor, Retention, SampleRow, StoreCounts,
 };
 use serde::{Deserialize, Serialize};
@@ -506,7 +506,7 @@ impl Monitors {
         Ok(MonitorsStatus {
             scheduler,
             packets_per_second: pps,
-            budget_packets_per_second: mynetdiag_core::monitor::BUDGET_PACKETS_PER_SECOND,
+            budget_packets_per_second: lagtrail_core::monitor::BUDGET_PACKETS_PER_SECOND,
             storage: counts.into(),
             synthetic: self.is_synthetic(),
         })
@@ -680,7 +680,7 @@ impl Monitors {
                 .ok_or_else(|| CommandError::with_detail("monitor-invalid", "resolution"))?,
             None => {
                 let per_run = parse(&row).map_or(1, |m| m.config.samples_per_run());
-                mynetdiag_store::choose_resolution(
+                lagtrail_store::choose_resolution(
                     row.interval_ms,
                     per_run,
                     from,
@@ -698,7 +698,7 @@ impl Monitors {
         if !self.db.lock().monitors().map_err(storage)?.is_empty() {
             return Ok(());
         }
-        for (name, json) in mynetdiag_core::monitor::soak_set() {
+        for (name, json) in lagtrail_core::monitor::soak_set() {
             self.create(&MonitorInput {
                 name: name.into(),
                 interval_ms: None,
@@ -737,7 +737,7 @@ impl Environment for AppEnv {
 pub(crate) fn identify(db: &Db) -> NetworkContext {
     let local = SystemEnv.local_fingerprint(false);
     let primary = local.interface.as_ref().map(|i| i.name.clone());
-    let metered = mynetdiag_platform::local::metered::read(primary.as_deref()).unwrap_or(false);
+    let metered = lagtrail_platform::local::metered::read(primary.as_deref()).unwrap_or(false);
     let network_id = identity::resolve(&db.lock(), &local, now_ms())
         .map_err(|e| eprintln!("monitors: network: {e}"))
         .ok()
@@ -807,7 +807,7 @@ fn start_writer(db: Arc<Db>, on_alerts: AlertHook) -> ChannelSink {
 
 /// Forwards path changes (ADR 010) to the scheduler. Runs as long as the app.
 async fn forward_changes(control: UnboundedSender<Control>) {
-    let (bridge, mut changes) = match mynetdiag_core::changes::watch() {
+    let (bridge, mut changes) = match lagtrail_core::changes::watch() {
         Ok(w) => w,
         Err(e) => {
             eprintln!("monitors: network changes: {e}");
@@ -830,8 +830,8 @@ async fn hold_activity(status: SharedStatus) {
         let monitors = status.lock().map(|s| s.monitors).unwrap_or(0);
         match (monitors > 0, activity.is_some()) {
             (true, false) => {
-                activity = Some(mynetdiag_platform::activity::Activity::begin(
-                    "MyNetDiag monitors",
+                activity = Some(lagtrail_platform::activity::Activity::begin(
+                    "Lagtrail monitors",
                     false,
                 ));
             }

@@ -9,20 +9,20 @@
 //! - `reports_import` opens a bundle the user picks, read-only and in memory: it is shown, never
 //!   written to the database.
 //!
-//! Everything is built in `mynetdiag-report`; this module only loads runs and talks to the
+//! Everything is built in `lagtrail-report`; this module only loads runs and talks to the
 //! dialogs.
 
 use std::path::PathBuf;
 use std::time::SystemTime;
 
-use mynetdiag_diagnosis::experiments::Change;
-use mynetdiag_diagnosis::fixture;
-use mynetdiag_i18n::{Catalog, TRANSLATIONS_DIR_NAME};
-use mynetdiag_report::bundle::{self, Imported, MAX_BUNDLE_BYTES};
-use mynetdiag_report::{
+use lagtrail_diagnosis::experiments::Change;
+use lagtrail_diagnosis::fixture;
+use lagtrail_i18n::{Catalog, TRANSLATIONS_DIR_NAME};
+use lagtrail_report::bundle::{self, Imported, MAX_BUNDLE_BYTES};
+use lagtrail_report::{
     AnonymizeOptions, Document, Report, ReportOptions, Source, SourceRun, build, render,
 };
-use mynetdiag_store::{ExperimentId, RunId};
+use lagtrail_store::{ExperimentId, RunId};
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Manager, Runtime};
 use tauri_plugin_dialog::DialogExt;
@@ -90,8 +90,8 @@ impl SaveFormat {
 
     fn stem(self) -> &'static str {
         match self {
-            SaveFormat::Bundle => "mynetdiag-evidence",
-            _ => "mynetdiag-report",
+            SaveFormat::Bundle => "lagtrail-evidence",
+            _ => "lagtrail-report",
         }
     }
 }
@@ -198,7 +198,7 @@ pub async fn reports_preview(app: AppHandle, request: ReportRequest) -> CommandR
 
 fn file_bytes(report: &Report, format: SaveFormat) -> CommandResult<Vec<u8>> {
     Ok(match format {
-        SaveFormat::Pdf => mynetdiag_report::pdf::pdf(&report.document)
+        SaveFormat::Pdf => lagtrail_report::pdf::pdf(&report.document)
             .map_err(|e| CommandError::with_detail("reports-pdf-failed", e))?,
         SaveFormat::Html => render::html(&report.document).into_bytes(),
         SaveFormat::Markdown => render::markdown(&report.document).into_bytes(),
@@ -206,9 +206,9 @@ fn file_bytes(report: &Report, format: SaveFormat) -> CommandResult<Vec<u8>> {
     })
 }
 
-/// The file name offered in the save dialog: `mynetdiag-report-2026-12-15.pdf`.
+/// The file name offered in the save dialog: `lagtrail-report-2026-12-15.pdf`.
 fn default_name(format: SaveFormat, report: &Report, offset: i32) -> String {
-    let date = mynetdiag_report::time::date(report.document.generated, offset);
+    let date = lagtrail_report::time::date(report.document.generated, offset);
     format!("{}-{date}.{}", format.stem(), format.extension())
 }
 
@@ -330,7 +330,7 @@ mod tests {
         }
         assert_eq!(
             default_name(SaveFormat::Bundle, &report, 60),
-            "mynetdiag-evidence-2026-12-15.zip"
+            "lagtrail-evidence-2026-12-15.zip"
         );
     }
 
@@ -346,7 +346,7 @@ mod tests {
             app_version: APP_VERSION.into(),
         };
         let report = build(&source, &options, builtin());
-        let dir = std::env::temp_dir().join(format!("mynetdiag-reports-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("lagtrail-reports-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let good = dir.join("good.zip");
         std::fs::write(&good, bundle::write(&report, APP_VERSION)).unwrap();
@@ -363,7 +363,7 @@ mod tests {
 
     /// The UI tests render an imported bundle from this file: it pins the Rust ↔ TypeScript
     /// contract. Regenerate with
-    /// `UPDATE_DEMO_BUNDLE=1 cargo test -p mynetdiag-app reports_demo_bundle_json`, then
+    /// `UPDATE_DEMO_BUNDLE=1 cargo test -p lagtrail-app reports_demo_bundle_json`, then
     /// `npm run format`.
     #[test]
     fn reports_demo_bundle_json_matches_the_committed_file() {
@@ -391,7 +391,7 @@ mod tests {
         let committed: serde_json::Value = serde_json::from_str(&committed).unwrap_or_default();
         assert!(
             committed == value,
-            "regenerate: UPDATE_DEMO_BUNDLE=1 cargo test -p mynetdiag-app reports_demo_bundle_json"
+            "regenerate: UPDATE_DEMO_BUNDLE=1 cargo test -p lagtrail-app reports_demo_bundle_json"
         );
     }
 }

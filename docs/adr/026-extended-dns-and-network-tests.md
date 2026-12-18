@@ -28,7 +28,7 @@ it had DNS over UDP only, no TLS and no QUIC.
 
 ### 2. DNS over TLS, HTTPS and QUIC in `dig`, on the crate's one TLS stack
 
-`mynetdiag_probe::dig` (S14) gains three transports. It keeps its contract: one packet from the
+`lagtrail_probe::dig` (S14) gains three transports. It keeps its contract: one packet from the
 prober's budget, one hard time limit for the whole exchange, cancellable at once.
 
 | Transport | How                                                                                                   |
@@ -75,7 +75,7 @@ Supported`. HTTP/2 would need `h2`, which is not in the tree. The scan therefore
   A version-negotiation probe instead of a real DoQ query: it would prove that something speaks
   QUIC on port 853, not that it answers DNS, so it would not be E2.
 
-### 3. The DNS tests: `mynetdiag_probe::dns_checks`
+### 3. The DNS tests: `lagtrail_probe::dns_checks`
 
 A generic module over `ProbeRunner`, like `flow` and `trace`. For each server, the tests run one
 after another, so their timings do not disturb each other; servers run at the same time.
@@ -127,11 +127,11 @@ lab expectations (ADR 014).
   1.1.1.1 on 2026-12-17), so they cannot show rewriting. Comcast's long-lived test domain
   `dnssec-failed.org` for E7; the root's `DNSKEY` (about 1.1 kB with signatures) for E8.
 - **Etiquette and disclosure (DESIGN §15).** Nothing is scanned; each server gets about 30
-  queries. `mynetdiag scan --full` names the extra parties in its usage text. With the public
+  queries. `lagtrail scan --full` names the extra parties in its usage text. With the public
   lookups off (ADR 013's opt-out), the suite drops E5's `whoami.cloudflare` question
   (`DnsCheckTargets::without_identity`); the app does this when it builds the suite.
 - **Where to start it:** a "Run full diagnostics" button in the Diagnostics tab's scan panel
-  (`scan_start` takes an optional `suite`), and `mynetdiag scan --full`. Overview's "Run
+  (`scan_start` takes an optional `suite`), and `lagtrail scan --full`. Overview's "Run
   diagnostics" still starts the Quick scan, and so do the tray, the alerts and the experiments.
 
 ### 5. Diagnosis: facts, findings, rules
@@ -194,7 +194,7 @@ test checks this). All findings belong to the DNS stage.
   still succeed). The resolver (192.0.2.53), which the computer uses, gains TCP 53 and keeps its
   accept-and-close 443 for the Quick scan.
 - **DoQ needs a Rust server.** Python's standard library has no QUIC. `lab-doq`, a binary of
-  `mynetdiag-lab`, accepts DoQ and forwards each query over TCP to the DNS server on the same
+  `lagtrail-lab`, accepts DoQ and forwards each query over TCP to the DNS server on the same
   address, so the zone stays in one place. `Lab::start` finds it next to the test binary and
   passes `lab.sh up --doq`. `lab-dig` runs `dig` queries on the computer (`Lab::dig`).
 - **The DNS server models what the tests look at:** EDNS buffer sizes and truncation (TC), the AD
@@ -241,13 +241,13 @@ earlier lab tests.
 | `dnssec-off`               | 14 s | note `dnssec_not_validated`, `no_problem_found`                           |
 | `dns-fragments`            | 16 s | `dns_large_answers_lost` strong                                           |
 
-**On a real network** (one `mynetdiag scan --full`, 2026-12-17): it completed with no DNS
+**On a real network** (one `lagtrail scan --full`, 2026-12-17): it completed with no DNS
 finding. It showed one thing the lab could not: random labels under `example.com` and
 `example.net` get NOERROR without records from 1.1.1.1, not NXDOMAIN, so they cannot show
 rewriting. E6 now uses `.invalid` and `.com` names (§4). Measurements of that network stay out of
 the repository (ADR 007).
 
-**Size** (release build of `mynetdiag`, the CLI, macOS arm64, LTO): 2.9 MB on `main`, 5.2 MB
+**Size** (release build of `lagtrail`, the CLI, macOS arm64, LTO): 2.9 MB on `main`, 5.2 MB
 with S21. DoQ (`quinn`) accounts for 0.6 MB, measured by building once with the DoQ call stubbed
 out. The other 1.6 MB are rustls, the platform verifier and hyper, which the CLI did not use
 before `--full` and which the app has shipped since S14.
@@ -256,7 +256,7 @@ before `--full` and which the app has shipped since S14.
 
 Added in the second pull request (S21 part 2, 2026-12-17). Decisions 1–7 still hold.
 
-### 8. The network tests: `mynetdiag_probe::net_checks`
+### 8. The network tests: `lagtrail_probe::net_checks`
 
 One more step, `NetChecks`, in the Full diagnostics' last stage, next to the DNS tests (time
 limit 45 s; they run at the same time). Like `dns_checks` it is generic over `ProbeRunner`:
@@ -376,7 +376,7 @@ tests pass, of which 8 in `tests/network.rs` and 9 new Full-diagnostics cases in
 | F6, F7 | `port-block --tcp 853 --udp 443`          | QUIC no answer, TCP 853 filtered                                                                            | notes `quic_blocked`, `ports_blocked`, no problem                 |
 | G4     | `captive-portal`                          | the connectivity check gets the login page                                                                  | `captive_portal` (certain, main finding) and `traffic_restricted` |
 
-**On a real network** (one `mynetdiag scan --full` from the CLI, 2026-12-17): no finding of part 2.
+**On a real network** (one `lagtrail scan --full` from the CLI, 2026-12-17): no finding of part 2.
 The three HTTPS sites, the large download (over 32 KiB), the connectivity check, both QUIC
 handshakes and every port worked. C5, C7 and D9 rest on the lab: the unsigned CLI has no Local
 Network permission, so it does not ask the gateway (by design). The card's layout is covered by the

@@ -46,7 +46,7 @@ export function useRun(id: RunId | null) {
   });
 }
 
-/** `mynetdiag_core::suite::SuiteId`: the Quick scan, or the Full diagnostics (S21). */
+/** `lagtrail_core::suite::SuiteId`: the Quick scan, or the Full diagnostics (S21). */
 export type SuiteId = 'quick_scan' | 'full_diagnostics';
 
 export function useStartScan() {

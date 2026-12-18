@@ -1,39 +1,39 @@
 {
   "version": "1.3.0-beta.1",
-  "notes": "https://github.com/example/mynetdiag/releases/tag/v1.3.0-beta.1",
+  "notes": "https://github.com/example/lagtrail/releases/tag/v1.3.0-beta.1",
   "pub_date": "2026-12-18T10:00:00Z",
   "platforms": {
     "darwin-aarch64": {
       "signature": "c2lnLW1hYw==",
-      "url": "https://github.com/example/mynetdiag/releases/download/v1.3.0-beta.1/MyNetDiag_1.3.0-beta.1_universal.app.tar.gz"
+      "url": "https://github.com/example/lagtrail/releases/download/v1.3.0-beta.1/Lagtrail_1.3.0-beta.1_universal.app.tar.gz"
     },
     "darwin-aarch64-app": {
       "signature": "c2lnLW1hYw==",
-      "url": "https://github.com/example/mynetdiag/releases/download/v1.3.0-beta.1/MyNetDiag_1.3.0-beta.1_universal.app.tar.gz"
+      "url": "https://github.com/example/lagtrail/releases/download/v1.3.0-beta.1/Lagtrail_1.3.0-beta.1_universal.app.tar.gz"
     },
     "darwin-x86_64": {
       "signature": "c2lnLW1hYw==",
-      "url": "https://github.com/example/mynetdiag/releases/download/v1.3.0-beta.1/MyNetDiag_1.3.0-beta.1_universal.app.tar.gz"
+      "url": "https://github.com/example/lagtrail/releases/download/v1.3.0-beta.1/Lagtrail_1.3.0-beta.1_universal.app.tar.gz"
     },
     "darwin-x86_64-app": {
       "signature": "c2lnLW1hYw==",
-      "url": "https://github.com/example/mynetdiag/releases/download/v1.3.0-beta.1/MyNetDiag_1.3.0-beta.1_universal.app.tar.gz"
+      "url": "https://github.com/example/lagtrail/releases/download/v1.3.0-beta.1/Lagtrail_1.3.0-beta.1_universal.app.tar.gz"
     },
     "linux-x86_64": {
       "signature": "c2lnLWFwcGltYWdl",
-      "url": "https://github.com/example/mynetdiag/releases/download/v1.3.0-beta.1/MyNetDiag_1.3.0-beta.1_amd64.AppImage"
+      "url": "https://github.com/example/lagtrail/releases/download/v1.3.0-beta.1/Lagtrail_1.3.0-beta.1_amd64.AppImage"
     },
     "linux-x86_64-appimage": {
       "signature": "c2lnLWFwcGltYWdl",
-      "url": "https://github.com/example/mynetdiag/releases/download/v1.3.0-beta.1/MyNetDiag_1.3.0-beta.1_amd64.AppImage"
+      "url": "https://github.com/example/lagtrail/releases/download/v1.3.0-beta.1/Lagtrail_1.3.0-beta.1_amd64.AppImage"
     },
     "windows-x86_64": {
       "signature": "c2lnLW5zaXM=",
-      "url": "https://github.com/example/mynetdiag/releases/download/v1.3.0-beta.1/MyNetDiag_1.3.0-beta.1_x64-setup.exe"
+      "url": "https://github.com/example/lagtrail/releases/download/v1.3.0-beta.1/Lagtrail_1.3.0-beta.1_x64-setup.exe"
     },
     "windows-x86_64-nsis": {
       "signature": "c2lnLW5zaXM=",
-      "url": "https://github.com/example/mynetdiag/releases/download/v1.3.0-beta.1/MyNetDiag_1.3.0-beta.1_x64-setup.exe"
+      "url": "https://github.com/example/lagtrail/releases/download/v1.3.0-beta.1/Lagtrail_1.3.0-beta.1_x64-setup.exe"
     }
   }
 }

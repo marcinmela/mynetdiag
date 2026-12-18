@@ -2,7 +2,7 @@
 //
 // A minimal list of what counts as an identifier in a picture: IPv4 and IPv6 addresses and MAC
 // addresses. Host names are kept (they are targets the user chose, like example.com). S19 owns
-// per-field anonymisation of reports (`mynetdiag-report`); this list is the UI's own until the
+// per-field anonymisation of reports (`lagtrail-report`); this list is the UI's own until the
 // two are unified (ADR 022).
 //
 // Addresses are replaced, not blurred: a blur of a few digits can sometimes be undone.

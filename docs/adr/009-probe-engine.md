@@ -17,8 +17,8 @@ port, so an answer that arrives late must never be taken for the answer to the n
 ### Result model
 
 - `ProbeSpec` (target, protocol, source port, TTL, `timeout`, `late_window`) and `ProbeResult`
-  live in `mynetdiag-probe`. The core will reuse them; nothing needed moving to
-  `mynetdiag-core`.
+  live in `lagtrail-probe`. The core will reuse them; nothing needed moving to
+  `lagtrail-core`.
 - Statuses, error codes, skip reasons, permissions and ICMP details are **enums, not text**, and
   serialize with stable `snake_case` names (`{"status":"error","detail":{"code":"port_unreachable"}}`).
   The UI and the CLI translate them, so the crate has no `.ftl` messages.

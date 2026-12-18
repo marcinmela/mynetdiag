@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
-use mynetdiag_i18n::{Catalog, PackIssue, TRANSLATIONS_DIR_NAME, negotiate};
+use lagtrail_i18n::{Catalog, PackIssue, TRANSLATIONS_DIR_NAME, negotiate};
 use serde::Serialize;
 use tauri::{AppHandle, Manager, Runtime};
 

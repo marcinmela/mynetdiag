@@ -1,10 +1,10 @@
 // Shapes of the Connection tab's commands (app/src-tauri/src/commands/connection.rs; ADR 016).
-// `LocalSnapshot` and `Fingerprint` keep the JSON of `mynetdiag local --json` and
-// `mynetdiag scan --json`, so their keys are snake_case. Each type names its Rust twin.
+// `LocalSnapshot` and `Fingerprint` keep the JSON of `lagtrail local --json` and
+// `lagtrail scan --json`, so their keys are snake_case. Each type names its Rust twin.
 
 import type { PermissionState, RunId } from '../../api';
 
-/** `local::Section<T>` (crates/mynetdiag-platform). */
+/** `local::Section<T>` (crates/lagtrail-platform). */
 export type Section<T> =
   { status: 'ok'; value: T } | { status: 'unsupported' } | { status: 'failed'; error: string };
 

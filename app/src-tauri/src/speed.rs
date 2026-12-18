@@ -2,7 +2,7 @@
 //! per day, the stored tests, the host the speed and bufferbloat monitors run through, and the
 //! manual test of the Tools tab.
 //!
-//! Every test goes through `mynetdiag_core::speed::start`, which checks the policy (consent,
+//! Every test goes through `lagtrail_core::speed::start`, which checks the policy (consent,
 //! metered connection, data limit) before anything is sent. The manual test checks it once more
 //! before its run is even created, so the UI gets the refusal as the command's error.
 
@@ -10,16 +10,16 @@ use std::net::IpAddr;
 use std::sync::Arc;
 use std::time::Duration;
 
-use mynetdiag_core::monitor::exec::SpeedHost;
-use mynetdiag_core::speed::policy::{CONSENT_KEY, SETTINGS_KEY, local_day_start};
-use mynetdiag_core::speed::run::{LatencySample, Outcome, Phase};
-use mynetdiag_core::speed::{
+use lagtrail_core::monitor::exec::SpeedHost;
+use lagtrail_core::speed::policy::{CONSENT_KEY, SETTINGS_KEY, local_day_start};
+use lagtrail_core::speed::run::{LatencySample, Outcome, Phase};
+use lagtrail_core::speed::{
     self, Consent, ConsentRecord, Context, Options, Refusal, ServerKind, SpeedEvent, SpeedReport,
     SpeedSettings, Transfers,
 };
-use mynetdiag_probe::speed::{Direction, Progress};
-use mynetdiag_probe::{CancellationToken, ProbeRunner};
-use mynetdiag_store::{MonitorId, NetworkId, NewSpeedTest, SpeedTestId, SpeedTestRow, Store};
+use lagtrail_probe::speed::{Direction, Progress};
+use lagtrail_probe::{CancellationToken, ProbeRunner};
+use lagtrail_store::{MonitorId, NetworkId, NewSpeedTest, SpeedTestId, SpeedTestRow, Store};
 use serde::Serialize;
 
 use crate::commands::CommandError;
@@ -31,7 +31,7 @@ pub fn read_settings(store: &Store) -> SpeedSettings {
     SpeedSettings::from_json(store.kv_get(SETTINGS_KEY).ok().flatten().as_deref())
 }
 
-pub fn write_settings(store: &Store, settings: &SpeedSettings) -> mynetdiag_store::Result<()> {
+pub fn write_settings(store: &Store, settings: &SpeedSettings) -> lagtrail_store::Result<()> {
     store.kv_set(
         SETTINGS_KEY,
         &serde_json::to_string(settings).expect("settings serialize"),
@@ -53,7 +53,7 @@ pub fn set_consent(
     kind: ServerKind,
     given: bool,
     now: i64,
-) -> mynetdiag_store::Result<Consent> {
+) -> lagtrail_store::Result<Consent> {
     let mut consent = read_consent(store);
     consent.set(
         kind,
@@ -85,7 +85,7 @@ pub fn context(store: &Store, metered: Option<bool>) -> Context {
         consent: read_consent(store),
         metered,
         used_today: store.speed_bytes_since(since).unwrap_or(0),
-        mlab_today: mynetdiag_core::speed::policy::MlabCount { automated, all },
+        mlab_today: lagtrail_core::speed::policy::MlabCount { automated, all },
     }
 }
 
@@ -96,7 +96,7 @@ pub fn record(
     origin: speed::Origin,
     monitor_id: Option<MonitorId>,
     network_id: Option<NetworkId>,
-) -> mynetdiag_store::Result<SpeedTestId> {
+) -> lagtrail_store::Result<SpeedTestId> {
     let json = serde_json::to_string(report).expect("a report serializes");
     store.add_speed_test(&NewSpeedTest {
         started: report.started_at,
@@ -213,14 +213,14 @@ impl SpeedView {
     }
 
     pub fn finish(&mut self, report: SpeedReport) {
-        let diagnosis = mynetdiag_diagnosis::diagnose_load(&report);
+        let diagnosis = lagtrail_diagnosis::diagnose_load(&report);
         self.findings = diagnosis.findings.iter().map(FindingView::of).collect();
         self.args = diagnosis
             .facts
             .iter()
             .map(|(fact, v)| {
                 (
-                    mynetdiag_diagnosis::messages::fact_arg(fact),
+                    lagtrail_diagnosis::messages::fact_arg(fact),
                     Arg::of(v.value),
                 )
             })

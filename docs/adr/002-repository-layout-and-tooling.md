@@ -39,7 +39,7 @@ the Tauri CLI, which tool versions to pin, or how to prepare the layout for para
   instead of a router; ADR 015 §6.)
 - **Icons:** `@tabler/icons-react` (the standard in the Mantine ecosystem).
 - **Theme:** Mantine `defaultColorScheme="auto"`, with the choice stored in `localStorage`.
-- **The bundle identifier** `org.mynetdiag.desktop` is a working one, like the name; it changes in
+- **The bundle identifier** `org.lagtrail.desktop` is a working one, like the name; it changes in
   S25.
 - **The empty `lab/` and `fixtures/` directories** have a README so that the layout from §3 is
   visible from the start.

@@ -80,15 +80,15 @@ files are committed, as `i18n_catalog.toml` was.
 
   A channel needs no permission of its own.
 
-### 4. The database: `mynetdiag-store` with numbered SQL migrations
+### 4. The database: `lagtrail-store` with numbered SQL migrations
 
 - `rusqlite` 0.44 with **bundled SQLite**: the same version on every OS, and Windows has no
   system library.
-- **The store does not depend on `mynetdiag-core`.** It takes and returns rows, with JSON columns
+- **The store does not depend on `lagtrail-core`.** It takes and returns rows, with JSON columns
   as text. The scheduler (S15, in core) will write to the store, and the reverse dependency would
   be a cycle. The mapping between `ScanReport`/`Diagnosis` and rows lives in the app
   (`scan/persist.rs`).
-- **Migrations** are `crates/mynetdiag-store/migrations/NNNN_<name>.sql`, applied in order in one
+- **Migrations** are `crates/lagtrail-store/migrations/NNNN_<name>.sql`, applied in order in one
   transaction each, with the number in `PRAGMA user_version`. A database with a higher version,
   written by a newer app, is refused rather than changed. The app then keeps results in memory for
   the session and shows a banner (`StorageProblem`). A test checks that the numbers are consecutive;
@@ -110,7 +110,7 @@ files are committed, as `i18n_catalog.toml` was.
      `dead_flow_path`, `loss_direction`);
   3. `multipath`.
 
-  Each part is its own JSON, as in `mynetdiag scan --json`. `finding` holds the diagnosis as it was
+  Each part is its own JSON, as in `lagtrail scan --json`. `finding` holds the diagnosis as it was
   computed: code, level and the whole finding. The engine's rules may change later, and history
   must show what was said at the time. Reading back gives the same `ScanReport`; a test checks
   this on the S10 fixture.
@@ -122,23 +122,23 @@ files are committed, as `i18n_catalog.toml` was.
   to a run whose task ended without a report (a guard in the engine job).
 - **`network_id` stays empty** until S15 defines network identity (ADR 013). `network`,
   `monitor`, `sample`, `agg_1m`, `experiment` and `event` are created but not written yet.
-- **Location:** `<app data>/mynetdiag.sqlite3` (macOS:
-  `~/Library/Application Support/org.mynetdiag.desktop/`), in WAL mode. The database holds the
+- **Location:** `<app data>/lagtrail.sqlite3` (macOS:
+  `~/Library/Application Support/org.lagtrail.desktop/`), in WAL mode. The database holds the
   user's network data and never leaves the computer except through a deliberate export.
 
 ### 5. Scans from the UI
 
 `Scans` (`scan/mod.rs`) allows one scan at a time; a second `scan_start` fails with
-`scan-already-running`. The run is the Quick scan (`mynetdiag_core::scan::run`) with the default
+`scan-already-running`. The run is the Quick scan (`lagtrail_core::scan::run`) with the default
 options; the Settings switches arrive in S15. The network change bridge moved from the CLI to
-`mynetdiag_core::changes`, and both use it.
+`lagtrail_core::changes`, and both use it.
 
 Progress is `ScanProgress { phase, stage, stages, startedAt, timeLimitMs }`; the core's `Progress`
 is not serializable. A finished scan is diagnosed, stored, and announced with `scanFinished`
 (`saved` says whether the database write worked).
 
 The run list carries the message ids of the main finding's title and level, taken from
-`mynetdiag_diagnosis::messages`, so it can show them without the whole diagnosis. The ids are
+`lagtrail_diagnosis::messages`, so it can show them without the whole diagnosis. The ids are
 literals in Rust, so `i18n check` still sees them.
 
 ### 6. UI state: TanStack Query for snapshots, Zustand for live state
@@ -199,7 +199,7 @@ Each problem shows the ADR 005 message (`.body`) and, where the user can fix it,
 
 ### 10. A database per development build
 
-`MYNETDIAG_DATA_DIR` overrides the database folder. All development builds share one bundle id
+`LAGTRAIL_DATA_DIR` overrides the database folder. All development builds share one bundle id
 and so one data folder; once one session's build applies a newer migration, the others would
 refuse that database and fall back to memory. Each session runs its build with its own folder
 (docs/CONTRIBUTING-TABS.md). The variable changes only where the database lives: translation
@@ -251,7 +251,7 @@ to `'self'`, with no `unsafe-inline` or `unsafe-eval`.
   the system language.
 - **Settings URLs**, opened by hand with `open`: Location Services, and Privacy & Security for
   Local Network (decision 7).
-- **Data folder:** `open -n --env MYNETDIAG_DATA_DIR=…` created the database in that folder.
+- **Data folder:** `open -n --env LAGTRAIL_DATA_DIR=…` created the database in that folder.
 - **One blank first window.** The very first launch of the first build showed an empty window for
   more than 5 s, with no Rust error. It did not come back in nine later launches, three of them
   cold on fresh data folders. Unexplained; possibly the first-launch check of a newly signed
@@ -262,7 +262,7 @@ to `'self'`, with no `unsafe-inline` or `unsafe-eval`.
     when a permission is missing; their URLs were checked by hand;
   - Windows and Linux at run time.
 - Automated tests:
-  - `mynetdiag-store`: migrations, newer schema, the run life cycle, interrupted runs;
+  - `lagtrail-store`: migrations, newer schema, the run life cycle, interrupted runs;
   - app: the engine thread, the event bus, the permission URLs, the scan service on the S10
     fixture (progress events, storage, round trip, restart);
   - UI (`shell.test.tsx`): scan start, live progress, the finished list, resync after a reload,

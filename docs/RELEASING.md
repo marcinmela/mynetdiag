@@ -1,4 +1,4 @@
-# Releasing MyNetDiag
+# Releasing Lagtrail
 
 The maintainer's checklist for a release (S25, [ADR 028](adr/028-releases-and-updates.md)). The
 pipeline is `.github/workflows/release.yml`; users' instructions are in [INSTALL.md](INSTALL.md).
@@ -17,17 +17,17 @@ ship updates to every user, so:
 1. Generate the keypair with a password (the Tauri CLI comes with the repository):
 
    ```bash
-   npm run tauri -- signer generate -w ~/.tauri/mynetdiag-updater.key
+   npm run tauri -- signer generate -w ~/.tauri/lagtrail-updater.key
    ```
 
-   It asks for a password and writes `~/.tauri/mynetdiag-updater.key` (private) and
-   `~/.tauri/mynetdiag-updater.key.pub` (public). Store the password in your password manager.
+   It asks for a password and writes `~/.tauri/lagtrail-updater.key` (private) and
+   `~/.tauri/lagtrail-updater.key.pub` (public). Store the password in your password manager.
 
 2. Store the private key and its password as repository secrets (the GitHub CLI reads them from
    the file and a prompt, so they never appear in your shell history):
 
    ```bash
-   gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/mynetdiag-updater.key
+   gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/lagtrail-updater.key
    ```
 
    ```bash
@@ -62,6 +62,15 @@ needs a `bundle.windows.signCommand` step instead; see ADR 028 §6.
 After the first signed release, also remove the "unsigned" sections from INSTALL.md and the
 website.
 
+## Once, optional: the website
+
+`website/` is deployed by `.github/workflows/pages.yml` only when you allow it:
+
+1. Settings → Pages → Source: **GitHub Actions**.
+2. Settings → Secrets and variables → Actions → Variables: add `PAGES_ENABLED` = `true`.
+3. Run the workflow once (`gh workflow run pages.yml`) or push a change under `website/`. The
+   site is at `https://marcinmela.github.io/lagtrail/`.
+
 ## Every release
 
 1. **Set the version** in the three places the tag check reads, in one pull request:
@@ -72,7 +81,7 @@ website.
 2. **Tag** the merged commit on `main` and push the tag:
 
    ```bash
-   git tag -a v1.2.0 -m "MyNetDiag 1.2.0" && git push origin v1.2.0
+   git tag -a v1.2.0 -m "Lagtrail 1.2.0" && git push origin v1.2.0
    ```
 
    The workflow checks the tag against the versions, builds the three systems, and creates a
@@ -106,7 +115,7 @@ artifacts.
 
 ## Renaming the app or the repository
 
-The bundle identifier (`org.mynetdiag.desktop`), the data folder and the update addresses
+The bundle identifier (`org.lagtrail.desktop`), the data folder and the update addresses
 (`app/src-tauri/src/updates.rs`, pointing at this repository) are built into every release. A
 rename after a public release needs a bridge release that still reads the old addresses. GitHub
 redirects a renamed repository's release downloads, but do not rely on that alone.

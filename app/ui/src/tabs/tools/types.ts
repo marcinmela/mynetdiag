@@ -5,7 +5,7 @@ import type { SpeedView } from './speedTypes';
 /** `ToolRequest` tag. */
 export type ToolId = 'ping' | 'trace' | 'dns' | 'tcp' | 'http' | 'whoami' | 'speed';
 
-/** `DnsRecordType` (mynetdiag-probe). */
+/** `DnsRecordType` (lagtrail-probe). */
 export type DnsRecordType = 'A' | 'AAAA' | 'CNAME' | 'MX' | 'NS' | 'PTR' | 'SOA' | 'TXT' | 'DNSKEY';
 
 export type TraceProtocol = 'icmp' | 'udp' | 'tcp';
@@ -48,7 +48,7 @@ export type ToolRequest =
   | { tool: 'whoami' }
   | { tool: 'speed'; allowMetered: boolean };
 
-/** `ErrorCode` (mynetdiag-probe). */
+/** `ErrorCode` (lagtrail-probe). */
 export type ErrorCode =
   | {
       code:
@@ -70,7 +70,7 @@ export type ErrorCode =
   | { code: 'invalid_spec'; value: string }
   | { code: 'os'; value: number };
 
-/** `ProbeStatus` (mynetdiag-probe, ADR 009). */
+/** `ProbeStatus` (lagtrail-probe, ADR 009). */
 export type ProbeStatus =
   | { status: 'ok' }
   | { status: 'timeout' }
@@ -122,7 +122,7 @@ export interface TcpResult {
   samples: Sample[];
 }
 
-/** `HopVerdict` (mynetdiag-probe, ADR 011). */
+/** `HopVerdict` (lagtrail-probe, ADR 011). */
 export type HopVerdict =
   | 'responding'
   | 'silent'
@@ -194,7 +194,7 @@ export type DnsResult = ProbeStatus & {
   errorDetail: string | null;
 };
 
-/** `HttpPhase`, `HttpErrorKind` (mynetdiag-probe::http). */
+/** `HttpPhase`, `HttpErrorKind` (lagtrail-probe::http). */
 export type HttpPhase = 'url' | 'dns' | 'connect' | 'tls' | 'request' | 'response' | 'body';
 export type HttpErrorKind =
   | 'invalid_url'

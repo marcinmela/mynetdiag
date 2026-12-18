@@ -80,7 +80,7 @@ function Header({
             fw={500}
             color={summary.main ? findingColor(summary.main.kind) : 'gray'}
           >
-            {/* Message ids come from Rust (mynetdiag_diagnosis::messages), as literals there. */}
+            {/* Message ids come from Rust (lagtrail_diagnosis::messages), as literals there. */}
             {summary.main?.titleId ? t(summary.main.titleId) : t('overview-status-no-scan')}
           </Badge>
         )}

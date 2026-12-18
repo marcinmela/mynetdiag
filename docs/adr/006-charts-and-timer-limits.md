@@ -16,7 +16,7 @@ break that:
   spikes.
 
 The spike code is feature-gated and is not part of the product: `cargo` feature `spikes` plus
-`MYNETDIAG_SPIKES=1` for the extra Vite page. It lives in `app/src-tauri/src/spikes/`,
+`LAGTRAIL_SPIKES=1` for the extra Vite page. It lives in `app/src-tauri/src/spikes/`,
 `app/ui/src/spikes/chartsBench/` and `app/ui/spikes/`, and CI runs it in
 `.github/workflows/spikes.yml`. All data is synthetic (seeded generator, no network data).
 
@@ -294,7 +294,7 @@ hardware.
    `NSProcessInfo beginActivity` with `NSActivityUserInitiatedAllowingIdleSystemSleep`; end it
    when monitoring stops. Whether to add `NSActivityLatencyCritical` is decided after the battery run;
    in the 60-minute run it removed the remaining tail at no measurable energy cost.
-   `endActivity` is `unsafe` in `objc2-foundation`; the call belongs in `mynetdiag-platform`,
+   `endActivity` is `unsafe` in `objc2-foundation`; the call belongs in `lagtrail-platform`,
    which already uses `unsafe_code = "deny"` with per-module opt-ins (ADR 005).
 5. **Sleep is a gap.** Detect it from the difference between wall-clock and monotonic time between
    ticks (> 2 s), not from timeouts (DESIGN §5.3).
@@ -311,7 +311,7 @@ hardware.
   picks the resolution for a time range and a point budget, and returns typed arrays.
 - **S11/S12** turn `freezePrototype` off (ADR 003 amendment) and reuse the benchmark's chart
   options as a starting point; **S17** implements export as described above.
-- **S15** adopts the timer rules; **S06/S15** add the macOS activity to `mynetdiag-platform`;
+- **S15** adopts the timer rules; **S06/S15** add the macOS activity to `lagtrail-platform`;
   **S23** handles Windows power throttling.
 - **R5 is partly resolved:** App Nap does engage on a hidden window and the fix works on AC power;
   the battery run may still change the `NSActivityLatencyCritical` decision, and the overnight run
@@ -341,9 +341,9 @@ Both runs need the user; the PR does not wait for them.
 git fetch origin && git checkout s04-charts-timers-spike   # not needed after the merge
 npm ci
 export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
-MYNETDIAG_SPIKES=1 npm run tauri -- build --debug --bundles app --features spikes
+LAGTRAIL_SPIKES=1 npm run tauri -- build --debug --bundles app --features spikes
 # A copy, so that later builds do not replace the app while it runs.
-rm -rf ~/MyNetDiag-timers.app && cp -R target/debug/bundle/macos/MyNetDiag.app ~/MyNetDiag-timers.app
+rm -rf ~/Lagtrail-timers.app && cp -R target/debug/bundle/macos/Lagtrail.app ~/Lagtrail-timers.app
 ```
 
 **Battery run.** Unplug the charger first, then start the three variants and use the laptop as
@@ -351,8 +351,8 @@ usual:
 
 ```bash
 for v in allow prevent prevent-latency; do
-  open -n -g ~/MyNetDiag-timers.app --args --spike=timers --app-nap=$v --duration=4h \
-    --out="$HOME/MyNetDiag-timers/battery"
+  open -n -g ~/Lagtrail-timers.app --args --spike=timers --app-nap=$v --duration=4h \
+    --out="$HOME/Lagtrail-timers/battery"
 done
 ```
 
@@ -361,26 +361,26 @@ Mac go to sleep) for the night:
 
 ```bash
 for v in allow prevent prevent-latency; do
-  open -n -g ~/MyNetDiag-timers.app --args --spike=timers --app-nap=$v --duration=24h \
-    --out="$HOME/MyNetDiag-timers/overnight"
+  open -n -g ~/Lagtrail-timers.app --args --spike=timers --app-nap=$v --duration=24h \
+    --out="$HOME/Lagtrail-timers/overnight"
 done
 ```
 
 The instances run without a window and quit by themselves after the given wall-clock time (time
 asleep included). To stop earlier, for example when the battery gets low, quit them in Activity
 Monitor; the rows written so far are kept. Once during each run, check in Activity Monitor →
-Energy that the "App Nap" column says "Yes" for one MyNetDiag process and "No" for the other two.
+Energy that the "App Nap" column says "Yes" for one Lagtrail process and "No" for the other two.
 
-**Results:** one pair of files per instance in `~/MyNetDiag-timers/battery/` and
-`~/MyNetDiag-timers/overnight/`: `timers-<variant>-<start>-<pid>.csv` (one row per tick) and
+**Results:** one pair of files per instance in `~/Lagtrail-timers/battery/` and
+`~/Lagtrail-timers/overnight/`: `timers-<variant>-<start>-<pid>.csv` (one row per tick) and
 `….meta.json` (variant, macOS version, power source at the start and at the end, which shows
 whether the battery run really stayed on battery).
 
 **Analysis:**
 
 ```bash
-target/debug/mynetdiag-app --spike-timer-report ~/MyNetDiag-timers/battery/timers-*.csv
-target/debug/mynetdiag-app --spike-timer-report ~/MyNetDiag-timers/overnight/timers-*.csv
+target/debug/lagtrail-app --spike-timer-report ~/Lagtrail-timers/battery/timers-*.csv
+target/debug/lagtrail-app --spike-timer-report ~/Lagtrail-timers/overnight/timers-*.csv
 ```
 
 It prints, per file and timer, the lateness percentiles, the count of ticks later than 10 ms,

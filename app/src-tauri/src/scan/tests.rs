@@ -2,11 +2,11 @@
 
 use std::sync::Arc;
 
-use mynetdiag_core::scan::ScanReport;
-use mynetdiag_core::suite::quick_scan;
-use mynetdiag_diagnosis::fixture::original_session;
-use mynetdiag_platform::permissions::PermissionState;
-use mynetdiag_store::Store;
+use lagtrail_core::scan::ScanReport;
+use lagtrail_core::suite::quick_scan;
+use lagtrail_diagnosis::fixture::original_session;
+use lagtrail_platform::permissions::PermissionState;
+use lagtrail_store::Store;
 
 use super::*;
 use crate::events::testing::recording_bus;
@@ -38,7 +38,7 @@ fn the_fixture_survives_the_database_unchanged() {
         original_session(),
         "the committed fixture is the builder's"
     );
-    let diagnosis = mynetdiag_diagnosis::diagnose(&report);
+    let diagnosis = lagtrail_diagnosis::diagnose(&report);
     let rows = persist::to_rows(&report, &diagnosis, SystemTime::now()).unwrap();
 
     let mut store = Store::open_in_memory().unwrap();
@@ -66,9 +66,9 @@ fn the_fixture_survives_the_database_unchanged() {
 /// A Full diagnostics run (S21): the fixture's Quick scan, then a DNS tests step that found a
 /// rewritten NXDOMAIN on the system's resolver.
 fn full_report() -> ScanReport {
-    use mynetdiag_core::scan::{StepReport, StepResult, StepStatus};
-    use mynetdiag_core::suite::{SuiteId, full_diagnostics};
-    use mynetdiag_probe::dns_checks::{DnsCheckReport, NxdomainResult, ServerReport, ServerRole};
+    use lagtrail_core::scan::{StepReport, StepResult, StepStatus};
+    use lagtrail_core::suite::{SuiteId, full_diagnostics};
+    use lagtrail_probe::dns_checks::{DnsCheckReport, NxdomainResult, ServerReport, ServerRole};
 
     let mut report = fixture();
     report.suite = SuiteId::FullDiagnostics;
@@ -105,17 +105,17 @@ fn full_report() -> ScanReport {
 #[test]
 fn a_full_diagnostics_run_survives_the_database_with_its_dns_tests() {
     let report = full_report();
-    let diagnosis = mynetdiag_diagnosis::diagnose(&report);
+    let diagnosis = lagtrail_diagnosis::diagnose(&report);
     assert!(
         diagnosis
-            .finding(mynetdiag_diagnosis::FindingId::NxdomainRewritten)
+            .finding(lagtrail_diagnosis::FindingId::NxdomainRewritten)
             .is_some(),
         "{:?}",
         diagnosis.findings
     );
     let (scans, _, _) = service();
     let begun = scans
-        .begin(&mynetdiag_core::suite::full_diagnostics())
+        .begin(&lagtrail_core::suite::full_diagnostics())
         .unwrap();
     scans.finish(begun.run_id, report.clone());
     let detail = scans.run(begun.run_id).unwrap().unwrap();
@@ -209,7 +209,7 @@ fn a_scan_reports_progress_and_is_stored_with_its_main_finding() {
     assert_eq!(detail.report, Some(fixture()));
     assert_eq!(
         detail.main.map(|i| detail.findings[i].id),
-        Some(mynetdiag_diagnosis::FindingId::FlowDependentLoss)
+        Some(lagtrail_diagnosis::FindingId::FlowDependentLoss)
     );
     // The fixture's fingerprint says Local Network is blocked: the screen learns it.
     assert_eq!(
@@ -259,7 +259,7 @@ fn an_abandoned_run_is_interrupted_and_frees_the_slot() {
 
 #[test]
 fn runs_survive_a_restart_and_a_cut_short_run_is_interrupted() {
-    let dir = std::env::temp_dir().join(format!("mynetdiag-app-restart-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("lagtrail-app-restart-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let (done, cut) = {
         let db = Arc::new(Db::open(Some(&dir)));

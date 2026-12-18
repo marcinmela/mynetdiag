@@ -2,7 +2,7 @@
 //!
 //! Monitors run in the background, so a second process on the same database would send every
 //! probe twice and write every sample twice. At startup the app takes an exclusive lock on
-//! `mynetdiag.lock` next to the database ([`crate::db::data_dir`], so `MYNETDIAG_DATA_DIR`
+//! `lagtrail.lock` next to the database ([`crate::db::data_dir`], so `LAGTRAIL_DATA_DIR`
 //! builds of different sessions do not block each other). A second process that finds it held
 //! exits before it opens the database. The OS releases the lock when the process ends, even
 //! after a crash, so a stale lock file never blocks a start.
@@ -16,7 +16,7 @@ use std::fs::{File, OpenOptions, TryLockError};
 use std::io;
 use std::path::Path;
 
-pub const LOCK_FILE: &str = "mynetdiag.lock";
+pub const LOCK_FILE: &str = "lagtrail.lock";
 
 /// Held for the life of the process.
 #[derive(Debug)]
@@ -47,13 +47,22 @@ pub fn acquire(dir: &Path) -> Result<InstanceLock, LockError> {
     }
 }
 
+/// Whether another process holds the lock file at `path`. A missing or unreadable file is not
+/// held. Used for the lock of the app's former name ([`crate::legacy`]).
+pub fn is_held(path: &Path) -> bool {
+    let Ok(file) = OpenOptions::new().write(true).open(path) else {
+        return false;
+    };
+    matches!(file.try_lock(), Err(TryLockError::WouldBlock))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
     fn a_second_lock_on_the_same_folder_is_refused_until_the_first_is_dropped() {
-        let dir = std::env::temp_dir().join(format!("mynetdiag-lock-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("lagtrail-lock-{}", std::process::id()));
         let first = acquire(&dir).unwrap();
         assert!(matches!(acquire(&dir), Err(LockError::Held)));
         let other = dir.join("other");

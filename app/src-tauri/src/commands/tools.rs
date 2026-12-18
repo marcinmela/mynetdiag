@@ -112,7 +112,7 @@ pub fn tools_runs(runs: State<'_, ToolRuns>) -> Vec<ToolRun> {
 /// The system's DNS servers, for the DNS tool's server list.
 #[tauri::command]
 pub async fn tools_dns_servers() -> CommandResult<Vec<String>> {
-    use mynetdiag_platform::local::{Options, snapshot};
+    use lagtrail_platform::local::{Options, snapshot};
     tauri::async_runtime::spawn_blocking(|| {
         // Without the Local Network check: tens of milliseconds, no packets.
         let local = snapshot(Options {

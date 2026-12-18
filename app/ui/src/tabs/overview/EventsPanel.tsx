@@ -53,7 +53,7 @@ export function EventsPanel({ events }: { events: EventItem[] }) {
                 </Text>
                 <Text size="sm">
                   {t('overview-event-scan', {
-                    // Message ids come from Rust (mynetdiag_diagnosis::messages), as literals there.
+                    // Message ids come from Rust (lagtrail_diagnosis::messages), as literals there.
                     result: event.finding?.titleId
                       ? t(event.finding.titleId)
                       : outcomeText(t, event.outcome),

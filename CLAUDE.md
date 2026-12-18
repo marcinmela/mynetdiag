@@ -1,4 +1,4 @@
-# MyNetDiag: notes for AI assistants
+# Lagtrail: notes for AI assistants
 
 - **Privacy first** ([ADR 007](docs/adr/007-privacy-guard.md)). This tool reads network
   identifiers, so real ones turn up while you work. Before every commit, push, pull request, issue

@@ -132,7 +132,7 @@ export interface SignalSummary {
   weakShare: number;
 }
 
-/** Below this RSSI the signal is weak (`mynetdiag_core::wifi::WEAK_RSSI_DBM`). */
+/** Below this RSSI the signal is weak (`lagtrail_core::wifi::WEAK_RSSI_DBM`). */
 export const WEAK_RSSI_DBM = -75;
 /** Below this RSSI it is only fair. */
 export const FAIR_RSSI_DBM = -67;

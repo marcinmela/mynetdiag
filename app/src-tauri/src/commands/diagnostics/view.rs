@@ -1,7 +1,7 @@
 //! What the Diagnostics tab shows of one run (mockup 02, ADR 017), built from its report and
 //! findings by a pure function.
 //!
-//! The view carries Fluent message ids from `mynetdiag_diagnosis::messages` (literals there,
+//! The view carries Fluent message ids from `lagtrail_diagnosis::messages` (literals there,
 //! ADR 001) and the finding texts' arguments already formatted as the CLI formats them, so
 //! the UI never reads the report's layout and never formats a p-value itself. Labels that
 //! belong to the tab only (segment names, wizard steps, step states) are chosen in TypeScript
@@ -9,18 +9,18 @@
 
 use std::collections::BTreeMap;
 
-use mynetdiag_core::scan::{ScanOutcome, ScanReport, StepResult, StepStatus};
-use mynetdiag_core::suite::StepKind;
-use mynetdiag_diagnosis::{
+use lagtrail_core::scan::{ScanOutcome, ScanReport, StepResult, StepStatus};
+use lagtrail_core::suite::StepKind;
+use lagtrail_diagnosis::{
     Diagnosis, Finding, FindingId, Kind, Level, Next, Segment, SegmentState, Value, diagnose,
     facts, messages,
 };
-use mynetdiag_platform::local::interfaces::InterfaceKind;
-use mynetdiag_probe::ProbeKind;
-use mynetdiag_probe::flow::{
+use lagtrail_platform::local::interfaces::InterfaceKind;
+use lagtrail_probe::ProbeKind;
+use lagtrail_probe::flow::{
     Attempt, FlowStats, FlowTestReport, FlowVerdict, GroupReport, GroupVerdict,
 };
-use mynetdiag_store::RunId;
+use lagtrail_store::RunId;
 use serde::Serialize;
 
 use crate::scan::{OutcomeKind, RunDetail, persist};
@@ -501,7 +501,7 @@ fn steps_state(report: &ScanReport, pick: impl Fn(&StepKind) -> bool) -> StepSta
         .map(|s| match s.status {
             StepStatus::Done => StepState::Done,
             StepStatus::TimeLimit | StepStatus::Cancelled => StepState::Partial,
-            StepStatus::Skipped(mynetdiag_core::scan::SkipReason::NoDeadFlows) => {
+            StepStatus::Skipped(lagtrail_core::scan::SkipReason::NoDeadFlows) => {
                 StepState::NotNeeded
             }
             StepStatus::Skipped(_) => StepState::Skipped,
@@ -590,7 +590,7 @@ fn wizard(
 /// Probes the steps sent: one per series probe, measured flow-test attempt, traceroute sample
 /// and loss-direction probe.
 fn probes_sent(report: &ScanReport) -> u64 {
-    let hops = |t: &mynetdiag_probe::trace::PathTrace| -> u64 {
+    let hops = |t: &lagtrail_probe::trace::PathTrace| -> u64 {
         t.hops.iter().map(|h| h.sent() as u64).sum()
     };
     report

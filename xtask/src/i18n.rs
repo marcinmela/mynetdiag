@@ -4,7 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use mynetdiag_i18n::{Entry, LanguagesManifest, analyze, is_valid_code};
+use lagtrail_i18n::{Entry, LanguagesManifest, analyze, is_valid_code};
 
 /// Result of `i18n check`. Errors fail the command (and CI).
 #[derive(Debug, Default)]
@@ -411,8 +411,8 @@ mod tests {
         [[language]]\ncode = \"pl\"\nname = \"Polski\"\nrequired = true\n\
         [[language]]\ncode = \"en-XA\"\nname = \"Pseudo\"\npseudo = \"en\"\n";
 
-    const EN: &str = "-brand = MyNetDiag\nhello = Hello { $user }\n    .title = Greeting\nbye = Bye from { -brand }\n";
-    const PL: &str = "-brand = MyNetDiag\nhello = Cześć { $user }\n    .title = Powitanie\nbye = Pa od { -brand }\n";
+    const EN: &str = "-brand = Lagtrail\nhello = Hello { $user }\n    .title = Greeting\nbye = Bye from { -brand }\n";
+    const PL: &str = "-brand = Lagtrail\nhello = Cześć { $user }\n    .title = Powitanie\nbye = Pa od { -brand }\n";
 
     fn setup(pl: &str) -> tempfile::TempDir {
         let dir = tempfile::tempdir().unwrap();

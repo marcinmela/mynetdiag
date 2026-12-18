@@ -53,7 +53,7 @@ pub fn hold(activity: Activity) -> bool {
                 | NSActivityOptions::LatencyCritical
         }
     };
-    let reason = NSString::from_str("MyNetDiag timer spike: periodic network measurements");
+    let reason = NSString::from_str("Lagtrail timer spike: periodic network measurements");
     let token = NSProcessInfo::processInfo().beginActivityWithOptions_reason(options, &reason);
     // Ending the activity needs an unsafe call; the harness holds it until the process exits.
     std::mem::forget(token);

@@ -24,7 +24,7 @@ experiments disabled (ADR 017 §2).
 
 - `experiment` (name, created) and `run.experiment_id` exist since migration 0001. **No
   migration.** The change made before a run is stored in `run.label` as a snake_case token
-  (`to_wifi`, `router_restart`, …). New module `mynetdiag-store::experiments`: create, list,
+  (`to_wifi`, `router_restart`, …). New module `lagtrail-store::experiments`: create, list,
   rename, delete (the runs stay as ordinary scans), add and remove a run, and the runs in order.
 - The runs are ordinary Quick scans started through the shared `Scans` (ADR 015). A run joins the
   experiment right after `scan_start` returns, so `scan/mod.rs` is untouched. A run belongs to one
@@ -36,7 +36,7 @@ _Rejected:_ an `experiment_step` table (migration 0003, which S16 may also need)
 One token is enough while a step has no other data. An unknown token, written by a newer version,
 reads as "again, without a change", which expects the same network.
 
-### 2. The catalog of changes (`mynetdiag_diagnosis::experiments::Change`)
+### 2. The catalog of changes (`lagtrail_diagnosis::experiments::Change`)
 
 | Change                       | Expects           | Waits for a network change | Notes                                                               |
 | ---------------------------- | ----------------- | -------------------------- | ------------------------------------------------------------------- |
@@ -159,7 +159,7 @@ demo, "Start" opens the Comparisons demo and writes nothing.
   `00:00:5e:00:53:02`, AS64501 "ExampleMobile", public address `198.51.100.77`, first hop
   `198.51.100.200`. **Its probes record no local address:** only the gateway is an allowlisted
   value on that LAN, and no other address was added to the allowlist.
-- `fixtures/original-experiment.json` is the builder's output (`cargo run -p mynetdiag-diagnosis
+- `fixtures/original-experiment.json` is the builder's output (`cargo run -p lagtrail-diagnosis
 --example original_experiment`). A test compares the two as text, and another checks every IPv4
   address in it. Prettier ignores it, like `original-session.json`.
 - The JSON is large (about 0.8 MB, five pretty-printed reports). The app's demo
@@ -200,7 +200,7 @@ column, automatic conclusions beside it, and the next experiment below them.
 
 ## Verification
 
-- `cargo test -p mynetdiag-diagnosis experiments`:
+- `cargo test -p lagtrail-diagnosis experiments`:
   - the fixture's verdicts (A, B certain flow-dependent loss; C, D, E no problem);
   - the matrix and the six conclusions of mockup 04;
   - a different network never counting as the fault clearing;
@@ -209,9 +209,9 @@ column, automatic conclusions beside it, and the next experiment below them.
     runs;
   - the pre-run check;
   - the JSON and its addresses.
-- `cargo test -p mynetdiag-store experiments`: order, one experiment per run, rename, remove and
+- `cargo test -p lagtrail-store experiments`: order, one experiment per run, rename, remove and
   delete.
-- `cargo test -p mynetdiag-app comparisons`:
+- `cargo test -p lagtrail-app comparisons`:
   - the step: waiting, settling, no network, checked, running, then cleared when the scan ends;
   - a replaced step stopping its watcher;
   - the waiting loop, which checks only after the network settles and gives up;
@@ -229,7 +229,7 @@ column, automatic conclusions beside it, and the next experiment below them.
   - the evidence advice.
 - Not exercised live: a real network change, the system watcher's events and a real restart.
   They need the user's clicks.
-- The ad-hoc signed debug bundle was built and launched with its own `MYNETDIAG_DATA_DIR`, then
+- The ad-hoc signed debug bundle was built and launched with its own `LAGTRAIL_DATA_DIR`, then
   quit, **without viewing the tab**: the window tools address an app by its bundle id, which the
   running soak instance (ADR 019) shares, so a click could have reached the soak app. The demo's
   layout is checked only by the Vitest tests.

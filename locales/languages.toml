@@ -1,4 +1,4 @@
-# Languages shipped with MyNetDiag. See docs/TRANSLATING.md.
+# Languages shipped with Lagtrail. See docs/TRANSLATING.md.
 #
 # Each [[language]] entry needs a folder locales/<code>/ with .ftl files
 # (except pseudo-languages, which are generated at run time).

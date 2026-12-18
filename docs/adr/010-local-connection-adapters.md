@@ -18,7 +18,7 @@ ARP table. ADR 006 assigns the macOS App Nap activity to S06 or S15.
 DESIGN §5.2 sketches traits (`InterfaceProvider`, `RouteProvider`, …). Each OS has exactly one
 implementation, chosen at compile time, so traits would add indirection without a second
 implementation to switch to. **Decision:** free functions behind `cfg` in
-`mynetdiag-platform::local`, as the S03 modules already do. `local::snapshot()` reads everything
+`lagtrail-platform::local`, as the S03 modules already do. `local::snapshot()` reads everything
 once. Each part is a `Section<T>`: `ok` with a value, `unsupported` (not implemented on this OS)
 or `failed` with an error for the log. The JSON therefore has the same keys on every OS.
 
@@ -123,7 +123,7 @@ last verdict is used.
 | A LAN result contradicts the verdict (immediate `EHOSTUNREACH` while not blocked, or a LAN answer while blocked) | 60 s ago                            |
 | The user opens "Permission status" or asks to check again                                                        | 2 s ago                             |
 
-Off macOS the verdict is "not applicable" and the check never runs again. `mynetdiag local` runs
+Off macOS the verdict is "not applicable" and the check never runs again. `lagtrail local` runs
 it once per call, or not at all with `--no-lan-check`. `--watch` follows the policy.
 
 ### 6. Other permissions (A10)
@@ -148,11 +148,11 @@ Dropping it calls `endActivity`.
 - The guard is not `Send`: the token is an Objective-C object. S15 holds it on the thread that
   owns monitoring, for example the one that builds the scheduler.
 - On Windows and Linux it does nothing.
-- `mynetdiag local --watch` holds one. Wiring it into the app is S15's job.
+- `lagtrail local --watch` holds one. Wiring it into the app is S15's job.
 
 ### 8. CLI
 
-- `mynetdiag local [--json] [--watch] [--no-lan-check]`. Arguments are parsed by hand: a parser
+- `lagtrail local [--json] [--watch] [--no-lan-check]`. Arguments are parsed by hand: a parser
   library would print help text that is not in `.ftl` files.
 - JSON keys are not translated.
 - The text output and the watch lines come from `locales/*/cli.ftl`. Notices use the `.body` of
@@ -164,7 +164,7 @@ Dropping it calls `endActivity`.
 
 On macOS 27.0.1 (Apple Silicon, Ethernet and Wi-Fi both connected):
 
-- **Snapshot and output.** `mynetdiag local --json` printed all sections as `ok`, with `tcp` as
+- **Snapshot and output.** `lagtrail local --json` printed all sections as `ok`, with `tcp` as
   `null` (§3). Two runs in a debug build took 0.07 s and 0.32 s, including the Local Network
   check. The check answered at once because its verdict was "blocked"; with access granted it
   waits up to 1 s for the TCP attempt (ADR 005).

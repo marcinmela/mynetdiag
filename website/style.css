@@ -1,4 +1,4 @@
-/* MyNetDiag website (ADR 028 §7): system fonts only, light and dark. */
+/* Lagtrail website (ADR 028 §7): system fonts only, light and dark. */
 :root {
   --bg: #ffffff;
   --fg: #1d2330;

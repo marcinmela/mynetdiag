@@ -7,10 +7,10 @@
 
 use std::sync::Mutex;
 
-use mynetdiag_core::monitor::alerts::{AlertNotice, Metric};
-use mynetdiag_i18n::{FluentArgs, Localizer};
-use mynetdiag_platform::notify::NotifyError;
-use mynetdiag_store::MonitorRow;
+use lagtrail_core::monitor::alerts::{AlertNotice, Metric};
+use lagtrail_i18n::{FluentArgs, Localizer};
+use lagtrail_platform::notify::NotifyError;
+use lagtrail_store::MonitorRow;
 use tauri::{AppHandle, Manager, Runtime};
 use tauri_plugin_notification::NotificationExt;
 
@@ -62,10 +62,10 @@ pub fn handle<R: Runtime>(app: &AppHandle<R>, notices: Vec<AlertNotice>) {
 const NOTIFY_WAIT: std::time::Duration = std::time::Duration::from_secs(120);
 
 /// Shows a system notification on a thread of its own, so a permission prompt never holds the
-/// database writer. macOS: `UNUserNotificationCenter` (`mynetdiag_platform::notify`); elsewhere
+/// database writer. macOS: `UNUserNotificationCenter` (`lagtrail_platform::notify`); elsewhere
 /// the notification plugin.
 fn show<R: Runtime>(app: &AppHandle<R>, event_id: i64, title: String, body: String) {
-    show_with_id(app, format!("mynetdiag-alert-{event_id}"), title, body);
+    show_with_id(app, format!("lagtrail-alert-{event_id}"), title, body);
 }
 
 /// [`show`] with any notification id (S25: "an update is available").
@@ -79,7 +79,7 @@ pub(crate) fn show_with_id<R: Runtime>(
     let spawned = std::thread::Builder::new()
         .name("alert-notification".into())
         .spawn(
-            move || match mynetdiag_platform::notify::post(&id, &title, &body, NOTIFY_WAIT) {
+            move || match lagtrail_platform::notify::post(&id, &title, &body, NOTIFY_WAIT) {
                 Ok(()) => {}
                 Err(NotifyError::Unsupported) => {
                     if let Err(e) = app.notification().builder().title(title).body(body).show() {
@@ -149,8 +149,8 @@ pub fn number(l10n: &Localizer, v: f64) -> String {
         (v * 10.0).round() / 10.0
     };
     let text = format!("{rounded}");
-    if mynetdiag_core::export::CsvDialect::for_language(l10n.language())
-        == mynetdiag_core::export::CsvDialect::Semicolon
+    if lagtrail_core::export::CsvDialect::for_language(l10n.language())
+        == lagtrail_core::export::CsvDialect::Semicolon
     {
         text.replace('.', ",")
     } else {

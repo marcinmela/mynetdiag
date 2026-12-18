@@ -5,7 +5,7 @@ export type EntryKind = 'alert' | 'annotation' | 'gap' | 'run' | 'public-ip';
 
 export const ENTRY_KINDS: readonly EntryKind[] = ['alert', 'annotation', 'gap', 'run', 'public-ip'];
 
-/** `mynetdiag_core::export::TimelineEntry`. */
+/** `lagtrail_core::export::TimelineEntry`. */
 export interface TimelineEntry {
   kind: EntryKind;
   start: number;

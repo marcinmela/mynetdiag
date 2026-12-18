@@ -4,13 +4,13 @@
 
 use std::net::IpAddr;
 
-use mynetdiag_diagnosis::experiments::{
+use lagtrail_diagnosis::experiments::{
     self, Change, Column, Comparison, ConclusionId, ConclusionKind, Expect, NetworkRelation, Part,
     RunInput, Verdict,
 };
-use mynetdiag_diagnosis::{FindingId, Kind, Level, messages};
-use mynetdiag_platform::local::interfaces::InterfaceKind;
-use mynetdiag_store::{ExperimentId, RunId};
+use lagtrail_diagnosis::{FindingId, Kind, Level, messages};
+use lagtrail_platform::local::interfaces::InterfaceKind;
+use lagtrail_store::{ExperimentId, RunId};
 use serde::Serialize;
 
 use crate::scan::RunDetail;

@@ -172,7 +172,7 @@ describe('alerts in the Monitors tab', () => {
 
   it('exports what the chart shows through Rust', async () => {
     const backend = backendWith([], {
-      export_data: () => ({ fileName: 'mynetdiag-samples.csv', records: 42, bytes: 1000 }),
+      export_data: () => ({ fileName: 'lagtrail-samples.csv', records: 42, bytes: 1000 }),
     });
     render(<Root source={source()} backend={backend} />);
     await openMonitors();
@@ -184,7 +184,7 @@ describe('alerts in the Monitors tab', () => {
     expect(request.format).toBe('csv');
     expect(request.monitors).toEqual([{ id: 1, name: 'DNS 192.0.2.53' }]);
     expect((request.to as number) - (request.from as number)).toBe(6 * 3_600_000);
-    expect(await screen.findByText('Saved mynetdiag-samples.csv (42 rows).')).toBeTruthy();
+    expect(await screen.findByText('Saved lagtrail-samples.csv (42 rows).')).toBeTruthy();
   });
 
   it('summarises a rule in Polish', async () => {

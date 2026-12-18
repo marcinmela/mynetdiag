@@ -14,7 +14,7 @@ use std::sync::{Arc, Mutex};
 use serde::Serialize;
 
 use crate::scan::{OutcomeKind, ScanProgress};
-use mynetdiag_store::RunId;
+use lagtrail_store::RunId;
 
 /// One event. Serialized as `{ "kind": "scanProgress", ... }`.
 #[derive(Debug, Clone, PartialEq, Serialize)]

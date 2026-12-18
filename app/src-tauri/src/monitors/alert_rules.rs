@@ -1,8 +1,8 @@
 //! Alert rules of monitors, as the Monitors tab's editor sees them (S17, ADR 022). The
-//! hysteresis is `mynetdiag_core::monitor::alerts`; the writer thread evaluates it once a minute.
+//! hysteresis is `lagtrail_core::monitor::alerts`; the writer thread evaluates it once a minute.
 
-use mynetdiag_core::monitor::alerts::{self, AlertNotice, ClosedBy, Rule, RuleError};
-use mynetdiag_store::{AlertRuleId, AlertRuleRow, MonitorId, NewAlertRule};
+use lagtrail_core::monitor::alerts::{self, AlertNotice, ClosedBy, Rule, RuleError};
+use lagtrail_store::{AlertRuleId, AlertRuleRow, MonitorId, NewAlertRule};
 use serde::{Deserialize, Serialize};
 
 use super::{Monitors, now_ms, storage};

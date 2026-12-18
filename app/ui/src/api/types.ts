@@ -1,7 +1,7 @@
 // Shapes of the Rust commands and events of the shell (ADR 015). Each mirrors a Rust type named in
 // its comment; keep the two in step. Types used by one tab only live in that tab's folder.
 
-/** `RunId` (crates/mynetdiag-store). */
+/** `RunId` (crates/lagtrail-store). */
 export type RunId = number;
 
 /** `scan::OutcomeKind`. */
@@ -28,7 +28,7 @@ export interface ScanStatus {
   progress: ScanProgress;
 }
 
-/** `scan::MainFinding`. The message ids come from Rust (`mynetdiag_diagnosis::messages`). */
+/** `scan::MainFinding`. The message ids come from Rust (`lagtrail_diagnosis::messages`). */
 export interface MainFinding {
   id: string;
   level: string;
@@ -55,7 +55,7 @@ export interface RunDetail extends RunListItem {
   main: number | null;
 }
 
-/** `PermissionState` (crates/mynetdiag-platform). */
+/** `PermissionState` (crates/lagtrail-platform). */
 export type PermissionState =
   | 'granted'
   | 'denied'

@@ -6,7 +6,7 @@
 
 ## Context
 
-MyNetDiag must tell apart faults that look alike from the computer: flow-dependent loss, random
+Lagtrail must tell apart faults that look alike from the computer: flow-dependent loss, random
 loss, a hop that only rate-limits its ICMP, a path MTU black hole, DNS interception and a
 captive portal. DESIGN §16 asks for a lab that reproduces them on Linux in CI. S09 builds it and
 proves that each scenario behaves as intended. Running the diagnostic engine against the
@@ -88,8 +88,8 @@ named `mnd_scen*`, link qdiscs and MTUs, and servers started as `scenario-*`. Th
 
 ### Tests
 
-- **Crate `mynetdiag-lab`**: the harness and the integration tests. It depends only on
-  `mynetdiag-probe`'s public API, `serde`, `serde_json` and `tokio`, all already in the
+- **Crate `lagtrail-lab`**: the harness and the integration tests. It depends only on
+  `lagtrail-probe`'s public API, `serde`, `serde_json` and `tokio`, all already in the
   workspace.
 - **A fresh lab per test.** `Lab::start` runs `lab.sh up` (which removes any old lab) and
   applies the scenario; dropping the `Lab` runs `lab.sh down`. Otherwise conntrack entries,
@@ -104,7 +104,7 @@ named `mnd_scen*`, link qdiscs and MTUs, and servers started as `scenario-*`. Th
   batch of `ProbeSpec`s with one `Prober` (rounds in sequence, probes of a round in parallel
   under the batch's packet budget) and prints the `ProbeResult`s. This needs no `setns` and no
   `unsafe`, and the probe crate is used exactly as S07 and S08 will use it.
-- **S10 runs its engine the same way**: `Lab::run_in_host("mynetdiag", ["scan", "--json"], …)`.
+- **S10 runs its engine the same way**: `Lab::run_in_host("lagtrail", ["scan", "--json"], …)`.
   (S10 did it through `Lab::scan` and the `lab-scan` binary instead, with the lab's own
   targets, because the lab has no route to the public resolvers: ADR 014.)
 - **Every command has a time limit.** Probes have their own timeouts, `lab-probe` gets the
@@ -134,7 +134,7 @@ every pull request and on `main`:
 - It uses only the actions already allowed and pinned in `ci.yml` (ADR 008), and
   `permissions: contents: read`.
 
-Only `cargo test -p mynetdiag-lab` runs, so it needs none of the Tauri system packages.
+Only `cargo test -p lagtrail-lab` runs, so it needs none of the Tauri system packages.
 
 ## Left out (and where it goes)
 

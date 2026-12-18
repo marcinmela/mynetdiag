@@ -2,7 +2,7 @@
 //! ADR 020). Never real data: documentation addresses (RFC 5737), `example.com`, the gateway,
 //! and values from a seeded generator.
 //!
-//! `MYNETDIAG_DATA_DIR=<empty folder> mynetdiag-app --monitors-seed-week` fills an **empty**
+//! `LAGTRAIL_DATA_DIR=<empty folder> lagtrail-app --monitors-seed-week` fills an **empty**
 //! database with ten monitors and seven days of samples ending now, aggregates them as the
 //! writer would, prints a report (counts, size, how long the tab's queries take) and exits. The
 //! database is marked synthetic (`kv`): the app never runs its monitors, so a seeded database
@@ -14,8 +14,8 @@
 
 use std::time::Instant;
 
-use mynetdiag_core::monitor::MonitorConfig;
-use mynetdiag_store::{GapReason, MonitorId, NewMonitor, SampleRow, SampleStatus, Store};
+use lagtrail_core::monitor::MonitorConfig;
+use lagtrail_store::{GapReason, MonitorId, NewMonitor, SampleRow, SampleStatus, Store};
 
 use super::Monitors;
 
@@ -132,11 +132,11 @@ fn profiles() -> Vec<Profile> {
 pub enum SeedError {
     /// The database already has monitors or samples: seeding never mixes with real data.
     NotEmpty,
-    Store(mynetdiag_store::Error),
+    Store(lagtrail_store::Error),
 }
 
-impl From<mynetdiag_store::Error> for SeedError {
-    fn from(e: mynetdiag_store::Error) -> Self {
+impl From<lagtrail_store::Error> for SeedError {
+    fn from(e: lagtrail_store::Error) -> Self {
         SeedError::Store(e)
     }
 }
@@ -369,7 +369,7 @@ pub fn run(monitors: &Monitors) -> i32 {
         Err(SeedError::NotEmpty) => {
             eprintln!(
                 "{SEED_FLAG}: the database already has monitors or samples; \
-                 point MYNETDIAG_DATA_DIR at an empty folder"
+                 point LAGTRAIL_DATA_DIR at an empty folder"
             );
             1
         }
@@ -420,7 +420,7 @@ fn print_query_times(monitors: &Monitors, now: i64) {
 
 #[cfg(test)]
 mod tests {
-    use mynetdiag_store::{Level, Series};
+    use lagtrail_store::{Level, Series};
 
     use super::*;
 
@@ -464,7 +464,7 @@ mod tests {
                 router,
                 NOW - 3 * HOUR,
                 NOW - 2 * HOUR,
-                mynetdiag_store::Resolution::Agg(Level::Minute),
+                lagtrail_store::Resolution::Agg(Level::Minute),
             )
             .unwrap()
         else {
@@ -482,7 +482,7 @@ mod tests {
                 wifi,
                 NOW - 3 * HOUR,
                 NOW - 2 * HOUR,
-                mynetdiag_store::Resolution::Agg(Level::Minute),
+                lagtrail_store::Resolution::Agg(Level::Minute),
             )
             .unwrap()
         else {

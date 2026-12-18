@@ -13,7 +13,7 @@
 use std::sync::Mutex;
 use std::time::SystemTime;
 
-use mynetdiag_platform::permissions::{self, PermissionState, local_network};
+use lagtrail_platform::permissions::{self, PermissionState, local_network};
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Runtime};
 
@@ -152,8 +152,8 @@ mod location {
     use std::cell::RefCell;
     use std::time::Duration;
 
-    use mynetdiag_platform::permissions::PermissionState;
-    use mynetdiag_platform::permissions::location::{
+    use lagtrail_platform::permissions::PermissionState;
+    use lagtrail_platform::permissions::location::{
         LocationAuthorizer, map_status, services_enabled,
     };
     use tauri::{AppHandle, Runtime};

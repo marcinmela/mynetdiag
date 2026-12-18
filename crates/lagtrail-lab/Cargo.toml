@@ -1,0 +1,50 @@
+[package]
+name = "lagtrail-lab"
+description = "Lagtrail fault lab harness: starts the lab/ scenarios and runs probes inside them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+lagtrail-core = { path = "../lagtrail-core" }
+lagtrail-probe = { path = "../lagtrail-probe" }
+# The lab's DNS over QUIC server (`lab-doq`, S21): QUIC and TLS from the probe crate's own
+# stack, already in the tree.
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.54", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+
+[dev-dependencies]
+lagtrail-diagnosis = { path = "../lagtrail-diagnosis" }
+
+# Runs a batch of probes inside the lab's computer namespace (`Lab::probe`).
+[[bin]]
+name = "lab-probe"
+path = "src/bin/lab-probe.rs"
+
+# Runs whole-message DNS queries (UDP, TCP, DoT, DoH, DoQ) on the lab's computer (`Lab::dig`, S21).
+[[bin]]
+name = "lab-dig"
+path = "src/bin/lab-dig.rs"
+
+# Runs the network tests (router, HTTPS, QUIC, ports, IPv6…) on the lab's computer (`Lab::net`).
+[[bin]]
+name = "lab-net"
+path = "src/bin/lab-net.rs"
+
+# The lab's DNS over QUIC server, started by `lab.sh up --doq` in the internet's namespace (S21).
+[[bin]]
+name = "lab-doq"
+path = "src/bin/lab-doq.rs"
+
+# Runs a scan suite on the lab's computer (`Lab::scan`, S10).
+[[bin]]
+name = "lab-scan"
+path = "src/bin/lab-scan.rs"
+
+[lints]
+workspace = true

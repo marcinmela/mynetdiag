@@ -67,7 +67,7 @@ function backendWith(extra: Parameters<typeof fakeBackend>[0] = {}) {
 
 describe('a report of your own', () => {
   async function showDemo(): Promise<FakeBackend> {
-    const backend = backendWith({ reports_save: () => 'mynetdiag-report-2026-12-15.pdf' });
+    const backend = backendWith({ reports_save: () => 'lagtrail-report-2026-12-15.pdf' });
     render(<Root source={source()} backend={backend} />);
     await openTab();
     fireEvent.click(await screen.findByRole('button', { name: 'Show the demo' }));
@@ -118,7 +118,7 @@ describe('a report of your own', () => {
   it('saves a PDF and the evidence bundle', async () => {
     const backend = await showDemo();
     fireEvent.click(screen.getByRole('button', { name: 'PDF' }));
-    await screen.findByText('Saved as mynetdiag-report-2026-12-15.pdf.');
+    await screen.findByText('Saved as lagtrail-report-2026-12-15.pdf.');
     fireEvent.click(screen.getByRole('button', { name: 'Export evidence (.zip)' }));
     await waitFor(() => expect(called(backend, 'reports_save')).toHaveLength(2));
     expect(called(backend, 'reports_save').map((c) => c.args.format)).toEqual(['pdf', 'bundle']);
@@ -143,7 +143,7 @@ describe('a bundle from someone else', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Open a bundle…' }));
     await screen.findByText('Bundle from someone else (read-only)');
     expect(
-      screen.getByText(/^Made with MyNetDiag 0\.1\.0 on .*\. It is shown as it is/),
+      screen.getByText(/^Made with Lagtrail 0\.1\.0 on .*\. It is shown as it is/),
     ).toBeTruthy();
     expect(
       screen.getByText(

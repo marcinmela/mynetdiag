@@ -7,17 +7,17 @@
 //!   the first public hop are taken from the newest stored scan made on the same network; the
 //!   tab never runs the lookups itself.
 //! - `connection_networks`, `connection_name_network`, `connection_rename_network`: networks
-//!   the user has named, in the `network` table, recognized with `mynetdiag_core::network`.
+//!   the user has named, in the `network` table, recognized with `lagtrail_core::network`.
 //!
 //! The Overview tab reads the same current state ([`read_current`]).
 
 use std::net::IpAddr;
 use std::time::SystemTime;
 
-use mynetdiag_core::fingerprint::{Fingerprint, LocalFingerprint, PublicFingerprint};
-use mynetdiag_core::network;
-use mynetdiag_platform::local::{self, LocalSnapshot};
-use mynetdiag_store::{NetworkId, NetworkRow, RunId, Store};
+use lagtrail_core::fingerprint::{Fingerprint, LocalFingerprint, PublicFingerprint};
+use lagtrail_core::network;
+use lagtrail_platform::local::{self, LocalSnapshot};
+use lagtrail_store::{NetworkId, NetworkRow, RunId, Store};
 use serde::Serialize;
 use tauri::State;
 
@@ -77,7 +77,7 @@ pub struct Current {
 }
 
 /// What `connection_read` returns. `snapshot` and `fingerprint` keep the JSON of
-/// `mynetdiag local --json` and `mynetdiag scan --json` (snake_case keys).
+/// `lagtrail local --json` and `lagtrail scan --json` (snake_case keys).
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ConnectionView {
@@ -99,7 +99,7 @@ fn read_local() -> (LocalSnapshot, LocalFingerprint) {
         None => local::Section::Ok { value: None },
     };
     let mut fingerprint = LocalFingerprint::from_snapshot(&snapshot, &dhcp);
-    fingerprint.add_wifi(mynetdiag_core::wifi::read().connection());
+    fingerprint.add_wifi(lagtrail_core::wifi::read().connection());
     (snapshot, fingerprint)
 }
 
@@ -114,7 +114,7 @@ fn parse_fingerprint(json: &str) -> Option<Fingerprint> {
 pub fn identify(
     store: &Store,
     local: LocalFingerprint,
-) -> mynetdiag_store::Result<(Fingerprint, Option<Measured>, Option<NetworkView>)> {
+) -> lagtrail_store::Result<(Fingerprint, Option<Measured>, Option<NetworkView>)> {
     let mut fingerprint = Fingerprint {
         local,
         public: PublicFingerprint::default(),
@@ -143,7 +143,7 @@ pub fn identify(
 fn matching_network(
     store: &Store,
     fingerprint: &Fingerprint,
-) -> mynetdiag_store::Result<Option<(NetworkRow, Fingerprint)>> {
+) -> lagtrail_store::Result<Option<(NetworkRow, Fingerprint)>> {
     let rows: Vec<(NetworkRow, Fingerprint)> = store
         .networks()?
         .into_iter()
@@ -165,7 +165,7 @@ pub fn name_network(
     fingerprint: &Fingerprint,
     label: &str,
     now: i64,
-) -> mynetdiag_store::Result<Option<NetworkView>> {
+) -> lagtrail_store::Result<Option<NetworkView>> {
     if gateway(fingerprint).is_none() {
         return Ok(None);
     }
@@ -277,11 +277,11 @@ pub fn connection_rename_network(
 
 #[cfg(test)]
 mod tests {
-    use mynetdiag_core::fingerprint::{Dhcp, Lookup};
-    use mynetdiag_platform::local::events::InterfaceRef;
-    use mynetdiag_platform::local::interfaces::InterfaceKind;
-    use mynetdiag_platform::permissions::PermissionState;
-    use mynetdiag_store::{FinishedRun, NewRun, ResultRow};
+    use lagtrail_core::fingerprint::{Dhcp, Lookup};
+    use lagtrail_platform::local::events::InterfaceRef;
+    use lagtrail_platform::local::interfaces::InterfaceKind;
+    use lagtrail_platform::permissions::PermissionState;
+    use lagtrail_store::{FinishedRun, NewRun, ResultRow};
 
     use super::*;
 

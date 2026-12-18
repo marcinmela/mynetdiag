@@ -7,7 +7,7 @@ use std::net::IpAddr;
 use std::sync::{Arc, Mutex};
 use std::time::SystemTime;
 
-use mynetdiag_probe::CancellationToken;
+use lagtrail_probe::CancellationToken;
 use serde::Serialize;
 
 use super::probes::Failure;

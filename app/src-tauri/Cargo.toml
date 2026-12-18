@@ -1,12 +1,12 @@
 [package]
-name = "mynetdiag-app"
-description = "MyNetDiag desktop app (Tauri 2)"
+name = "lagtrail-app"
+description = "Lagtrail desktop app (Tauri 2)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
-default-run = "mynetdiag-app"
+default-run = "lagtrail-app"
 
 [features]
 # S03 spike (ADR 005): at startup, check Wi-Fi and OS permissions and write a redacted report
@@ -20,13 +20,13 @@ spikes = []
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-mynetdiag-core = { path = "../../crates/mynetdiag-core" }
-mynetdiag-diagnosis = { path = "../../crates/mynetdiag-diagnosis" }
-mynetdiag-i18n.workspace = true
-mynetdiag-platform = { path = "../../crates/mynetdiag-platform" }
-mynetdiag-probe = { path = "../../crates/mynetdiag-probe" }
-mynetdiag-report = { path = "../../crates/mynetdiag-report" }
-mynetdiag-store = { path = "../../crates/mynetdiag-store" }
+lagtrail-core = { path = "../../crates/lagtrail-core" }
+lagtrail-diagnosis = { path = "../../crates/lagtrail-diagnosis" }
+lagtrail-i18n.workspace = true
+lagtrail-platform = { path = "../../crates/lagtrail-platform" }
+lagtrail-probe = { path = "../../crates/lagtrail-probe" }
+lagtrail-report = { path = "../../crates/lagtrail-report" }
+lagtrail-store = { path = "../../crates/lagtrail-store" }
 # Images from the UI (chart PNGs) arrive as base64 (S17).
 base64 = "0.23"
 serde = { version = "1", features = ["derive"] }
@@ -83,7 +83,7 @@ objc2-web-kit = { version = "0.3.2", default-features = false, features = [
 # Same as `[workspace.lints]`, except `unsafe_code`: the whole-tab screenshot (S17, ADR 022) asks
 # WKWebView for a snapshot through Objective-C, which needs `unsafe`. `forbid` cannot be relaxed
 # per module, so it is `deny` here and only `commands/export.rs`'s `snapshot` module opts in with
-# `#[allow(unsafe_code)]`, as in `mynetdiag-platform` (ADR 005).
+# `#[allow(unsafe_code)]`, as in `lagtrail-platform` (ADR 005).
 [lints.rust]
 unsafe_code = "deny"
 

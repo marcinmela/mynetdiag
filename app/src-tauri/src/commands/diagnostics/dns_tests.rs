@@ -1,9 +1,9 @@
 //! The DNS tests card of the Diagnostics tab (S21, ADR 026): what the Full diagnostics measured
 //! on each resolver, shaped for the screen. The findings themselves come from the diagnosis.
 
-use mynetdiag_core::scan::{ScanReport, StepResult};
-use mynetdiag_probe::dig::Transport;
-use mynetdiag_probe::dns_checks::{
+use lagtrail_core::scan::{ScanReport, StepResult};
+use lagtrail_probe::dig::Transport;
+use lagtrail_probe::dns_checks::{
     DnsCheckReport, DnssecVerdict, IdentityVerdict, LargeVerdict, ServerReport, ServerRole,
 };
 use serde::Serialize;
@@ -96,8 +96,8 @@ pub fn of(report: &ScanReport) -> Option<DnsTestsView> {
 mod tests {
     use std::time::Duration;
 
-    use mynetdiag_probe::ProbeStatus;
-    use mynetdiag_probe::dns_checks::{CacheResult, LargeResult, TransportResult};
+    use lagtrail_probe::ProbeStatus;
+    use lagtrail_probe::dns_checks::{CacheResult, LargeResult, TransportResult};
 
     use super::*;
 
@@ -150,8 +150,8 @@ mod tests {
         assert_eq!(json["servers"][0]["transports"][0]["transport"], "udp");
     }
 
-    fn exchange() -> mynetdiag_probe::dns_checks::Exchange {
-        mynetdiag_probe::dns_checks::Exchange {
+    fn exchange() -> lagtrail_probe::dns_checks::Exchange {
+        lagtrail_probe::dns_checks::Exchange {
             status: ProbeStatus::Ok,
             bytes: 1139,
             truncated: false,

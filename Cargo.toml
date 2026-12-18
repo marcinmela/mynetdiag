@@ -10,7 +10,7 @@ license = "MIT OR Apache-2.0"
 publish = false
 
 [workspace.dependencies]
-mynetdiag-i18n = { path = "crates/mynetdiag-i18n" }
+lagtrail-i18n = { path = "crates/lagtrail-i18n" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

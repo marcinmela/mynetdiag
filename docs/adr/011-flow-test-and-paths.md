@@ -19,7 +19,7 @@ same flow.
 
 ### Structure
 
-- Three public modules in `mynetdiag-probe`: `flow`, `trace` and `direction`. Each has a thin
+- Three public modules in `lagtrail-probe`: `flow`, `trace` and `direction`. Each has a thin
   async driver and a **pure analysis layer** over plain observations (`flow::stats`,
   `trace::analysis`, `direction::analyze_rx`), so every rule is tested on synthetic data.
 - The drivers are generic over `ProbeRunner`, a one-method trait that `Prober` implements. The
@@ -174,9 +174,9 @@ Each hop is classified by `trace::analysis::analyze`:
     seen, when more than 25 % of the dead probes were answered, or when the ratio falls in
     between.
 - **Counters.** The library takes them through the `RxCounter` trait, so it does not depend on
-  `mynetdiag-platform`. The app and the CLI (S08) pass S06's interface counters, read-only.
+  `lagtrail-platform`. The app and the CLI (S08) pass S06's interface counters, read-only.
   Packets are used where the OS gives them (macOS); Windows and Linux get only bytes from
-  `netdev`, which works the same way with more noise. `mynetdiag-platform` is a
+  `netdev`, which works the same way with more noise. `lagtrail-platform` is a
   dev-dependency for the `paths` example only.
 - **Direction** (`infer_direction`) combines the counters with the dead-flow path:
 
@@ -213,7 +213,7 @@ probes no further in later rounds. The second real run did not show this.
 
 ### Check on a real connection
 
-`cargo run -p mynetdiag-probe --example paths` runs the flow test (DNS/UDP 53 and TCP 443 to
+`cargo run -p lagtrail-probe --example paths` runs the flow test (DNS/UDP 53 and TCP 443 to
 1.1.1.1, ICMP echo spread over 1.1.1.1, 8.8.8.8 and 9.9.9.9; 12 flows × 6 attempts each), a
 traceroute over a DNS flow and an
 ICMP flow, a 10-round MTR, and either the dead-flow path and loss direction or, without dead

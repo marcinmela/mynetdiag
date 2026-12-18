@@ -4,6 +4,23 @@ Session notes (docs/PLAN.md, definition of done). Newest first.
 
 ## [Unreleased]
 
+### S25: The app is now called Lagtrail (2026-12-18)
+
+- **Renamed** from MyNetDiag (ADR 029): the product name, the package identifier
+  (`org.lagtrail.desktop`), the crates (`lagtrail-*`), the binaries, the npm package, the
+  `LAGTRAIL_*` environment overrides, the formats the app writes, the docs, the website and the
+  repository links (`marcinmela/lagtrail`; the repository itself is renamed just before merge).
+  Entries below keep the old name as written.
+- **Nothing is lost:** at the first start, data of the old name moves to the new folder and
+  database names, never overwriting. While MyNetDiag is still running, Lagtrail exits without
+  creating a database and moves the data at the next start. `MYNETDIAG_DATA_DIR` still works;
+  evidence bundles of the old format still open. Language and colour-scheme choices, kept by the
+  web view per identifier, fall back to the defaults once, and macOS asks for its permissions
+  again.
+- `docs/RELEASING.md`: how to turn on the website (Pages URL `https://marcinmela.github.io/lagtrail/`).
+- Owner's steps, not done here: register the domain, crates.io and npm names and store names if
+  wanted, and a trademark clearance before 1.0 (the name research is a screen, not a clearance).
+
 ### S25: Releases and updates, without code signing (2026-12-18)
 
 - **Release pipeline** (`.github/workflows/release.yml`, ADR 028): a tag `v1.2.3` or

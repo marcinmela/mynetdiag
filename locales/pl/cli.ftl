@@ -1,7 +1,7 @@
-# Wersja wiersza poleceń (mynetdiag-cli).
+# Wersja wiersza poleceń (lagtrail-cli).
 
 cli-usage =
-    Użycie: mynetdiag <polecenie> [opcje]
+    Użycie: lagtrail <polecenie> [opcje]
 
     Polecenia:
       local    Pokaż połączenie lokalne: interfejsy, trasy, DNS, proxy, VPN, liczniki i uprawnienia.
@@ -51,7 +51,7 @@ cli-permission-not-required = niepotrzebne w tym systemie
 cli-permission-unknown = nie udało się ustalić
 cli-permission-not-checked = nie sprawdzono
 
-## „mynetdiag local”
+## „lagtrail local”
 
 cli-local-title = { -app-name }: połączenie lokalne
 cli-local-unsupported = jeszcze niedostępne w tym systemie
@@ -98,7 +98,7 @@ cli-local-permission-local-network = Sieć lokalna: { $state }
 cli-local-permission-icmp = Ping bez uprawnień administratora: { $state }
 cli-local-permission-cli = W macOS narzędzie wiersza poleceń dostaje te uprawnienia od aplikacji, w której działa, np. od terminala, a nie od { -app-name }.
 
-## „mynetdiag local --watch”
+## „lagtrail local --watch”
 
 cli-watch-started = Obserwuję zmiany sieci ({ $source }). Naciśnij Ctrl+C, aby zakończyć.
 cli-watch-source-route-socket = powiadomienia systemu
@@ -113,7 +113,7 @@ cli-event-addresses = { $interface }: zmieniły się adresy.
 cli-event-dns = Zmieniły się serwery DNS.
 cli-event-local-network = Uprawnienie „Sieć lokalna”: { $state }
 
-## „mynetdiag scan”
+## „lagtrail scan”
 
 cli-scan-title = { -app-name }: szybki skan
 cli-scan-progress-fingerprint = Odczytuję odcisk sieci…

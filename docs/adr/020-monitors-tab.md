@@ -121,7 +121,7 @@ While zoomed, the range stops following "now"; "Zoomed · show all" resets it.
   series only when it is on. A series hidden through the legend was not free. In WKWebView, on the
   week below, it made each pan step 26 ms instead of 4.7 ms (see Verification). The maximum also
   widens the axis to every spike, while the band is the view. The switch is remembered between
-  runs (`localStorage`, key `mynetdiag.monitors`), so someone hunting short spikes turns it on
+  runs (`localStorage`, key `lagtrail.monitors`), so someone hunting short spikes turns it on
   once. _Rejected:_ on by default. It flattens the band, and on the CI runners it makes rendering a
   week 2.5–3.6× slower (30–77 ms, see Verification).
 
@@ -193,7 +193,7 @@ DESIGN §10.1's four templates are lists of S15 configurations with intervals
 ### 8. A synthetic week (`--monitors-seed-week`)
 
 Acceptance needs a week of data, and real monitoring data must never be used. Running
-`MYNETDIAG_DATA_DIR=<empty folder> mynetdiag-app --monitors-seed-week` does this:
+`LAGTRAIL_DATA_DIR=<empty folder> lagtrail-app --monitors-seed-week` does this:
 
 - **Ten monitors** on documentation addresses, `example.com` and the gateway.
 - **Seven days of samples**, ending now, from a seeded generator:
@@ -207,7 +207,7 @@ Acceptance needs a week of data, and real monitoring data must never be used. Ru
 
 Safety:
 
-- It refuses without `MYNETDIAG_DATA_DIR`, or on a database that has monitors or samples.
+- It refuses without `LAGTRAIL_DATA_DIR`, or on a database that has monitors or samples.
 - It marks the database synthetic (`kv`). On such a database the app runs no scheduler, so a
   seeded database never sends a probe and never mixes real samples with generated ones.
 - `monitors_status.synthetic` makes the tab show a banner, and the range ends at the newest sample.

@@ -1,6 +1,6 @@
 # Application shell: sidebar, common texts.
 
--app-name = MyNetDiag
+-app-name = Lagtrail
 
 shell-app-name = { -app-name }
 shell-navigation = Main navigation

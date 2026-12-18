@@ -14,7 +14,7 @@ the code those tests run. A one-off local measurement on `main` (8137c76, macOS)
 | Rust, whole workspace    | 84.5 % of 21,692 | 450 tests run, 22 ignored (fault lab, internet)            |
 | UI, every file in `src/` | 82.3 % of 2,275  | 106 tests; without the S04 benchmark page in `src/spikes/` |
 
-Low spots in Rust: `mynetdiag-lab` and `mynetdiag-core/src/monitor/exec.rs`, whose tests need the
+Low spots in Rust: `lagtrail-lab` and `lagtrail-core/src/monitor/exec.rs`, whose tests need the
 Linux fault lab and are `#[ignore]`d elsewhere (ADR 012), and the thin Tauri command and tray
 modules in `app/src-tauri`.
 
@@ -42,13 +42,13 @@ Option 2.
   uploads `target/coverage/` (LCOV and HTML for both parts) as the artifact `coverage`, kept 14
   days.
 - macOS because it is the only platform with real adapters until stage 7; on Linux and Windows most
-  of `mynetdiag-platform` returns `Unsupported`.
+  of `lagtrail-platform` returns `Unsupported`.
 - `cargo-llvm-cov` is installed with `cargo install --version 0.9.4 --locked`. ADR 008 allows only
   GitHub-owned actions plus `dtolnay/rust-toolchain` and `Swatinem/rust-cache`, so an install
   action would need a settings change. `Swatinem/rust-cache` caches `~/.cargo/bin` by default, so
   later runs should skip the build.
 - The UI counts **every** file under `app/ui/src`, also one no test imports, except tests, the test
-  setup and `src/spikes/` (the S04 benchmark page, built only with `MYNETDIAG_SPIKES=1`).
+  setup and `src/spikes/` (the S04 benchmark page, built only with `LAGTRAIL_SPIKES=1`).
   `npm test` is unchanged; coverage runs only with `npm run test:coverage`.
 - No hosted coverage service.
 
@@ -57,7 +57,7 @@ Option 2.
 - Each PR shows its coverage in the job summary; a reviewer compares it with `main` by hand.
 - The job adds one macOS run (an instrumented build of the workspace) to every CI run; it runs in
   parallel with the others.
-- Tests ignored outside the fault lab do not count, so `mynetdiag-lab` looks worse than it is. Code
+- Tests ignored outside the fault lab do not count, so `lagtrail-lab` looks worse than it is. Code
   behind `cfg(target_os = "linux")` or `"windows"` is not measured at all until those platforms get
   a coverage run of their own.
 - A threshold can be added later (Option 3), once the numbers have been stable for a few stages.

@@ -42,7 +42,7 @@ export const useMonitorsStore = create<MonitorsState>()(
       setShowMax: (showMax) => set({ showMax }),
     }),
     {
-      name: 'mynetdiag.monitors',
+      name: 'lagtrail.monitors',
       version: 1,
       partialize: (state) => ({ showMax: state.showMax }),
     },

@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use mynetdiag_store::{NewMonitor, SampleRow, SampleStatus};
+use lagtrail_store::{NewMonitor, SampleRow, SampleStatus};
 use serde_json::json;
 
 use super::*;
@@ -198,7 +198,7 @@ fn the_soak_set_fits_the_budget_and_is_created_once() {
 fn gaps_are_listed_with_their_reason() {
     let (m, _rx) = service();
     m.db.lock()
-        .insert_gap(1_000, 2_000, mynetdiag_store::GapReason::Sleep)
+        .insert_gap(1_000, 2_000, lagtrail_store::GapReason::Sleep)
         .unwrap();
     assert_eq!(
         m.gaps(0, 10_000).unwrap(),
@@ -213,7 +213,7 @@ fn gaps_are_listed_with_their_reason() {
 /// The binary layout, pinned by bytes the UI's decoder reads too (`series.test.ts`, S16).
 #[test]
 fn series_bytes_match_the_ui_fixtures() {
-    use mynetdiag_store::{AggRow, Level, Series};
+    use lagtrail_store::{AggRow, Level, Series};
     let hex = |bytes: &[u8]| bytes.iter().map(|b| format!("{b:02x}")).collect::<String>();
     let t = 1_765_000_200_000;
     let agg = Series::Agg {

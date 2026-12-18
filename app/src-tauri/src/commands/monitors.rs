@@ -5,7 +5,7 @@
 
 use std::sync::Arc;
 
-use mynetdiag_store::MonitorId;
+use lagtrail_store::MonitorId;
 use tauri::{Manager, State};
 
 use super::{CommandError, CommandResult};
@@ -17,8 +17,8 @@ use crate::monitors::{
     TemplatePlanItem, TemplateResult, notify, seed,
 };
 use crate::state::AppState;
-use mynetdiag_core::monitor::alerts::AlertNotice;
-use mynetdiag_store::AlertRuleId;
+use lagtrail_core::monitor::alerts::AlertNotice;
+use lagtrail_store::AlertRuleId;
 
 /// Starts monitoring (`commands::setup`).
 pub fn setup(app: &mut tauri::App) {

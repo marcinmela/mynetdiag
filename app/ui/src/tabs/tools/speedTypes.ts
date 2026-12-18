@@ -1,4 +1,4 @@
-// Shapes of the speed test (S22, ADR 027): `mynetdiag_core::speed` and `app/src-tauri/src/speed.rs`.
+// Shapes of the speed test (S22, ADR 027): `lagtrail_core::speed` and `app/src-tauri/src/speed.rs`.
 // Each mirrors the Rust type named in its comment; keep the two in step.
 import type { FindingView } from '../diagnostics/types';
 

@@ -1,4 +1,4 @@
-// Pseudo-language en-XA: the same mapping as crates/mynetdiag-i18n/src/pseudo.rs.
+// Pseudo-language en-XA: the same mapping as crates/lagtrail-i18n/src/pseudo.rs.
 
 const FROM = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const TO = [...'ȧƀƈḓḗƒɠħīĵķŀḿƞǿƥɋřşŧŭṽẇẋẏẑȦƁƇḒḖƑƓĦĪĴĶĿḾȠǾƤɊŘŞŦŬṼẆẊẎẐ'];

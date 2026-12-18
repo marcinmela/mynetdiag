@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Checks a MyNetDiag monitor soak run (S15, ADR 019) from its database, by counts only.
+"""Checks a Lagtrail monitor soak run (S15, ADR 019) from its database, by counts only.
 
-Usage: python3 tools/monitors-soak/check.py <data folder or mynetdiag.sqlite3>
+Usage: python3 tools/monitors-soak/check.py <data folder or lagtrail.sqlite3>
 
 It opens the database read-only and prints numbers: sizes, runs per monitor, statuses, gaps and
 their reasons. It never prints addresses, names of networks or any measured value, so the output
@@ -29,7 +29,7 @@ STALLED_ALLOWED = 0.01
 
 def open_db(path):
     if os.path.isdir(path):
-        path = os.path.join(path, "mynetdiag.sqlite3")
+        path = os.path.join(path, "lagtrail.sqlite3")
     if not os.path.exists(path):
         sys.exit(f"no database at the given path")
     size = os.path.getsize(path)

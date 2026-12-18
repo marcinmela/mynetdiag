@@ -120,9 +120,9 @@ Each signer switches on when its secrets exist (names in docs/RELEASING.md):
 
 ### 8. The name
 
-Research for "MyNetDiag" and alternatives went to the owner, who chose **Lagtrail**
-(2026-12-18). The rename is a separate pull request, with its own ADR, so this one stays about
-releases. A rename touches the bundle identifier, the data folder and the update addresses, which
+Research for the working name, MyNetDiag, and alternatives went to the owner, who chose
+**Lagtrail** (2026-12-18). The rename is a separate pull request with its own ADR
+([029](029-application-name.md)), so this one stays about releases. A rename touches the bundle identifier, the data folder and the update addresses, which
 are built into every release, so it lands before the first public release. To keep it mechanical,
 the name lives in few places here: `productName` and `identifier` in `tauri.conf.json` (the
 bundles' file names and the draft release's title follow `productName`) and the `repository!`

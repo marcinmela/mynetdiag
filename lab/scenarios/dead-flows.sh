@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # dead-flows: the ISP drops a fixed subset of TCP and UDP flows, chosen by a hash of the
-# 5-tuple (nftables jhash). This reproduces the failure MyNetDiag grew out of (DESIGN §2):
+# 5-tuple (nftables jhash). This reproduces the failure Lagtrail grew out of (DESIGN §2):
 # some source ports never work, the rest always do. Sourced by lab.sh.
 
 # shellcheck disable=SC2034 # read by lab.sh list

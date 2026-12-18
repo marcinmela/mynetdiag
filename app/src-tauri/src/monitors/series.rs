@@ -16,7 +16,7 @@
 //! `p10`, `p50`, `p90`, `max` (NaN when the bucket has no ok value). Times are Unix
 //! milliseconds. Gaps come separately (`monitors_gaps`).
 
-use mynetdiag_store::{Level, Resolution, Series};
+use lagtrail_store::{Level, Resolution, Series};
 
 pub const VERSION: u8 = 1;
 pub const RAW_COLUMNS: u16 = 5;

@@ -7,7 +7,7 @@
       "ssid": true
     },
     "anonymizedNote": "Values in brackets, such as [local-1] or [mac-1], replace addresses and names that identify this network. The same value has the same replacement throughout the report.",
-    "footer": "Made with MyNetDiag 0.1.0 on 2026-12-15 07:00.",
+    "footer": "Made with Lagtrail 0.1.0 on 2026-12-15 07:00.",
     "format": 1,
     "generated": 1797314400000,
     "language": "en",
@@ -15,7 +15,7 @@
       {
         "blocks": [
           {
-            "text": "MyNetDiag tested this internet connection 5 times, between 2026-12-01 09:50 and 2026-12-01 10:30.",
+            "text": "Lagtrail tested this internet connection 5 times, between 2026-12-01 09:50 and 2026-12-01 10:30.",
             "type": "paragraph"
           },
           {
@@ -417,29 +417,29 @@
       "publicAddress": true,
       "ssid": true
     },
-    "app": "MyNetDiag",
+    "app": "Lagtrail",
     "appVersion": "0.1.0",
     "created": 1797314400000,
     "files": [
       {
         "path": "report.json",
-        "sha256": "c528d531543e90ce293295385716c8789ac69714445382912c38cf147d947c42",
-        "size": 14910
+        "sha256": "c520402dfa59f57e58122cc429874f800aa8a93c2cb0bb2be22e432b2487e63c",
+        "size": 14908
       },
       {
         "path": "report.html",
-        "sha256": "488064bc05a47577ae88551b045d4a20e376291f98694f49ba6a2140f44850f4",
-        "size": 11213
+        "sha256": "6e7489ab58b5ccd66984d05c26c308ef82cd3f85d01b6f3dcd5e2bc921577c05",
+        "size": 11211
       },
       {
         "path": "report.md",
-        "sha256": "ca2c8214b996263259c0b49da5d1fd59b75101bfd1b0f1da377c522172fb0c2b",
-        "size": 8082
+        "sha256": "5ee112966e69162a5d5b6bb9de291f1a8f759af1f51e8a2a459636c224f0eeb6",
+        "size": 8080
       },
       {
         "path": "ticket.txt",
-        "sha256": "2dc30e8c22b0b3fed3bdcc691ae32e266a7b283b2495ba3defe3b5ae79336d04",
-        "size": 900
+        "sha256": "0892edb1a30339f067407ef3dd4d0d4454ed3723755fb5fe73bd4f2f543d0715",
+        "size": 899
       },
       {
         "path": "data/matrix.csv",
@@ -447,7 +447,7 @@
         "size": 1101
       }
     ],
-    "format": "mynetdiag-evidence-bundle",
+    "format": "lagtrail-evidence-bundle",
     "language": "en",
     "replaced": {
       "localAddress": 2,
@@ -457,5 +457,5 @@
     },
     "version": 1
   },
-  "ticket": "Internet connection problem\n\nProblem: Flow-dependent loss (evidence level: certain). Seen in 2 of 5 tests between 2026-12-01 09:50 and 2026-12-01 10:30.\nEvidence:\n- Flow test: flow-dependent loss\n- Dead flows (never answered): 14\n- Share of dead flows: 47%\n- Flows that always or never work: 100%\nConnection: AS64500 ExampleNet, public address [public-1].\nAlready tried:\n- Wi-Fi instead of cable: Fault\n- Router restart: OK\n- Cable instead of Wi-Fi: OK\nPlease check:\n- the aggregated links (LAG, ECMP) and load-balanced paths towards this customer: some connections, told apart by their addresses and ports, are always dropped while the others always work.\n- your logs for the customer's session and NAT before the router restart: the restart renewed the session with you, and the fault cleared at the same time.\n\nThe full report with the measurements is attached. MyNetDiag 0.1.0, 2026-12-15 07:00.\n"
+  "ticket": "Internet connection problem\n\nProblem: Flow-dependent loss (evidence level: certain). Seen in 2 of 5 tests between 2026-12-01 09:50 and 2026-12-01 10:30.\nEvidence:\n- Flow test: flow-dependent loss\n- Dead flows (never answered): 14\n- Share of dead flows: 47%\n- Flows that always or never work: 100%\nConnection: AS64500 ExampleNet, public address [public-1].\nAlready tried:\n- Wi-Fi instead of cable: Fault\n- Router restart: OK\n- Cable instead of Wi-Fi: OK\nPlease check:\n- the aggregated links (LAG, ECMP) and load-balanced paths towards this customer: some connections, told apart by their addresses and ports, are always dropped while the others always work.\n- your logs for the customer's session and NAT before the router restart: the restart renewed the session with you, and the fault cleared at the same time.\n\nThe full report with the measurements is attached. Lagtrail 0.1.0, 2026-12-15 07:00.\n"
 }

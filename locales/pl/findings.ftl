@@ -1,4 +1,4 @@
-# Wnioski silnika diagnozy (mynetdiag-diagnosis, ADR 014), wspólne dla wiersza poleceń i aplikacji.
+# Wnioski silnika diagnozy (lagtrail-diagnosis, ADR 014), wspólne dla wiersza poleceń i aplikacji.
 #
 # Każdy wniosek ma tytuł i tekst „-detail”. Tekst może używać faktów diagnozy jako zmiennych,
 # nazwanych jak w komunikatach „diag-fact-” poniżej (np. { $flow_dead }). Liczby i numery przeskoków

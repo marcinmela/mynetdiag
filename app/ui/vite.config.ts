@@ -7,8 +7,8 @@ const uiRoot = import.meta.dirname;
 const repoRoot = path.resolve(uiRoot, '../..');
 
 // S04 spike pages (docs/adr/006-charts-and-timer-limits.md): only in builds made with
-// MYNETDIAG_SPIKES=1, never in a normal build. `npm run dev` serves them anyway.
-const spikeEntries: Record<string, string> = process.env.MYNETDIAG_SPIKES
+// LAGTRAIL_SPIKES=1, never in a normal build. `npm run dev` serves them anyway.
+const spikeEntries: Record<string, string> = process.env.LAGTRAIL_SPIKES
   ? { 'charts-bench': path.join(uiRoot, 'spikes/charts-bench.html') }
   : {};
 

@@ -5,7 +5,7 @@ import type { Catalog, Language, Resource } from './types';
 /**
  * Picks the first requested locale that matches an available language: exact match,
  * then the same language without a region (`pl-PL` → `pl`), then any region (`pt` → `pt-BR`).
- * Mirrors `negotiate` in crates/mynetdiag-i18n.
+ * Mirrors `negotiate` in crates/lagtrail-i18n.
  */
 export function negotiate(
   requested: readonly string[],

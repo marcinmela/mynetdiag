@@ -29,10 +29,10 @@ export const MONITOR_KINDS: readonly MonitorKind[] = [
   'speed',
 ];
 
-/** `mynetdiag_probe::dig::Transport`: how a DNS monitor asks (S21). */
+/** `lagtrail_probe::dig::Transport`: how a DNS monitor asks (S21). */
 export type DnsProtocol = 'udp' | 'tcp' | 'dot' | 'doh' | 'doq';
 
-/** `mynetdiag_core::monitor::MonitorConfig`: tagged by `kind`, unknown fields refused. */
+/** `lagtrail_core::monitor::MonitorConfig`: tagged by `kind`, unknown fields refused. */
 export type MonitorConfig =
   | { kind: 'icmp'; target: string; count?: number; payloadLen?: number; timeoutMs?: number }
   | { kind: 'tcp'; target: string; port: number; timeoutMs?: number }
@@ -166,7 +166,7 @@ export function alertMetrics(kind: MonitorKind): readonly AlertMetric[] {
   return kind === 'wifi' ? ['signal-p50'] : ALERT_METRICS;
 }
 
-/** `mynetdiag_core::monitor::alerts::Phase`. */
+/** `lagtrail_core::monitor::alerts::Phase`. */
 export type AlertPhase = 'ok' | 'pending' | 'raised' | 'clearing';
 
 export interface AlertRuleView {

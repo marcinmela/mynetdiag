@@ -1,0 +1,37 @@
+[package]
+name = "lagtrail-report"
+description = "Lagtrail reports, anonymisation, evidence bundles"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["pdf"]
+# The PDF report through Typst (ADR 023): about 30 MB of the binary.
+pdf = ["dep:typst", "dep:typst-layout", "dep:typst-pdf"]
+
+[dependencies]
+fluent-bundle = "0.16"
+lagtrail-core = { path = "../lagtrail-core" }
+lagtrail-diagnosis = { path = "../lagtrail-diagnosis" }
+lagtrail-i18n.workspace = true
+lagtrail-platform = { path = "../lagtrail-platform" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+typst = { version = "0.15.1", optional = true }
+typst-layout = { version = "0.15.1", optional = true }
+typst-pdf = { version = "0.15.1", optional = true }
+zip = { version = "9.9", default-features = false, features = ["deflate-flate2"] }
+
+[dev-dependencies]
+lopdf = { version = "0.48", default-features = false }
+
+[lints]
+workspace = true
+
+[[example]]
+name = "sample"
+required-features = ["pdf"]

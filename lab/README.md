@@ -1,6 +1,6 @@
 # Fault lab
 
-A small internet in Linux network namespaces, with the faults MyNetDiag has to recognise
+A small internet in Linux network namespaces, with the faults Lagtrail has to recognise
 (DESIGN §16, [ADR 012](../docs/adr/012-fault-lab.md)). The `Fault lab` workflow builds it on a
 GitHub runner and runs one integration test per scenario.
 
@@ -51,7 +51,7 @@ your own and shape that container's link with `tc` (a `tbf` with a deep queue fo
 docker network create s22-net
 docker run -d --name s22-speedsrv --network s22-net --cap-add NET_ADMIN \
   -p 127.0.0.1:18080:8080 -v "$PWD/lab/servers:/srv:ro" mnd-lab-dev python3 /srv/speedsrv.py
-cargo run -p mynetdiag-core --example speed_lab -- ndt7 ws://127.0.0.1:18080 127.0.0.1 10
+cargo run -p lagtrail-core --example speed_lab -- ndt7 ws://127.0.0.1:18080 127.0.0.1 10
 docker rm -f s22-speedsrv && docker network rm s22-net
 ```
 
@@ -105,9 +105,9 @@ The integration tests need a user with passwordless `sudo` (GitHub runners have 
 
 ```sh
 lab/run-tests.sh                    # all lab tests; fails unless every one ran and passed
-MYNETDIAG_LAB_DUMP=/tmp/d lab/run-tests.sh diagnosis   # keep the diagnosis tests' JSON
+LAGTRAIL_LAB_DUMP=/tmp/d lab/run-tests.sh diagnosis   # keep the diagnosis tests' JSON
 lab/run-tests.sh dead_flows         # a subset
-MYNETDIAG_LAB_KEEP=1 lab/run-tests.sh mtu   # keep the last lab for `lab.sh status`
+LAGTRAIL_LAB_KEEP=1 lab/run-tests.sh mtu   # keep the last lab for `lab.sh status`
 ```
 
 They also run on macOS in a privileged Linux container (for example with Docker under Colima),
@@ -116,7 +116,7 @@ then stands in for the runner's.
 
 ## From tests
 
-The `mynetdiag-lab` crate wraps `lab.sh` for Rust tests:
+The `lagtrail-lab` crate wraps `lab.sh` for Rust tests:
 
 ```rust
 let lab = Lab::start(&Scenario::DeadFlows { percent: 50, seed: 1, direction: Direction::Both })?;
@@ -128,7 +128,7 @@ let report = lab.scan(env!("CARGO_BIN_EXE_lab-scan"), &quick_scan_with(&lab_targ
 - `Lab::start` builds a fresh lab for each test, so no state (conntrack entries, learned path
   MTUs) leaks between tests. Only one lab exists at a time: `start` waits for the previous one to
   be dropped.
-- `Lab::probe` runs `mynetdiag-probe` probes on the computer through the crate's `lab-probe`
+- `Lab::probe` runs `lagtrail-probe` probes on the computer through the crate's `lab-probe`
   binary, and `Lab::dig` whole DNS queries (UDP, TCP, DoT, DoH, DoQ) through `lab-dig`.
 - `Lab::start` passes the crate's `lab-doq` binary (DNS over QUIC, forwarding to TCP 53 on the
   same address) to `lab.sh up --doq`. Python's standard library has no QUIC.
@@ -151,9 +151,9 @@ let report = lab.scan(env!("CARGO_BIN_EXE_lab-scan"), &quick_scan_with(&lab_targ
    `scenario_apply`. Put nftables rules in tables named `mnd_scen*`, servers under
    `start_server <node> scenario-<id>`, and change only the link qdiscs and MTUs. `lab.sh reset`
    clears exactly these.
-2. Add a `Scenario` variant in `crates/mynetdiag-lab/src/lib.rs` (a unit test checks that every
+2. Add a `Scenario` variant in `crates/lagtrail-lab/src/lib.rs` (a unit test checks that every
    script has one).
-3. Add an integration test in `crates/mynetdiag-lab/tests/scenarios.rs` that shows the scenario
+3. Add an integration test in `crates/lagtrail-lab/tests/scenarios.rs` that shows the scenario
    does what it claims, next to a control (the baseline test or a variant of the scenario).
-4. Add the findings the diagnosis should give in `crates/mynetdiag-lab/tests/diagnosis.rs`, and
+4. Add the findings the diagnosis should give in `crates/lagtrail-lab/tests/diagnosis.rs`, and
    to the table in ADR 014.

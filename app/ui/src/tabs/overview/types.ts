@@ -18,7 +18,7 @@ export interface SeriesStats {
   jitterMs: number | null;
 }
 
-/** `scan::SkipReason` (crates/mynetdiag-core). */
+/** `scan::SkipReason` (crates/lagtrail-core). */
 export type SkipReason =
   'no_gateway' | 'local_network_blocked' | 'no_dns_servers' | 'no_dead_flows' | 'not_reached';
 
@@ -58,10 +58,10 @@ export type PathNode =
   | { segment: 'internet'; health: Health; targets: number; stats: SeriesStats | null }
   | { segment: 'dns'; health: Health; servers: string[]; stats: SeriesStats | null };
 
-/** `mynetdiag_diagnosis::Kind`. */
+/** `lagtrail_diagnosis::Kind`. */
 export type FindingKind = 'problem' | 'location' | 'note' | 'warning' | 'healthy';
 
-/** `summary::FindingRef`. The message ids come from Rust (`mynetdiag_diagnosis::messages`). */
+/** `summary::FindingRef`. The message ids come from Rust (`lagtrail_diagnosis::messages`). */
 export interface FindingRef {
   id: string;
   kind: FindingKind | null;

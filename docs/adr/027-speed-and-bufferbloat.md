@@ -31,7 +31,7 @@ the servers for speed and responsiveness tests are available and on what terms.
 - The settings (`kv` key `speed.settings`) hold the server, the data limits and the latency
   target; the Settings tab edits them.
 - M-Lab URLs carry access tokens. `Ndt7Server`'s `Debug` leaves them out, and they are never
-  logged or stored. The client names itself with `client_name=mynetdiag&client_version=…`.
+  logged or stored. The client names itself with `client_name=lagtrail&client_version=…`.
 - Locate answers `204` when M-Lab has no capacity or the client is over its daily limit. The test
   then fails with "no server", and the UI suggests trying later or using an own server.
 - _Rejected:_ the `ndt7-client` crate. It brings its own HTTP and WebSocket stack and its own TLS
@@ -48,7 +48,7 @@ server" of PLAN F2–F4 without a server of one's own. What was checked, and whe
   (<https://speed.cloudflare.com/>, <https://speed.cloudflare.com/about>). Its AIM data is
   published through M-Lab (<https://blog.cloudflare.com/aim-database-for-internet-quality/>).
   Cloudflare's library sends the results to Cloudflare after the test, in a separate request
-  (<https://github.com/cloudflare/speedtest>). **MyNetDiag sends no results**: only the
+  (<https://github.com/cloudflare/speedtest>). **Lagtrail sends no results**: only the
   transfers. Nothing from this client reaches that pipeline or M-Lab. The endpoints' own server
   logs are not documented; they are under Cloudflare's privacy policy, like any website visit.
 - **Terms.** No terms are written for third-party clients of `__down`/`__up`, either way.
@@ -64,7 +64,7 @@ server" of PLAN F2–F4 without a server of one's own. What was checked, and whe
   requests during the transfers. The app keeps its own ICMP/TCP probes (§5), to the latency
   target (default `1.1.1.1`, Cloudflare's resolver).
 
-### 2. The ndt7 client (`mynetdiag_probe::speed::ndt7`)
+### 2. The ndt7 client (`lagtrail_probe::speed::ndt7`)
 
 Written from the spec (v0.11):
 
@@ -93,7 +93,7 @@ this adds **no crate**.
 - _Rejected:_ `tokio-tungstenite`. It adds about 12 crates (its own `sha1`, `rand` 0.9 and
   `digest`), all MIT or Apache-2.0, for a small part of the protocol.
 
-### 3. The HTTP option (`mynetdiag_probe::speed::http`)
+### 3. The HTTP option (`lagtrail_probe::speed::http`)
 
 - Four parallel HTTP/1.1 connections by default, one to eight. A download body that ends early is
   asked for again on the same connection. When a server closes a connection after a request,
@@ -177,10 +177,10 @@ warning. A lab responsiveness server can be `networkQuality -S` on a Mac.
 
 - **The Cloudflare text** says that the test sends data to speed.cloudflare.com, that Cloudflare
   sees the public IP address as any website does, under its privacy policy (linked), and that
-  MyNetDiag sends it no results, so nothing is published.
+  Lagtrail sends it no results, so nothing is published.
 - No kind's consent covers another's. Each can be withdrawn in Settings.
 - **Without consent nothing is sent:** no lookup, no connection, no latency probe. Every path goes
-  through `mynetdiag_core::speed::start`, which checks the policy before anything else: the
+  through `lagtrail_core::speed::start`, which checks the policy before anything else: the
   Tools tab command, the monitor executor and any later caller.
 
 ### 8. Metered connections
@@ -363,7 +363,7 @@ or bundle reads it.
 
 Automated (all synthetic; documentation addresses and `example.com` only):
 
-- **`mynetdiag-probe`:**
+- **`lagtrail-probe`:**
   - WebSocket: RFC 6455's accept key, masking, a parser fed in pieces, fragmented text, pings,
     close, protocol errors;
   - ndt7 against a loopback ndt7 server written from the spec: download (bytes, rates, server
@@ -373,7 +373,7 @@ Automated (all synthetic; documentation addresses and `example.com` only):
   - Locate answers, tokens kept out of `Debug`;
   - HTTP option against a loopback server: parallel streams, repeated requests, the upload
     limit, a 404, a refused connection, URL checks.
-- **`mynetdiag-core`:**
+- **`lagtrail-core`:**
   - the policy: no consent (and the other kind's consent), an older consent text, metered with
     and without the per-test confirmation, monitors on metered, unknown metered, the data limits,
     M-Lab's 4 automated and 40 daily tests, settings fallbacks, local midnight;
@@ -391,9 +391,9 @@ Automated (all synthetic; documentation addresses and `example.com` only):
   - the scheduler: a bufferbloat monitor and a manual test each make a `load` gap, nothing else
     runs inside it, samples resume after;
   - monitor configurations, limits, intervals and packet costs.
-- **`mynetdiag-store`:** tests stored, listed, summed per day and deleted; a deleted monitor
+- **`lagtrail-store`:** tests stored, listed, summed per day and deleted; a deleted monitor
   leaves its tests; the new gap reason.
-- **`mynetdiag-diagnosis`:**
+- **`lagtrail-diagnosis`:**
   - the committed fixture is the builder's output, with documentation values only;
   - each scenario's findings and levels;
   - the thresholds' ladder, and a thin sample is never strong;

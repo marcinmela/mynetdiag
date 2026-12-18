@@ -59,7 +59,7 @@ settings-speed-server-cloudflare = Cloudflare
 settings-speed-server-ndt7 = Własny serwer ndt7
 settings-speed-server-http = Własny serwer HTTP
 settings-speed-server-mlab-help = Najbliższy serwer Measurement Lab, wybierany automatycznie. M-Lab publikuje każdy test razem z Twoim publicznym adresem IP.
-settings-speed-server-cloudflare-help = Publiczne adresy testu prędkości Cloudflare (speed.cloudflare.com), przez HTTPS. Cloudflare widzi Twój adres IP jak każda strona; MyNetDiag nie wysyła mu wyników, więc nic nie jest publikowane.
+settings-speed-server-cloudflare-help = Publiczne adresy testu prędkości Cloudflare (speed.cloudflare.com), przez HTTPS. Cloudflare widzi Twój adres IP jak każda strona; Lagtrail nie wysyła mu wyników, więc nic nie jest publikowane.
 settings-speed-ndt7-url = Adres serwera ndt7
 settings-speed-ndt7-url-help = Adres bazowy Twojego ndt-server, zaczynający się od wss:// lub ws://.
 settings-speed-download-url = Adres URL pobierania
@@ -86,7 +86,7 @@ settings-speed-consent-withdraw = Wycofaj
 ## Updates (S25, ADR 028)
 
 settings-updates = Aktualizacje
-settings-updates-help = MyNetDiag szuka nowej wersji tylko po naciśnięciu „Sprawdź teraz” albo raz dziennie, jeśli włączysz automatyczne sprawdzanie. Sprawdzenie pobiera mały plik z GitHuba, który widzi Twój adres IP, jak przy każdym pobieraniu. Nie wysyła żadnego identyfikatora, informacji o Twojej sieci ani danych o użyciu. Każda aktualizacja jest weryfikowana kluczem podpisującym projektu przed instalacją.
+settings-updates-help = Lagtrail szuka nowej wersji tylko po naciśnięciu „Sprawdź teraz” albo raz dziennie, jeśli włączysz automatyczne sprawdzanie. Sprawdzenie pobiera mały plik z GitHuba, który widzi Twój adres IP, jak przy każdym pobieraniu. Nie wysyła żadnego identyfikatora, informacji o Twojej sieci ani danych o użyciu. Każda aktualizacja jest weryfikowana kluczem podpisującym projektu przed instalacją.
 # $version – the version of this copy, e.g. 1.0.0
 settings-updates-current = Zainstalowana wersja: { $version }
 settings-updates-unavailable = Aktualizacje są dostępne tylko w aplikacji desktopowej.
@@ -106,14 +106,14 @@ settings-updates-last-failed = Ostatnie sprawdzenie nie powiodło się.
 settings-updates-up-to-date = Masz najnowszą wersję.
 # $version – the new version, e.g. 1.1.0
 settings-updates-available = Dostępna jest wersja { $version }
-settings-updates-install-help = MyNetDiag pobierze ją, sprawdzi jej podpis i zainstaluje. Monitory wstrzymają się na czas ponownego uruchomienia.
+settings-updates-install-help = Lagtrail pobierze ją, sprawdzi jej podpis i zainstaluje. Monitory wstrzymają się na czas ponownego uruchomienia.
 settings-updates-install = Pobierz i zainstaluj
 settings-updates-package-manager = Ta kopia została zainstalowana z pakietu .deb lub .rpm: zainstaluj aktualizację menedżerem pakietów albo pobierz ją ze strony wydań.
 settings-updates-dev-build = Ta kopia nie jest zainstalowaną aplikacją (np. wersja deweloperska), więc nie może sama instalować aktualizacji.
 # $version – the version that was installed
 settings-updates-installed = Wersja { $version } jest zainstalowana
-settings-updates-restart-help = Uruchom MyNetDiag ponownie, aby dokończyć aktualizację.
+settings-updates-restart-help = Uruchom Lagtrail ponownie, aby dokończyć aktualizację.
 settings-updates-restart = Uruchom ponownie
 # System notification when the automatic check finds an update. $version – the new version
-settings-updates-notification-title = Dostępny jest MyNetDiag { $version }
+settings-updates-notification-title = Dostępny jest Lagtrail { $version }
 settings-updates-notification-body = Otwórz Ustawienia → Aktualizacje, aby go zainstalować.

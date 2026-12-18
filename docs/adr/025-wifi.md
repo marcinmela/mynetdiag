@@ -27,7 +27,7 @@ it may reach the repository (ADR 007).
 
 ### 1. Reading: a reason for every "nothing", never a fault
 
-`mynetdiag_core::wifi::read` returns a `WifiRead`: `Associated(connection)`, or why there is
+`lagtrail_core::wifi::read` returns a `WifiRead`: `Associated(connection)`, or why there is
 nothing to measure: `NotAssociated` (powered on, no network: a disconnect), `Off`, `NoInterface`,
 `Failed`, `Unsupported`. Readers are injected (`WifiReader`), so no test reads the real radio, and
 CoreWLAN never runs on the engine thread (`spawn_blocking`, as S14's HTTP).
@@ -164,7 +164,7 @@ rules work in the CLI too.
 | `wifi_power_save` (B6)   | note     | over Wi-Fi, fastest < 5 ms, ≥ 30 % of pings ≥ 20 ms, slowest ≤ 320 ms, loss ≤ 10 % | circumstantial (ten pings are a small sample) |
 | `wifi_roamed_during_run` | note     | the BSSID changed during the run                                                   | certain (observed)                            |
 
-- Thresholds are `mynetdiag_core::wifi`'s: RSSI −67 dBm fair, −75 dBm weak; SNR 25 dB fair, 15 dB
+- Thresholds are `lagtrail_core::wifi`'s: RSSI −67 dBm fair, −75 dBm weak; SNR 25 dB fair, 15 dB
   weak. The tab's quality badge uses the same.
 - New facts: `on_wifi`, `wifi_rssi`, `wifi_snr`, `wifi_roamed`, `gateway_rtt_min`,
   `gateway_rtt_median`, `gateway_rtt_max`, `gateway_slow_share`; a new value kind `Measure` (dBm,
@@ -231,7 +231,7 @@ rules work in the CLI too.
 - **S25:** a stable signing identity, or the Location prompt returns after every rebuild (ADR 005).
 - **ADR 016's limit** ("two homes behind the same router address") is closed for Wi-Fi with
   visible names; it stays for cable.
-- `mynetdiag-report`: any new structure with a Wi-Fi name must use a field named `ssid`, `ssids`
+- `lagtrail-report`: any new structure with a Wi-Fi name must use a field named `ssid`, `ssids`
   or `bssid`, or register it.
 
 ## Verification
@@ -239,8 +239,8 @@ rules work in the CLI too.
 - Rust: the identity table (`network::tests`), the run's radio and roaming on the fake network
   (`scan::tests::a_run_over_wifi_keeps_the_radio_and_notices_roaming`), the monitor's samples and
   skips, history, channels (`wifi::tests`), the signal alert, the radio rules and the weak-Wi-Fi
-  fixture (`mynetdiag-diagnosis`), anonymisation (`mynetdiag-report`), the commands' status and
-  Location notices, the synthetic week (`mynetdiag-app`).
+  fixture (`lagtrail-diagnosis`), anonymisation (`lagtrail-report`), the commands' status and
+  Location notices, the synthetic week (`lagtrail-app`).
 - UI: the tab on a fake backend (connection, hidden name with the notice and the prompt only on a
   click, the monitor button, scan only on a click with the suggestion, Polish, screenshot masking),
   chart options, the Monitors tab's Wi-Fi kind and signal rule.

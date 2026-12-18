@@ -30,7 +30,7 @@ the report and the diagnosis. Two things make that a poor fit:
 `DiagnosticsView`: everything the tab shows, already shaped for the screen.
 
 - **Findings** carry their Fluent message ids (title, detail, level, segments, next steps, evidence
-  lines), all from `mynetdiag_diagnosis::messages`, where they are literals (ADR 001).
+  lines), all from `lagtrail_diagnosis::messages`, where they are literals (ADR 001).
 - **`args`** holds every fact of the report, formatted as the CLI formats it. Counts and hop
   numbers stay numbers, for plural forms; everything else is formatted text.
 - **Segments** come from `Diagnosis::segments()`, plus the finding behind each state (see 3).
@@ -179,7 +179,7 @@ narrower window they stack.
 
 ## Verification
 
-- `cargo test -p mynetdiag-app diagnostics`: the demo view (main finding, levels, cleared DNS,
+- `cargo test -p lagtrail-app diagnostics`: the demo view (main finding, levels, cleared DNS,
   three flow groups, wizard states, warnings, ordering), stored runs, a run without a report, an
   invalidated run and a cut-short run.
 - `npm test` (`tabs/diagnostics/DiagnosticsPage.test.tsx`): every panel of mockup 02 rendered from

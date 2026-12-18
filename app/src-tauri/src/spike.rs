@@ -3,14 +3,14 @@
 //! At startup, on a background thread: reads Wi-Fi and checks Local Network access, asks macOS for
 //! Location authorization (main thread), waits for the user's answers, reads everything again and
 //! writes a **redacted** JSON report (no SSID, BSSID or addresses) to
-//! `<app log dir>/wifi-spike-<unix time>.json`, e.g. `~/Library/Logs/org.mynetdiag.desktop/`.
+//! `<app log dir>/wifi-spike-<unix time>.json`, e.g. `~/Library/Logs/org.lagtrail.desktop/`.
 //! Nothing is shown in the UI.
 
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use mynetdiag_platform::permissions::PermissionState;
-use mynetdiag_platform::permissions::local_network;
-use mynetdiag_platform::report::{SpikeReport, WifiReading, in_app_bundle, os_version};
+use lagtrail_platform::permissions::PermissionState;
+use lagtrail_platform::permissions::local_network;
+use lagtrail_platform::report::{SpikeReport, WifiReading, in_app_bundle, os_version};
 use tauri::{AppHandle, Manager, Runtime};
 
 /// How long to wait for the user to answer the system prompts.
@@ -86,7 +86,7 @@ fn request_location<R: Runtime>(app: &AppHandle<R>) -> LocationResult {
     use std::cell::RefCell;
     use std::sync::mpsc;
 
-    use mynetdiag_platform::permissions::location::{
+    use lagtrail_platform::permissions::location::{
         LocationAuthorizer, map_status, services_enabled,
     };
 
@@ -142,9 +142,5 @@ fn request_location<R: Runtime>(app: &AppHandle<R>) -> LocationResult {
 fn request_location<R: Runtime>(_app: &AppHandle<R>) -> LocationResult {
     // Windows: the consent state is in the Wi-Fi reading (`AppCapability.CheckAccess`); the
     // spike does not trigger the Windows prompt. Linux: nothing to ask for.
-    (
-        mynetdiag_platform::permissions::location_state(),
-        None,
-        None,
-    )
+    (lagtrail_platform::permissions::location_state(), None, None)
 }

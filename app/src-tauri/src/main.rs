@@ -1,4 +1,4 @@
-//! MyNetDiag desktop app: Tauri 2 shell around the Rust core and the React UI (app/ui).
+//! Lagtrail desktop app: Tauri 2 shell around the Rust core and the React UI (app/ui).
 //!
 //! ADR 015: commands (`commands/`, one module per tab), the live event stream (`events`), the
 //! measurement engine (`engine`), scans (`scan`), the database (`db`), the Permission status
@@ -14,6 +14,7 @@ mod db;
 mod engine;
 mod events;
 mod instance;
+mod legacy;
 mod monitors;
 mod permissions;
 mod scan;
@@ -55,8 +56,28 @@ fn main() {
         // S25 (ADR 028): Rust only as well; `updates` decides when it may contact a server.
         .plugin(updates::plugin())
         .setup(move |app| {
+            let mut data_dir = db::data_dir(app.handle());
+            // Data of the app's former name (ADR 029), before the database is created: once it
+            // exists, the old data would never move.
+            if let Some(dir) = data_dir.clone() {
+                match legacy::migrate(&dir, legacy::folder(app.handle()).as_deref()) {
+                    Ok(legacy::Outcome::Moved) => eprintln!("Moved the data of MyNetDiag."),
+                    Ok(legacy::Outcome::OldAppRunning) => {
+                        eprintln!(
+                            "MyNetDiag is running with this data; quit it, then start Lagtrail again."
+                        );
+                        std::process::exit(0);
+                    }
+                    Ok(legacy::Outcome::Nothing) => {}
+                    Err(e) => {
+                        // Results stay in memory for this session (the UI says they are not
+                        // saved), so no new database is created and the next start tries again.
+                        eprintln!("moving the data of MyNetDiag: {e}");
+                        data_dir = None;
+                    }
+                }
+            }
             commands::i18n::prepare_translations_dir(app.handle());
-            let data_dir = db::data_dir(app.handle());
             // One app per database (ADR 019): taken before the database is opened.
             if let Some(dir) = data_dir.as_deref().filter(|_| !instance_exempt()) {
                 match instance::acquire(dir) {
@@ -64,7 +85,7 @@ fn main() {
                         app.manage(lock);
                     }
                     Err(instance::LockError::Held) => {
-                        eprintln!("MyNetDiag is already running with this database; exiting.");
+                        eprintln!("Lagtrail is already running with this database; exiting.");
                         std::process::exit(0);
                     }
                     Err(instance::LockError::Io(e)) => eprintln!("instance lock: {e}"),
@@ -107,7 +128,7 @@ fn main() {
 
     let app = builder
         .build(context)
-        .expect("error while building MyNetDiag");
+        .expect("error while building Lagtrail");
     app.run(|_app, _event| {
         // macOS: a click on the Dock icon shows the hidden window again.
         #[cfg(target_os = "macos")]

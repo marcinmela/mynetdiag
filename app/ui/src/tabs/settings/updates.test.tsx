@@ -23,7 +23,7 @@ function status(over: Partial<UpdatesView> = {}): UpdatesView {
     lastCheck: null,
     pending: null,
     installed: null,
-    releasesPage: 'https://github.com/example/mynetdiag/releases',
+    releasesPage: 'https://github.com/example/lagtrail/releases',
     ...over,
   };
 }

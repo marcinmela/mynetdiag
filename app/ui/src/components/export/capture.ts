@@ -2,7 +2,7 @@
 // picture, Rust takes the web view's snapshot of the tab's area (`export_capture`), and the page
 // is put back:
 //
-// - a stamp in the corner with the date, the tab, the network's name and "MyNetDiag";
+// - a stamp in the corner with the date, the tab, the network's name and "Lagtrail";
 // - with "hide addresses", every IP and MAC address in the page's text and inputs is replaced
 //   (charts redraw with masked names through `useCaptureStore`), and so is all text inside an
 //   element marked `data-mask="wifi-name"` (a Wi-Fi network name has no shape to find; S20).

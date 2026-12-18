@@ -113,7 +113,7 @@ monitors-gap-network-change = Zmieniła się sieć
 monitors-gap-metered = Połączenie taryfowe
 monitors-gap-offline = Brak połączenia
 monitors-gap-paused = Wstrzymane przez Ciebie
-monitors-gap-not-running = MyNetDiag nie działał
+monitors-gap-not-running = Lagtrail nie działał
 monitors-gap-load = Trwał test prędkości
 
 ## Edytor

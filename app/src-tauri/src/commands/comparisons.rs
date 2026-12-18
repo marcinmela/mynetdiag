@@ -3,7 +3,7 @@
 //!
 //! - An experiment is a named series of Quick scans (the same test suite every time), each made
 //!   after one change. The runs are ordinary stored runs, tagged with the experiment and the
-//!   change (`mynetdiag_store::experiments`).
+//!   change (`lagtrail_store::experiments`).
 //! - A step: `comparisons_begin` shows the instructions and waits for a network change (or
 //!   "Done": `comparisons_check`), checks the network against the home network
 //!   (`steps`), and `comparisons_run` starts the scan. `experimentUpdated` announces each
@@ -16,9 +16,9 @@ pub mod view;
 
 use std::time::SystemTime;
 
-use mynetdiag_diagnosis::experiments::{self, Change, RunInput};
-use mynetdiag_diagnosis::{diagnose, fixture};
-use mynetdiag_store::{ExperimentId, RunId};
+use lagtrail_diagnosis::experiments::{self, Change, RunInput};
+use lagtrail_diagnosis::{diagnose, fixture};
+use lagtrail_store::{ExperimentId, RunId};
 use serde::Serialize;
 use tauri::{AppHandle, Manager, State};
 

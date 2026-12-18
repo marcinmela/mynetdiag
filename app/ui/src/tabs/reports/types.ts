@@ -1,4 +1,4 @@
-// Types of the Reports tab (S19, ADR 023). They mirror `mynetdiag-report` (`Document`,
+// Types of the Reports tab (S19, ADR 023). They mirror `lagtrail-report` (`Document`,
 // `bundle::Imported`) and `commands/reports.rs`; `demo-bundle.json`, written by a Rust test, pins
 // the contract.
 import type { RunId } from '../../api';

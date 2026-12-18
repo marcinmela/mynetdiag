@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::commands::i18n::builtin;
-use mynetdiag_store::{ALERT_EVENT, GapReason, NewMonitor, NewRun, SampleRow, Store};
+use lagtrail_store::{ALERT_EVENT, GapReason, NewMonitor, NewRun, SampleRow, Store};
 
 const T0: i64 = 1_700_000_000_000 - 1_700_000_000_000 % 3_600_000;
 const MIN: i64 = 60_000;

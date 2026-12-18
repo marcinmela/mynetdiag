@@ -1,4 +1,4 @@
-// Shapes returned by the Rust command `i18n_catalog` (crates/mynetdiag-i18n).
+// Shapes returned by the Rust command `i18n_catalog` (crates/lagtrail-i18n).
 
 export type Direction = 'ltr' | 'rtl';
 

@@ -1,0 +1,27 @@
+[package]
+name = "lagtrail-cli"
+description = "Lagtrail command-line version"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "lagtrail"
+path = "src/main.rs"
+
+[dependencies]
+fluent-bundle = "0.16"
+lagtrail-core = { path = "../lagtrail-core" }
+lagtrail-diagnosis = { path = "../lagtrail-diagnosis" }
+lagtrail-i18n.workspace = true
+lagtrail-platform = { path = "../lagtrail-platform" }
+lagtrail-probe = { path = "../lagtrail-probe" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sys-locale = "0.3"
+tokio = { version = "1.54", features = ["macros", "rt", "signal", "sync", "time"] }
+
+[lints]
+workspace = true

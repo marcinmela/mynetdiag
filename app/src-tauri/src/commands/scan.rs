@@ -1,8 +1,8 @@
 //! Commands of scans, shared by Overview ("Full diagnostics"), Diagnostics and the tray
 //! (ADR 015). Progress arrives as `scanProgress` / `scanFinished` events.
 
-use mynetdiag_core::suite::SuiteId;
-use mynetdiag_store::RunId;
+use lagtrail_core::suite::SuiteId;
+use lagtrail_store::RunId;
 use tauri::State;
 
 use super::{CommandError, CommandResult};

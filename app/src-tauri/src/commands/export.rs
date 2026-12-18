@@ -3,7 +3,7 @@
 //!
 //! A web view cannot save files (ADR 006, decision 7), so saving goes through Rust: the command
 //! asks for the file with the system's save dialog and writes it. Data is written here from the
-//! database by `mynetdiag_core::export`, never sent through the UI. The plugins (dialog,
+//! database by `lagtrail_core::export`, never sent through the UI. The plugins (dialog,
 //! clipboard) are used from Rust only; the UI has no plugin permissions (ADR 003).
 
 use std::collections::HashMap;
@@ -11,8 +11,8 @@ use std::io::BufWriter;
 use std::path::PathBuf;
 
 use base64::Engine as _;
-use mynetdiag_core::export::{self, CsvDialect, Format, MonitorName, Options, Written, Zone};
-use mynetdiag_store::{Level, Resolution};
+use lagtrail_core::export::{self, CsvDialect, Format, MonitorName, Options, Written, Zone};
+use lagtrail_store::{Level, Resolution};
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Manager, Runtime, WebviewWindow};
 use tauri_plugin_clipboard_manager::ClipboardExt;
@@ -63,7 +63,7 @@ fn failed(e: impl ToString) -> CommandError {
     CommandError::with_detail("export-failed", e)
 }
 
-/// `mynetdiag-samples-20261215-1430.csv`.
+/// `lagtrail-samples-20261215-1430.csv`.
 fn file_name(stem: &str, ext: &str) -> String {
     let now = export::format_time(crate::monitors::now_ms(), Zone::Local);
     let stamp: String = now
@@ -74,7 +74,7 @@ fn file_name(stem: &str, ext: &str) -> String {
         .chars()
         .take(13)
         .collect();
-    format!("mynetdiag-{stem}-{stamp}.{ext}")
+    format!("lagtrail-{stem}-{stamp}.{ext}")
 }
 
 /// Asks where to save; `None` when the user cancels.
@@ -310,7 +310,7 @@ pub struct Captured {
 
 /// A screenshot of part of the window, as the web view draws it (DESIGN §12.3: "a screenshot of
 /// a whole tab"). The UI prepares the page first (the stamp with the date, network and
-/// "MyNetDiag", and addresses hidden if asked), puts it back as soon as this returns, and then
+/// "Lagtrail", and addresses hidden if asked), puts it back as soon as this returns, and then
 /// saves or copies the picture. macOS only for now (WKWebView's snapshot); other systems return
 /// `not-supported` until stage 7.
 #[tauri::command]
@@ -438,7 +438,7 @@ mod tests {
             .chain(export::RUN_COLUMNS)
             .chain(export::TIMELINE_COLUMNS);
         for lang in ["en", "pl"] {
-            let l10n = mynetdiag_i18n::Localizer::new(crate::commands::i18n::builtin(), lang);
+            let l10n = lagtrail_i18n::Localizer::new(crate::commands::i18n::builtin(), lang);
             for id in columns.clone() {
                 let key = column_message(id).unwrap_or_else(|| panic!("{id}"));
                 assert_ne!(l10n.format(key, None), key, "{lang} {key}");
@@ -449,11 +449,11 @@ mod tests {
     #[test]
     fn file_names_carry_the_time_and_safe_characters() {
         let name = file_name("samples", "csv");
-        assert!(name.starts_with("mynetdiag-samples-20"), "{name}");
+        assert!(name.starts_with("lagtrail-samples-20"), "{name}");
         assert!(name.ends_with(".csv"));
         assert_eq!(
             name.len(),
-            "mynetdiag-samples-20261215-1430.csv".len(),
+            "lagtrail-samples-20261215-1430.csv".len(),
             "{name}"
         );
         assert_eq!(clean_name("monitors/latency ../x"), "monitors-latency----x");

@@ -6,7 +6,7 @@
 
 mod summary;
 
-use mynetdiag_store::{RunState, Store};
+use lagtrail_store::{RunState, Store};
 use tauri::State;
 
 use super::connection::read_current;
@@ -82,15 +82,15 @@ pub async fn overview_summary(state: State<'_, AppState>) -> CommandResult<Overv
 mod tests {
     use std::time::SystemTime;
 
-    use mynetdiag_core::scan::ScanReport;
-    use mynetdiag_store::NewRun;
+    use lagtrail_core::scan::ScanReport;
+    use lagtrail_store::NewRun;
 
     use super::*;
 
     fn store_fixture(store: &mut Store, started: i64) -> i64 {
         let json = include_str!("../../../../fixtures/original-session.json");
         let report: ScanReport = serde_json::from_str(json).unwrap();
-        let diagnosis = mynetdiag_diagnosis::diagnose(&report);
+        let diagnosis = lagtrail_diagnosis::diagnose(&report);
         let mut rows = persist::to_rows(&report, &diagnosis, SystemTime::now()).unwrap();
         rows.started = started;
         let id = store

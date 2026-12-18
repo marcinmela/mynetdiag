@@ -1,8 +1,8 @@
 //! Commands of the Settings tab (`app/ui/src/tabs/settings/`): the speed test's server, data
 //! limits and consents (S22, ADR 027).
 
-use mynetdiag_core::speed::policy::{DAILY_MB, MB, PER_TEST_MB};
-use mynetdiag_core::speed::{Consent, ServerKind, SpeedSettings};
+use lagtrail_core::speed::policy::{DAILY_MB, MB, PER_TEST_MB};
+use lagtrail_core::speed::{Consent, ServerKind, SpeedSettings};
 use serde::Serialize;
 use tauri::State;
 
@@ -30,7 +30,7 @@ pub struct SpeedSettingsView {
     pub metered: Option<bool>,
 }
 
-fn view(store: &mynetdiag_store::Store) -> SpeedSettingsView {
+fn view(store: &lagtrail_store::Store) -> SpeedSettingsView {
     let settings = speed::read_settings(store);
     let consent = speed::read_consent(store);
     SpeedSettingsView {
@@ -43,13 +43,13 @@ fn view(store: &mynetdiag_store::Store) -> SpeedSettingsView {
         used_today_bytes: speed::used_today(store, now_ms()),
         per_test_mb: PER_TEST_MB,
         daily_mb: DAILY_MB,
-        metered: mynetdiag_platform::local::metered::read(None),
+        metered: lagtrail_platform::local::metered::read(None),
     }
 }
 
 async fn on_store<T: Send + 'static>(
     state: &AppState,
-    f: impl FnOnce(&mynetdiag_store::Store) -> CommandResult<T> + Send + 'static,
+    f: impl FnOnce(&lagtrail_store::Store) -> CommandResult<T> + Send + 'static,
 ) -> CommandResult<T> {
     let db = state.db.clone();
     tauri::async_runtime::spawn_blocking(move || f(&db.lock()))

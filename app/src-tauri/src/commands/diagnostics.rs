@@ -8,17 +8,17 @@ pub mod dns_tests;
 pub mod net_tests;
 pub mod view;
 
-use mynetdiag_core::scan::ScanReport;
-use mynetdiag_store::RunId;
+use lagtrail_core::scan::ScanReport;
+use lagtrail_store::RunId;
 use tauri::State;
 
 use super::{CommandError, CommandResult};
 use crate::state::AppState;
 pub use view::DiagnosticsView;
 
-/// The Quick scan report of the session MyNetDiag grew out of (S10, ADR 014). Synthetic: only
-/// documentation addresses. A unit test of `mynetdiag-diagnosis` keeps it equal to
-/// `mynetdiag_diagnosis::fixture::original_session()`.
+/// The Quick scan report of the session Lagtrail grew out of (S10, ADR 014). Synthetic: only
+/// documentation addresses. A unit test of `lagtrail-diagnosis` keeps it equal to
+/// `lagtrail_diagnosis::fixture::original_session()`.
 const DEMO_REPORT: &str = include_str!("../../../../fixtures/original-session.json");
 
 /// The demo report, parsed.

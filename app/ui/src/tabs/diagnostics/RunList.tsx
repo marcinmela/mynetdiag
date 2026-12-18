@@ -10,7 +10,7 @@ function MainFindingCell({ run }: { run: RunListItem }) {
   if (!finding?.titleId) return <Text size="sm">—</Text>;
   return (
     <Text size="sm" component="span">
-      {/* Message ids come from Rust (mynetdiag_diagnosis::messages), as literals there. */}
+      {/* Message ids come from Rust (lagtrail_diagnosis::messages), as literals there. */}
       {t(finding.titleId)}{' '}
       {finding.levelId && (
         <Badge size="sm" variant="light" color="gray">

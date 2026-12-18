@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# MyNetDiag fault lab (DESIGN §16, ADR 012): network namespaces that model
+# Lagtrail fault lab (DESIGN §16, ADR 012): network namespaces that model
 # "computer – router – ISP – internet" on Linux, and fault scenarios applied on top.
 #
 # Needs root, iproute2 (ip, tc), nftables, conntrack, python3, openssl and util-linux (setpriv).
@@ -12,7 +12,7 @@
 set -euo pipefail
 
 LAB_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-STATE_DIR=${MYNETDIAG_LAB_STATE:-/run/mynetdiag-lab}
+STATE_DIR=${LAGTRAIL_LAB_STATE:-/run/lagtrail-lab}
 SERVERS=$LAB_DIR/servers/labsrv.py
 # A throwaway certificate authority, made at `up` and removed at `down` (ADR 026): the lab's
 # DNS over TLS, HTTPS and QUIC servers use a certificate it signs, and programs run with
@@ -212,7 +212,7 @@ make_certs() {
     cd "$TLS_DIR"
     umask 077
     openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 2 \
-      -subj "/CN=MyNetDiag lab CA" -keyout ca.key -out ca.pem \
+      -subj "/CN=Lagtrail lab CA" -keyout ca.key -out ca.pem \
       -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign \
       2>/dev/null
     openssl req -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \

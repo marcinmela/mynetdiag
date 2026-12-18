@@ -13,7 +13,7 @@
 use serde::Serialize;
 use serde_json::{Value, json};
 
-use mynetdiag_core::monitor::config::is_host_name;
+use lagtrail_core::monitor::config::is_host_name;
 
 /// What a template needs from the user before it can be applied.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -60,7 +60,7 @@ fn m(config: Value, interval_ms: u64) -> TemplateMonitor {
 /// The Wi-Fi monitor (S20), where the OS supports it: the radio is part of jitter and of a
 /// complaint's evidence ("is it the Wi-Fi?").
 fn wifi() -> Vec<TemplateMonitor> {
-    if mynetdiag_core::wifi::SUPPORTED {
+    if lagtrail_core::wifi::SUPPORTED {
         vec![m(json!({"kind": "wifi"}), 10 * S)]
     } else {
         Vec::new()
@@ -239,8 +239,8 @@ pub fn instantiate(id: &str, param: Option<&str>) -> Result<Vec<TemplateMonitor>
 mod tests {
     use std::time::Duration;
 
-    use mynetdiag_core::monitor::MonitorConfig;
-    use mynetdiag_core::monitor::config::check_budget;
+    use lagtrail_core::monitor::MonitorConfig;
+    use lagtrail_core::monitor::config::check_budget;
 
     use super::*;
 

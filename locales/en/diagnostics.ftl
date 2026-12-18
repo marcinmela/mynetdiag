@@ -45,7 +45,7 @@ diagnostics-chip-demo = Demo
 diagnostics-demo-show = Show demo
 diagnostics-demo-close = Close demo
 diagnostics-demo-title = Demo: example data
-diagnostics-demo-body = These are the results of the session MyNetDiag grew out of, with made-up addresses. They are not measurements of your network, and nothing of them is saved.
+diagnostics-demo-body = These are the results of the session Lagtrail grew out of, with made-up addresses. They are not measurements of your network, and nothing of them is saved.
 
 diagnostics-link-cable = cable
 diagnostics-link-wifi = Wi-Fi

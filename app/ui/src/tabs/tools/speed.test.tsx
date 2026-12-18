@@ -112,7 +112,7 @@ describe('speed test', () => {
     render(<Root source={source()} backend={backend} />);
     await openSpeed();
     const card = await screen.findByRole('region', { name: 'Before the first speed test' });
-    expect(within(card).getByText(/MyNetDiag does not send Cloudflare the results/)).toBeTruthy();
+    expect(within(card).getByText(/Lagtrail does not send Cloudflare the results/)).toBeTruthy();
     expect(startButton()).toHaveProperty('disabled', true);
     fireEvent.click(within(card).getByRole('button', { name: 'Cloudflare privacy policy' }));
     await waitFor(() =>

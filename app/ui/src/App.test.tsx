@@ -92,7 +92,7 @@ describe('sidebar', () => {
     expect(await navLabels()).toEqual(PL);
     // Same DOM node: the UI was re-rendered, not reloaded.
     expect(screen.getByRole('navigation')).toBe(nav);
-    expect(localStorage.getItem('mynetdiag.language')).toBe('pl');
+    expect(localStorage.getItem('lagtrail.language')).toBe('pl');
     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Ustawienia');
   });
 

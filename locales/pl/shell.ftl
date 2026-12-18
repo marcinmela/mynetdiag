@@ -1,6 +1,6 @@
 # Powłoka aplikacji: panel boczny, wspólne teksty.
 
--app-name = MyNetDiag
+-app-name = Lagtrail
 
 shell-app-name = { -app-name }
 shell-navigation = Nawigacja główna

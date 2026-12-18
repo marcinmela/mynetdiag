@@ -1,5 +1,5 @@
 // SPIKE (S04, risk R6): ECharts benchmark page. Not product code and not a tab: a separate
-// Vite entry (`app/ui/spikes/charts-bench.html`), built only with MYNETDIAG_SPIKES=1.
+// Vite entry (`app/ui/spikes/charts-bench.html`), built only with LAGTRAIL_SPIKES=1.
 //
 // In a browser (`npm run dev`, then /spikes/charts-bench.html) it runs on a button click and
 // offers the results for download. In the app (`--spike=charts-bench`) it runs by itself,

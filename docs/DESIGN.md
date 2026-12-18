@@ -1,4 +1,4 @@
-# MyNetDiag: design of an app for diagnosing and monitoring an internet connection
+# Lagtrail: design of an app for diagnosing and monitoring an internet connection
 
 > **Status:** design (phase 0). Nothing is implemented yet.
 > **Decisions from 2026-12-12** are in [section 20](#20-decisions).
@@ -35,7 +35,7 @@
 
 ## 1. Summary
 
-MyNetDiag is a graphical desktop app. It answers the question **"what is wrong with my internet, and whose fault is it?"**. It also lets you observe connection quality over time.
+Lagtrail is a graphical desktop app. It answers the question **"what is wrong with my internet, and whose fault is it?"**. It also lets you observe connection quality over time.
 
 It has three pillars:
 
@@ -191,7 +191,7 @@ flowchart LR
     T3[Monitor editor]
   end
 
-  subgraph Core["Core: mynetdiag-core (Rust, tokio)"]
+  subgraph Core["Core: lagtrail-core (Rust, tokio)"]
     SCH[Scheduler<br/>+ probe budget]
     PRB[Probes<br/>ICMP · UDP · TCP · DNS · HTTP · TTL]
     PLT[Platform adapters<br/>Wi-Fi · interfaces · events · permissions]
@@ -203,7 +203,7 @@ flowchart LR
 
   DB[(SQLite<br/>samples · aggregates · events · runs)]
   HLP[[Optional privileged helper<br/>pcap / raw sockets]]
-  CLI[[mynetdiag-cli / background agent]]
+  CLI[[lagtrail-cli / background agent]]
 
   UI <-->|commands + event stream, Tauri IPC| Core
   SCH --> PRB
@@ -241,7 +241,7 @@ flowchart LR
 ### 5.4 Process model
 
 - **Stage 1:** the core runs in the app process. Closing the window hides the app to the system tray, and monitoring continues. This is the simplest solution, and in addition, reading the SSID on macOS only works in a process with location permission. Background agents have known problems with this (sources in section 21).
-- **Later stage (optional):** `mynetdiag-agent` as a system service (launchd / Windows service / systemd) for 24/7 monitoring without a logged-in user. The UI connects to it via a local socket.
+- **Later stage (optional):** `lagtrail-agent` as a system service (launchd / Windows service / systemd) for 24/7 monitoring without a logged-in user. The UI connects to it via a local socket.
 - **Privileged helper (optional):** a separate small program only for packet capture and raw sockets. Installed deliberately by the user (macOS: `SMAppService`, Windows: a service, Linux: `setcap cap_net_raw` or polkit). The core never runs as root.
 
 ### 5.5 Data model (SQLite, simplified)
@@ -383,7 +383,7 @@ Legend: 🟢 no privileges needed on any OS, 🟡 depends on the OS or a permiss
 | C6 | Double NAT and CGNAT | Private WAN address, address in 100.64.0.0/10, WAN address different from the public one | 🟢 |
 | C7 | Router DNS | Response time and timeouts of the router's resolver compared with public ones | 🟡 |
 | C8 | Duplicate IP address | Address conflict in the LAN | 🔴 |
-| C9 | LAN throughput (peer mode) | A second copy of MyNetDiag in the LAN acts as the server. Measures Wi-Fi and LAN alone, without the ISP | 🟢 |
+| C9 | LAN throughput (peer mode) | A second copy of Lagtrail in the LAN acts as the server. Measures Wi-Fi and LAN alone, without the ISP | 🟢 |
 
 ### D. ISP and route
 
@@ -558,7 +558,7 @@ The wizard proposes experiments in order of "**most information for the least ef
 |---|---|---|
 | **Save evidence** | — | Always before anything that wipes state (restart, reset) |
 | Cable ↔ Wi-Fi (same router) | Cable, port, docking station, network card vs. radio | The app detects the switch and checks that it is the same network |
-| Another device, same network | The computer vs. everything else | A second copy of MyNetDiag (peer mode) or a simple test page on a phone (**to be considered**) |
+| Another device, same network | The computer vs. everything else | A second copy of Lagtrail (peer mode) or a simple test page on a phone (**to be considered**) |
 | Another computer or safe mode | Software: VPN, antivirus, filter | |
 | Router restart | Router state and the session at the ISP (both together!) | Warning: changes two things at once |
 | Computer connected directly to the modem/ONT | Router vs. ISP | Sometimes impossible (router integrated with the modem) |
@@ -678,12 +678,12 @@ Shared features: range zoom (`dataZoom`), time-axis synchronization across chart
 | **CSV** | Samples or aggregates for the selected monitor and range | Excel, Google Sheets |
 | **JSON / NDJSON** | Samples, runs, findings with evidence | Full structure, for import |
 | **Parquet** (optional) | Same as CSV, columnar | Python, pandas, DuckDB |
-| **Evidence bundle `.zip`** | JSON + CSV + chart PNGs + HTML report + manifest with version | For sending to someone. Opens back in MyNetDiag (read-only mode) |
+| **Evidence bundle `.zip`** | JSON + CSV + chart PNGs + HTML report + manifest with version | For sending to someone. Opens back in Lagtrail (read-only mode) |
 
 ### 12.3 Chart screenshots
 
 - Every chart has **PNG** (2× resolution), **SVG** and **copy to clipboard** buttons.
-- **Screenshot of a whole tab** (e.g. Overview) as a single image, with the date, network name and a "MyNetDiag" watermark.
+- **Screenshot of a whole tab** (e.g. Overview) as a single image, with the date, network name and a "Lagtrail" watermark.
 - Optional blurring of IP addresses in screenshots (according to the privacy settings).
 
 ---
@@ -762,7 +762,7 @@ The report makes no accusations. It states observations and requests, e.g. "plea
 | Windows | `.msi` or NSIS installer | Code signing (certificate); WebView2 (bootstrapper in the installer); firewall rule for ICMP |
 | Linux | AppImage, `.deb`, `.rpm`; possibly Flatpak | WebKitGTK; sysctl or `setcap` for ICMP (harder in Flatpak: **to be verified**) |
 
-In addition, a **CLI** (`mynetdiag-cli`) as a separate, small binary for servers and scripts: the same tests, JSON output. Auto-update via the Tauri plugin, with signatures and stable/beta channels. **S25:** release pipeline, channels, unsigned builds until certificates exist, and installation guide: ADR 028, docs/RELEASING.md, docs/INSTALL.md.
+In addition, a **CLI** (`lagtrail-cli`) as a separate, small binary for servers and scripts: the same tests, JSON output. Auto-update via the Tauri plugin, with signatures and stable/beta channels. **S25:** release pipeline, channels, unsigned builds until certificates exist, and installation guide: ADR 028, docs/RELEASING.md, docs/INSTALL.md.
 
 ---
 
@@ -803,7 +803,7 @@ Made on 2026-12-12.
 | # | Topic | Decision | Consequences |
 |---|---|---|---|
 | 1 | Technology | **Tauri 2 + Rust + React/TypeScript + ECharts + SQLite** | As in §4.2; plan B (Go + Wails) remains only in case the spikes fail |
-| 2 | Name | **MyNetDiag**, to be confirmed before release | Crate and CLI names: `mynetdiag-*`, `mynetdiag`; possible renaming in S25 |
+| 2 | Name | **Lagtrail** (MyNetDiag until S25, [ADR 029](adr/029-application-name.md)) | Crate and CLI names: `lagtrail-*`, `lagtrail` |
 | 3 | License and distribution | **Open source, MIT OR Apache-2.0** (dual license, standard in the Rust ecosystem); code and releases on GitHub | Public repository and CI; code-signing costs (Apple Developer, Windows certificate) before release |
 | 4 | Platforms | **macOS first**; Windows and Linux build in CI from the start, full support in stage 7 | Features not implemented on a given OS return `Unsupported` |
 | 5 | Speed test | **M-Lab ndt7 (with consent) + own HTTP server as an option** | Consent screen before the first M-Lab test (§15) |

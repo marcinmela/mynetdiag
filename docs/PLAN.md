@@ -1,4 +1,4 @@
-# MyNetDiag: implementation plan
+# Lagtrail: implementation plan
 
 > Plan for [DESIGN.md](DESIGN.md), as of 2026-12-12.
 > Section numbers in parentheses, e.g. (§7), refer to DESIGN.md.
@@ -17,13 +17,13 @@ Decisions made on 2026-12-12; the full table is in §20 of DESIGN.md.
 | Speed test | M-Lab ndt7 with consent + a self-hosted HTTP server as an option | S22 |
 | 24/7 agent and peer mode | After version 1.0 | Stage 8 (S28, S29) |
 | Languages | **English (default) + Polish as a UI translation**, easy addition of more languages | The mechanism from §4.5 of DESIGN.md is built in S01 |
-| Name | **MyNetDiag**, to be confirmed before release | Possible renaming (application, crates, package identifier) in S25 |
+| Name | **Lagtrail** (was MyNetDiag until S25; the owner's choice on 2026-12-18, [ADR 029](adr/029-application-name.md)) | Renamed in S25: application, crates, package identifier, repository, documentation |
 
 ---
 
 ## 2. Rules for working in sessions
 
-- **Separate project.** The application is built in a new git repository (e.g. `~/dev/mynetdiag`), not in this folder. This design and the plan go there into `docs/`.
+- **Separate project.** The application is built in a new git repository (e.g. `~/dev/lagtrail`), not in this folder. This design and the plan go there into `docs/`.
 - **One session is one slice of work.** A session ends with its own branch and PR (or commit) with a defined result. A session does not start the next stage "while it's at it".
 - **Parallelism.** Sessions marked as parallel touch different files and can run at the same time, each in a separate worktree.
 - **Decisions in ADRs.** Every spike and every non-trivial decision ends with a short record in `docs/adr/NNN-title.md`: context, options, decision, consequences.
@@ -41,7 +41,7 @@ Decisions made on 2026-12-12; the full table is in §20 of DESIGN.md.
 ### Session start prompt template
 
 ```text
-We are working on MyNetDiag (repo: ~/dev/mynetdiag). Read docs/DESIGN.md (sections: …)
+We are working on Lagtrail (repo: ~/dev/mynetdiag, the local folder keeps its old name). Read docs/DESIGN.md (sections: …)
 and docs/PLAN.md, session SNN. Implement the scope of this session and nothing beyond it.
 The acceptance criteria are in the plan. At the end: a PR describing how each criterion was verified.
 ```
@@ -51,16 +51,16 @@ The acceptance criteria are in the plan. At the end: a PR describing how each cr
 ## 3. Repository structure (target)
 
 ```text
-mynetdiag/
+lagtrail/
 ├─ Cargo.toml                 # workspace
 ├─ crates/
-│  ├─ mynetdiag-probe/          # probes: ICMP, UDP, TCP, DNS, HTTP, TTL (§5.2)
-│  ├─ mynetdiag-platform/       # macOS / Windows / Linux adapters (§6)
-│  ├─ mynetdiag-store/          # SQLite: schema, aggregation, retention (§5.5)
-│  ├─ mynetdiag-diagnosis/      # rules, evidence levels (§8)
-│  ├─ mynetdiag-core/           # network fingerprint, test suites, scheduler, API for the UI and CLI (§9.1; ADR 013)
-│  ├─ mynetdiag-report/         # reports, anonymization, evidence bundles (§13)
-│  └─ mynetdiag-cli/            # command-line version
+│  ├─ lagtrail-probe/          # probes: ICMP, UDP, TCP, DNS, HTTP, TTL (§5.2)
+│  ├─ lagtrail-platform/       # macOS / Windows / Linux adapters (§6)
+│  ├─ lagtrail-store/          # SQLite: schema, aggregation, retention (§5.5)
+│  ├─ lagtrail-diagnosis/      # rules, evidence levels (§8)
+│  ├─ lagtrail-core/           # network fingerprint, test suites, scheduler, API for the UI and CLI (§9.1; ADR 013)
+│  ├─ lagtrail-report/         # reports, anonymization, evidence bundles (§13)
+│  └─ lagtrail-cli/            # command-line version
 ├─ app/
 │  ├─ src-tauri/              # Tauri application (commands, system tray, permissions)
 │  └─ ui/                     # React + TS + Vite + Mantine + ECharts
@@ -77,7 +77,7 @@ mynetdiag/
 |---|---|---|---|
 | 0 | Project skeleton | S01 | An empty application builds on 3 operating systems |
 | 1 | Risk spikes | S02–S04 | Decisions (ADRs) for R1–R3, R5, R6, R9 (R4 is checked in S10 in the fault lab, R7 in S19, R8 in S22) |
-| 2 | Core + CLI | S05–S10 | **M1:** `mynetdiag scan` diagnoses the connection from the terminal |
+| 2 | Core + CLI | S05–S10 | **M1:** `lagtrail scan` diagnoses the connection from the terminal |
 | 3 | Application, minimal version | S11–S14 | **M2:** diagnostics in the GUI |
 | 4 | Monitoring | S15–S17 | **M3:** monitors, charts, export, alerts |
 | 5 | Experiments and report | S18–S19 | **M4:** the full "diagnosis → experiments → ISP report" flow |
@@ -215,7 +215,7 @@ A spike is a small prototype that answers the question "can it be done, and how"
 - **Scope (§7 A1–A5, A7, A10; §6):**
   - interfaces, addresses, gateway, routes, DNS configuration, VPN and proxy, interface counters, UDP/TCP statistics, network change events, permission checks;
   - full implementation on macOS; on Windows and Linux whatever `netdev` provides, and the rest as `Unsupported`.
-- **Acceptance:** `mynetdiag-cli local --json` prints the connection state; switching Wi-Fi ↔ cable generates an event.
+- **Acceptance:** `lagtrail-cli local --json` prints the connection state; switching Wi-Fi ↔ cable generates an event.
 - **Dependencies:** S01, S03.
 
 #### S07: Traceroute, flow test, loss direction (L)
@@ -236,9 +236,9 @@ A spike is a small prototype that answers the question "can it be done, and how"
   - network fingerprint (gateway + MAC, DHCP, DNS, first public hop, public IP and AS via Team Cymru DNS);
   - declarative test suites;
   - "Quick scan" suite (≤ 3 min);
-  - `mynetdiag scan [--json]` with readable output in the terminal;
+  - `lagtrail scan [--json]` with readable output in the terminal;
   - aborting a run when the fingerprint changes.
-- **Acceptance:** `mynetdiag scan` works on macOS; a network change during a scan invalidates the run with a message.
+- **Acceptance:** `lagtrail scan` works on macOS; a network change during a scan invalidates the run with a message.
 - **Dependencies:** S06, S07.
 
 #### S09: Fault lab in CI (M), in parallel with S07
@@ -267,7 +267,7 @@ A spike is a small prototype that answers the question "can it be done, and how"
   - no false alarm in the "ICMP rate limit on a hop" scenario.
 - **Dependencies:** S08, S09.
 
-**Milestone M1:** `mynetdiag scan` diagnoses the connection and prints findings with a confidence level.
+**Milestone M1:** `lagtrail scan` diagnoses the connection and prints findings with a confidence level.
 
 ### Stage 3: application, minimal version (milestone M2)
 
@@ -343,7 +343,7 @@ A spike is a small prototype that answers the question "can it be done, and how"
   - user annotations (§10.3).
 - **Acceptance:** an exported CSV opens in Excel with correct Polish characters; an alert does not "flap" on a single spike.
 
-**Milestone M3:** MyNetDiag can run in the background for weeks and shows the connection quality history.
+**Milestone M3:** Lagtrail can run in the background for weeks and shows the connection quality history.
 
 ### Stage 5: experiments and report (milestone M4)
 
@@ -439,7 +439,7 @@ A spike is a small prototype that answers the question "can it be done, and how"
 ### Stage 8: after version 1.0 (order to be decided)
 
 - **S27: Privileged helper (L).** pcap and raw sockets, per-OS installation (§5.4), reliable loss direction, TCP traceroute on Windows.
-- **S28: Peer mode (M).** A second MyNetDiag instance on the LAN: LAN throughput (C9), "video call" stream (F8).
+- **S28: Peer mode (M).** A second Lagtrail instance on the LAN: LAN throughput (C9), "video call" stream (F8).
 - **S29: 24/7 agent (L).** A system service and a UI connecting to it over a local socket.
 - **S30: Parquet export and period comparisons (S).**
 
@@ -474,5 +474,5 @@ The agent cannot complete some sessions on its own on this Mac.
 ## 8. First steps
 
 1. ~~Make the decisions from §20 of DESIGN.md~~ (done 2026-12-12, section 1).
-2. Create an empty project directory (e.g. `~/dev/mynetdiag`) and a public repository on GitHub (open source license).
+2. Create an empty project directory (e.g. `~/dev/lagtrail`) and a public repository on GitHub (open source license).
 3. Start session **S01**. Once it is finished, S02, S03 and S04 can start at the same time.

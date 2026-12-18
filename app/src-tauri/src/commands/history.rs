@@ -10,9 +10,9 @@
 
 use std::sync::Arc;
 
-use mynetdiag_core::export::TimelineEntry;
-use mynetdiag_i18n::{FluentArgs, Localizer};
-use mynetdiag_store::{AnnotationId, AnnotationRow, MonitorId, NewAnnotation, SampleStatus, Store};
+use lagtrail_core::export::TimelineEntry;
+use lagtrail_i18n::{FluentArgs, Localizer};
+use lagtrail_store::{AnnotationId, AnnotationRow, MonitorId, NewAnnotation, SampleStatus, Store};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use tauri::State;

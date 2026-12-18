@@ -1,0 +1,22 @@
+[package]
+name = "lagtrail-i18n"
+description = "Lagtrail translations: Fluent catalog, translation packs, language negotiation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+fluent-bundle = "0.16"
+fluent-syntax = "0.12"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+unic-langid = "0.9"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

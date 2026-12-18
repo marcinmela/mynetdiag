@@ -149,7 +149,7 @@ VENDOR_SSID = re.compile(
     r"dlink-[0-9A-F]{4}|MikroTik-[0-9A-F]{6}|Xiaomi_[0-9A-F]{4}|ASUS_[0-9A-F]{2}(?:_5G)?|INEA-[0-9A-F]{4}|"
     r"Toya[\w-]*\d{3,}|DIRECT-[A-Za-z0-9]{2}-[\w-]+)\b")
 LAN_HOSTNAME = re.compile(r"(?<![.\w-])([A-Za-z0-9][A-Za-z0-9-]{1,62}(?:\.[A-Za-z0-9-]+)*\.(?:local|lan|localdomain|home\.arpa|fritz\.box|internal))\b")
-GENERIC_LAN_HOST = re.compile(r"^(example|host|myhost|my-host|router|printer|device|nas|gateway|server|laptop|desktop|mac|macbook|pc|test|foo|bar|demo|sample|localhost|mynetdiag)[\w-]*\.", re.I)
+GENERIC_LAN_HOST = re.compile(r"^(example|host|myhost|my-host|router|printer|device|nas|gateway|server|laptop|desktop|mac|macbook|pc|test|foo|bar|demo|sample|localhost|lagtrail|mynetdiag)[\w-]*\.", re.I)
 
 CLAUDE_TRAILER = re.compile(r"(?i)^\s*co-authored-by:.*(claude|anthropic)")
 CLAUDE_FOOTER = re.compile(r"(?i)generated with \[?claude( code)?\]?")

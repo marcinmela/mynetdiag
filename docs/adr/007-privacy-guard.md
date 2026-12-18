@@ -5,7 +5,7 @@
 
 ## Context
 
-MyNetDiag grew out of a live diagnosis of a real home network, and it is a tool whose whole job is
+Lagtrail grew out of a live diagnosis of a real home network, and it is a tool whose whole job is
 to read network identifiers: addresses, gateways, MAC addresses, SSIDs, ISP names and AS numbers.
 Real values therefore keep turning up in logs, notes, fixtures and screenshots while we work. The
 repository is public, so anything that lands in a commit, a pull request or a release is cached,

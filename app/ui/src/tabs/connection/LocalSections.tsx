@@ -1,4 +1,4 @@
-// The local connection (DESIGN §7 A1–A5, A7; ADR 010), as `mynetdiag local` prints it.
+// The local connection (DESIGN §7 A1–A5, A7; ADR 010), as `lagtrail local` prints it.
 
 import {
   Accordion,
@@ -65,7 +65,7 @@ function hasRoutableAddress(i: Interface): boolean {
   return i.ipv4.length > 0 || i.ipv6.some((a) => !a.link_local);
 }
 
-/** Worth showing by default (`Interface::is_relevant` in mynetdiag-platform). */
+/** Worth showing by default (`Interface::is_relevant` in lagtrail-platform). */
 export function isRelevant(i: Interface): boolean {
   switch (i.kind) {
     case 'loopback':

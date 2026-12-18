@@ -2,9 +2,9 @@
 //! diagnostics measured on the router and the services, shaped for the screen. The findings
 //! come from the diagnosis.
 
-use mynetdiag_core::scan::{ScanReport, StepResult};
-use mynetdiag_probe::http_timing::HttpErrorKind;
-use mynetdiag_probe::net_checks::{CaptiveVerdict, NetCheckReport, PortState, TransferVerdict};
+use lagtrail_core::scan::{ScanReport, StepResult};
+use lagtrail_probe::http_timing::HttpErrorKind;
+use lagtrail_probe::net_checks::{CaptiveVerdict, NetCheckReport, PortState, TransferVerdict};
 use serde::Serialize;
 
 fn ms(d: std::time::Duration) -> u64 {
@@ -129,7 +129,7 @@ pub fn of_checks(net: &NetCheckReport) -> NetTestsView {
             .iter()
             .map(|q| QuicView {
                 target: format!("{}:{}", q.target.server_name, q.target.port),
-                ok: q.result.status == mynetdiag_probe::ProbeStatus::Ok,
+                ok: q.result.status == lagtrail_probe::ProbeStatus::Ok,
                 handshake_ms: q.result.handshake.map(ms),
             })
             .collect(),
@@ -162,7 +162,7 @@ pub fn of(report: &ScanReport) -> Option<NetTestsView> {
 
 #[cfg(test)]
 mod tests {
-    use mynetdiag_probe::net_checks::{GatewayReport, NatPmp, PortCheck, PortTarget, Upnp};
+    use lagtrail_probe::net_checks::{GatewayReport, NatPmp, PortCheck, PortTarget, Upnp};
 
     use super::*;
 

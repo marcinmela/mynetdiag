@@ -15,7 +15,7 @@ import type { Catalog, CatalogSource } from './types';
 /** `system` follows the system language; otherwise a language code. */
 export type LanguagePreference = 'system' | (string & {});
 
-const STORAGE_KEY = 'mynetdiag.language';
+const STORAGE_KEY = 'lagtrail.language';
 
 export interface I18nState {
   catalog: Catalog;

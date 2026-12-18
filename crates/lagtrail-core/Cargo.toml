@@ -1,0 +1,25 @@
+[package]
+name = "lagtrail-core"
+description = "Lagtrail core: test suites, scheduler, API for UI and CLI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Local times in CSV exports (S17); already in the tree through Tauri.
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "std"] }
+lagtrail-platform = { path = "../lagtrail-platform" }
+lagtrail-probe = { path = "../lagtrail-probe" }
+# The scheduler writes rows of the store (ADR 015: core → store, never the reverse).
+lagtrail-store = { path = "../lagtrail-store" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.54", features = ["macros", "net", "rt", "sync", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1.54", features = ["macros", "rt", "sync", "test-util", "time"] }
+
+[lints]
+workspace = true

@@ -1,11 +1,11 @@
-<h1 align="center">MyNetDiag</h1>
+<h1 align="center">Lagtrail</h1>
 
 <p align="center">
-  <strong>Your connection keeps dropping. MyNetDiag finds out why, and whose fault it is.</strong>
+  <strong>Your connection keeps dropping. Lagtrail finds out why, and whose fault it is.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/marcinmela/mynetdiag/actions/workflows/ci.yml"><img src="https://github.com/marcinmela/mynetdiag/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/marcinmela/lagtrail/actions/workflows/ci.yml"><img src="https://github.com/marcinmela/lagtrail/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue" alt="License: MIT OR Apache-2.0"></a>
   <img src="https://img.shields.io/badge/platforms-macOS%20(Windows%20and%20Linux%20coming)-lightgrey" alt="Platforms: macOS, with Windows and Linux coming">
   <img src="https://img.shields.io/badge/status-build%20from%20source-orange" alt="Status: no release yet, build from source">
@@ -31,7 +31,7 @@ router.
 
 **Is it your computer, your Wi-Fi, your router or your ISP?**
 
-MyNetDiag is a desktop app that answers that question with evidence. It tests your connection
+Lagtrail is a desktop app that answers that question with evidence. It tests your connection
 segment by segment, watches it over time, walks you through simple experiments and hands you a
 report you can send straight to your ISP.
 
@@ -42,7 +42,7 @@ report you can send straight to your ISP.
 A scan checks every segment of the path: computer, Wi-Fi or cable, router, ISP, internet and
 services such as DNS and HTTPS. Every finding comes with a confidence level (**certain**,
 **strong**, **circumstantial**), a "Why do we think so?" view that links to the raw measurements,
-and suggested next steps. When something cannot be determined from your computer, MyNetDiag says
+and suggested next steps. When something cannot be determined from your computer, Lagtrail says
 so instead of guessing.
 
 It also avoids the classic false alarms: routers that rate-limit ICMP, operating-system permission
@@ -59,7 +59,7 @@ There are two scans:
     double NAT, the router's own DNS, path MTU black holes, IPv4 against IPv6, TLS interception,
     QUIC, blocked outgoing ports and captive portals.
 
-The same scans run from the command line: `mynetdiag scan` and `mynetdiag scan --full`.
+The same scans run from the command line: `lagtrail scan` and `lagtrail scan --full`.
 
 ### Flow test: catch per-connection black holes
 
@@ -69,7 +69,7 @@ speed test looks fine, yet half of your DNS queries and HTTPS connections disapp
 
 The flow test sends small probes over many source ports, repeats them, and shows the result as a
 heatmap. Dead flows show up as clear stripes, and a statistical test tells them apart from random
-loss. Then MyNetDiag traces the dead flow's own path to see how far its packets get.
+loss. Then Lagtrail traces the dead flow's own path to see how far its packets get.
 
 <p align="center">
   <img src="docs/screenshots/flow-test.png" alt="Diagnostics demo: the flow test heatmap with dead flows and the findings" width="900">
@@ -143,7 +143,7 @@ and "who is answering me", each with Stop and "Copy results". A tool's settings 
 
 ### Comparison experiments
 
-The fastest way to find a culprit is to change one thing and measure again. MyNetDiag guides you
+The fastest way to find a culprit is to change one thing and measure again. Lagtrail guides you
 through it: cable instead of Wi-Fi, a different network such as a phone hotspot, a different router,
 or plugging straight into the modem. It runs the same test suite after each change and lines up
 the results in a comparison matrix with automatic conclusions.
@@ -167,7 +167,7 @@ version into the support chat. You choose what to hide (local addresses, MAC add
 public IP).
 
 For a friend or an IT person, save an **evidence bundle**: one `.zip` file with the data and the
-report, which opens back in MyNetDiag read-only.
+report, which opens back in Lagtrail read-only.
 
 <p align="center">
   <img src="docs/screenshots/report.png" alt="Reports tab: preview of the ISP report for the demo run" width="900">
@@ -175,7 +175,7 @@ report, which opens back in MyNetDiag read-only.
   <sub>Report preview for the demo run</sub>
 </p>
 
-## Why MyNetDiag
+## Why Lagtrail
 
 - **No root or admin rights.** Every core test runs as a normal user. Advanced extras are optional.
 - **Cross-platform.** macOS today, Windows and Linux next.
@@ -192,7 +192,7 @@ report, which opens back in MyNetDiag read-only.
 
 ## How it works
 
-MyNetDiag splits the path into segments and collects evidence for or against each one:
+Lagtrail splits the path into segments and collects evidence for or against each one:
 
 ```mermaid
 flowchart LR
@@ -244,7 +244,7 @@ npm run tauri dev         # run the app in development mode
 npm run tauri build       # build the app bundle (unsigned)
 npm test                  # UI tests
 cargo test --workspace    # Rust tests
-cargo run -p mynetdiag-cli -- scan        # the command-line Quick scan (add --full)
+cargo run -p lagtrail-cli -- scan        # the command-line Quick scan (add --full)
 ```
 
 On macOS the app asks for **Location** access to read the Wi-Fi network's name (macOS hides it from
@@ -258,9 +258,9 @@ tabs, build a debug bundle and seed an empty data folder with a generated week o
 
 ```bash
 npm run tauri build -- --debug --bundles app
-mkdir -p /tmp/mynetdiag-demo
-MYNETDIAG_DATA_DIR=/tmp/mynetdiag-demo target/debug/mynetdiag-app --monitors-seed-week
-open -n --env MYNETDIAG_DATA_DIR=/tmp/mynetdiag-demo target/debug/bundle/macos/MyNetDiag.app
+mkdir -p /tmp/lagtrail-demo
+LAGTRAIL_DATA_DIR=/tmp/lagtrail-demo target/debug/lagtrail-app --monitors-seed-week
+open -n --env LAGTRAIL_DATA_DIR=/tmp/lagtrail-demo target/debug/bundle/macos/Lagtrail.app
 ```
 
 A database seeded this way never runs its monitors.

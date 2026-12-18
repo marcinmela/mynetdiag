@@ -57,7 +57,7 @@ S14 ran in parallel with S12, S13 and S15, so shared types and files had to stay
 - **Who is answering me:** `fingerprint::lookup_public` (ADR 013): `whoami.cloudflare` at 1.1.1.1,
   then Team Cymru. These are the external services DESIGN §15 already lists.
 
-### 3. New engine code in new files of `mynetdiag-probe`
+### 3. New engine code in new files of `lagtrail-probe`
 
 The probe crate's public types (`ProbeKind`, `DnsAnswer`, …) are **unchanged**. A new
 `ProbeKind` variant or `DnsAnswer` field would break every exhaustive `match` and struct literal
@@ -93,7 +93,7 @@ in the other sessions' code after the merge. So:
   - `webpki-roots`: a bundled root list would reject a corporate TLS proxy that the system and
     the browser accept, and the tool would then disagree with what the user sees.
 
-**Overlap with S15.** S15, in parallel, added `mynetdiag_probe::http`: a hand-written HTTP/1.1
+**Overlap with S15.** S15, in parallel, added `lagtrail_probe::http`: a hand-written HTTP/1.1
 GET for the HTTP monitor, with Mozilla's roots (`webpki-roots`). S14's module is named
 `http_timing` so the two branches do not collide. Two HTTP clients with different trust stores
 should not both stay. Merging them, and choosing the trust store, is an open decision.
@@ -151,7 +151,7 @@ the name.
 - The tools share the scans' packet budget and engine, so a tool running during a scan slows
   neither beyond that budget. HTTP and DNS over TCP use ordinary sockets, but still take their
   packet from the budget.
-- New dependencies of `mynetdiag-probe`: `hyper` (client, http1), `hyper-util`, `http`,
+- New dependencies of `lagtrail-probe`: `hyper` (client, http1), `hyper-util`, `http`,
   `http-body-util`, `rustls` (ring), `tokio-rustls` and `rustls-platform-verifier`. The first four
   were already in the tree through Tauri.
 - Saved monitors are paused. They cannot be seen, turned on or deleted until S16's Monitors tab
@@ -162,7 +162,7 @@ the name.
 
 ## Verification
 
-- `mynetdiag-probe`: `dig` over UDP (stale datagram skipped, MX record text) and TCP against
+- `lagtrail-probe`: `dig` over UDP (stale datagram skipped, MX record text) and TCP against
   loopback servers, refused and silent servers, and cancellation. `http_timing` against loopback
   servers: every phase timed, 301 with `Location`, body cut at the limit, timeout in the request
   phase, cancel, refused connect, non-HTTP answer, and a server that does not speak TLS.

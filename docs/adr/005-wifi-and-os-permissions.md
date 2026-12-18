@@ -21,25 +21,25 @@ Questions:
 
 Spike code that is not wired into the UI. It can move into the core in S06 and S20.
 
-| Piece                                              | What it does                                                                                                                                                                                                                                                                      |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mynetdiag-platform::wifi`                         | `read_current()` returns a `WifiConnection`: SSID (raw bytes), BSSID, RSSI, noise, channel, band, width, TX rate and, on Windows, signal quality. Every field is optional. Each OS call and its outcome is kept in `api_calls`.                                                   |
-| `wifi/macos.rs`                                    | CoreWLAN (`objc2-core-wlan`).                                                                                                                                                                                                                                                     |
-| `wifi/windows.rs`                                  | `AppCapability.CheckAccess` (`location`, `wiFiControl`); WinRT `WlanConnectionProfileDetails.GetConnectedSsid`; WLAN API `WlanQueryInterface` (`current_connection`, `channel_number`, `rssi`) and `WlanGetNetworkBssList` (band from the center frequency).                      |
-| `wifi/linux.rs`, `wifi/nl80211.rs`                 | Generic netlink: `GET_INTERFACE` (SSID, frequency, width), `GET_STATION` (BSSID, signal, TX rate) and `GET_SURVEY` (noise). Socket receive timeout 0.5 s; 2 s deadline per dump. The parser is unit-tested on every OS.                                                           |
-| `permissions::location`                            | Core Location: status and `requestWhenInUseAuthorization` (macOS).                                                                                                                                                                                                                |
-| `permissions::local_network`                       | Local Network block detection (below). The decision is a pure function, `classify`, and is unit-tested.                                                                                                                                                                           |
-| `permissions::Notice`                              | The user-facing messages and their Fluent ids (`locales/*/permissions.ftl`).                                                                                                                                                                                                      |
-| `report`                                           | A redacted JSON report. The SSID and BSSID appear only as `present (n bytes)`, `empty`, `zero` or `absent`, and no addresses are included.                                                                                                                                        |
-| `examples/wifi_spike.rs`                           | The CLI view: `cargo run -p mynetdiag-platform --example wifi_spike`.                                                                                                                                                                                                             |
-| App feature `wifi-spike`                           | The bundle view. At startup it reads Wi-Fi and checks Local Network access, asks for Location on the main thread, watches for the user's answers, reads everything again and writes `~/Library/Logs/org.mynetdiag.desktop/wifi-spike-<time>.json`. The feature is off by default. |
-| `Info.plist`, `Entitlements.plist` (app/src-tauri) | Usage descriptions and the location entitlement (below).                                                                                                                                                                                                                          |
+| Piece                                              | What it does                                                                                                                                                                                                                                                                     |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lagtrail-platform::wifi`                          | `read_current()` returns a `WifiConnection`: SSID (raw bytes), BSSID, RSSI, noise, channel, band, width, TX rate and, on Windows, signal quality. Every field is optional. Each OS call and its outcome is kept in `api_calls`.                                                  |
+| `wifi/macos.rs`                                    | CoreWLAN (`objc2-core-wlan`).                                                                                                                                                                                                                                                    |
+| `wifi/windows.rs`                                  | `AppCapability.CheckAccess` (`location`, `wiFiControl`); WinRT `WlanConnectionProfileDetails.GetConnectedSsid`; WLAN API `WlanQueryInterface` (`current_connection`, `channel_number`, `rssi`) and `WlanGetNetworkBssList` (band from the center frequency).                     |
+| `wifi/linux.rs`, `wifi/nl80211.rs`                 | Generic netlink: `GET_INTERFACE` (SSID, frequency, width), `GET_STATION` (BSSID, signal, TX rate) and `GET_SURVEY` (noise). Socket receive timeout 0.5 s; 2 s deadline per dump. The parser is unit-tested on every OS.                                                          |
+| `permissions::location`                            | Core Location: status and `requestWhenInUseAuthorization` (macOS).                                                                                                                                                                                                               |
+| `permissions::local_network`                       | Local Network block detection (below). The decision is a pure function, `classify`, and is unit-tested.                                                                                                                                                                          |
+| `permissions::Notice`                              | The user-facing messages and their Fluent ids (`locales/*/permissions.ftl`).                                                                                                                                                                                                     |
+| `report`                                           | A redacted JSON report. The SSID and BSSID appear only as `present (n bytes)`, `empty`, `zero` or `absent`, and no addresses are included.                                                                                                                                       |
+| `examples/wifi_spike.rs`                           | The CLI view: `cargo run -p lagtrail-platform --example wifi_spike`.                                                                                                                                                                                                             |
+| App feature `wifi-spike`                           | The bundle view. At startup it reads Wi-Fi and checks Local Network access, asks for Location on the main thread, watches for the user's answers, reads everything again and writes `~/Library/Logs/org.lagtrail.desktop/wifi-spike-<time>.json`. The feature is off by default. |
+| `Info.plist`, `Entitlements.plist` (app/src-tauri) | Usage descriptions and the location entitlement (below).                                                                                                                                                                                                                         |
 
 How to run the bundle view (macOS):
 
 ```bash
 APPLE_SIGNING_IDENTITY=- npm run tauri -- build --debug --bundles app --features wifi-spike
-open target/debug/bundle/macos/MyNetDiag.app
+open target/debug/bundle/macos/Lagtrail.app
 ```
 
 The bundle must be started with `open` (LaunchServices). A binary started from a shell has the
@@ -177,7 +177,7 @@ Windows 11 24H2 and later without location consent:
 - The WLAN API has no noise value. `wlan_intf_opcode_rssi` and `channel_number` are not on
   Microsoft's list of gated calls, so they probably work without consent. Unverified.
 
-S23 must run `cargo run -p mynetdiag-platform --example wifi_spike` with location on and off and
+S23 must run `cargo run -p lagtrail-platform --example wifi_spike` with location on and off and
 fill this section in.
 
 ## Results on Linux (not run: no Linux machine with Wi-Fi)
@@ -218,7 +218,7 @@ family is missing (reported as "no Wi-Fi interface"). S24 runs the example on re
    defines only a few nl80211 attributes (no frequency, width, station info or survey), and its
    synchronous socket has no receive timeout. The hand-written client is about 550 lines without tests, has a
    timeout on every call and its parser is unit-tested.
-7. **`unsafe` in `mynetdiag-platform`:**
+7. **`unsafe` in `lagtrail-platform`:**
    - The crate replaces the workspace lint `unsafe_code = "forbid"` with `"deny"`, because `forbid`
      cannot be relaxed per module.
    - Each FFI module (`wifi/{macos,windows,linux}.rs`, `permissions/location.rs`) opts in with
@@ -254,7 +254,7 @@ x86_64-pc-windows-msvc`).
 - **S25:**
   - Developer ID signing with the hardened runtime and the location entitlement.
   - `InfoPlist.strings` for the usage strings.
-  - A unique bundle id per variant. All spike bundles currently share `org.mynetdiag.desktop`,
+  - A unique bundle id per variant. All spike bundles currently share `org.lagtrail.desktop`,
     which mixes their permission decisions.
 - **R3:** partly answered. On macOS 27.0.1 the SSID is reliable with permission. A second macOS
   version and Windows are still open.

@@ -7,8 +7,8 @@
 //! raises nothing in the synthetic database), and a short disconnect a day.
 //! Samples skip the seed's gaps, like the other monitors.
 
-use mynetdiag_core::monitor::MonitorConfig;
-use mynetdiag_store::{MonitorId, NewAlertRule, NewMonitor, SampleRow, SampleStatus, Store};
+use lagtrail_core::monitor::MonitorConfig;
+use lagtrail_store::{MonitorId, NewAlertRule, NewMonitor, SampleRow, SampleStatus, Store};
 
 /// The two access points of the synthetic home (RFC 7042).
 pub const ACCESS_POINTS: [&str; 2] = ["00:00:5e:00:53:10", "00:00:5e:00:53:11"];
@@ -40,7 +40,7 @@ pub fn seed(
     now: i64,
     created: i64,
     gaps: &[(i64, i64)],
-) -> mynetdiag_store::Result<(MonitorId, u64)> {
+) -> lagtrail_store::Result<(MonitorId, u64)> {
     let config = MonitorConfig::from_json(r#"{"kind":"wifi"}"#).expect("a valid config");
     let monitor = store.create_monitor(
         &NewMonitor {
@@ -141,7 +141,7 @@ fn sample(rng: &mut Rng, monitor_id: MonitorId, t: i64, weak: (i64, i64)) -> Sam
 
 #[cfg(test)]
 mod tests {
-    use mynetdiag_core::wifi::{StoredSample, WifiEvent, history};
+    use lagtrail_core::wifi::{StoredSample, WifiEvent, history};
 
     use super::*;
 

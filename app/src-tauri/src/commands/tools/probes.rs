@@ -6,11 +6,11 @@
 use std::net::IpAddr;
 use std::time::Duration;
 
-use mynetdiag_core::fingerprint;
-use mynetdiag_probe::dig::{self, DigQuery, Transport};
-use mynetdiag_probe::http_timing::{self as http, HttpSpec};
-use mynetdiag_probe::trace::{self, HopPacer, TraceConfig};
-use mynetdiag_probe::{
+use lagtrail_core::fingerprint;
+use lagtrail_probe::dig::{self, DigQuery, Transport};
+use lagtrail_probe::http_timing::{self as http, HttpSpec};
+use lagtrail_probe::trace::{self, HopPacer, TraceConfig};
+use lagtrail_probe::{
     CancellationToken, DnsRecordType, ProbeRunner, ProbeSpec, ProbeStatus, Prober, SkipReason,
 };
 use tokio::task::JoinSet;
@@ -104,7 +104,7 @@ pub async fn ping<R: ProbeRunner>(
         })
     };
     publish(view(&series));
-    let mut in_flight: JoinSet<(u32, mynetdiag_probe::ProbeResult)> = JoinSet::new();
+    let mut in_flight: JoinSet<(u32, lagtrail_probe::ProbeResult)> = JoinSet::new();
     let start = Instant::now();
     let mut next = 0u32;
     loop {
@@ -330,7 +330,7 @@ pub async fn run(
                 return Err(Failure::Unsupported);
             }
             let mut spec = ProbeSpec::icmp_echo(address).with_timeout(ms(*timeout_ms));
-            spec.kind = mynetdiag_probe::ProbeKind::IcmpEcho {
+            spec.kind = lagtrail_probe::ProbeKind::IcmpEcho {
                 payload_len: *payload,
             };
             ping(

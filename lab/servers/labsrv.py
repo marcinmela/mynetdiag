@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Servers for the MyNetDiag fault lab (lab/README.md, ADR 012). Standard library only.
+"""Servers for the Lagtrail fault lab (lab/README.md, ADR 012). Standard library only.
 
   inet    the internet's services (in mnd-inet):
             on the web addresses: UDP and TCP echo on port 7, HTTP on port 80 (/small, /big,
@@ -41,7 +41,7 @@ PORTAL4 = "192.168.50.1"
 PORTAL_HOST = "portal.lab.example"
 PORTAL_URL = f"http://{PORTAL_HOST}/login"
 
-SMALL_BODY = b"mynetdiag lab web server\n"
+SMALL_BODY = b"lagtrail lab web server\n"
 BIG_BODY_LEN = 256 * 1024
 MAX_UPLOAD = 16 * 1024 * 1024
 CLIENT_TIMEOUT_S = 10

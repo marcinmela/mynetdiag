@@ -7,9 +7,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::Duration;
 
-use mynetdiag_core::monitor::Control;
-use mynetdiag_core::speed::{Options, Origin, Refusal, ServerChoice, ServerKind, ThreadTransfers};
-use mynetdiag_probe::{CancellationToken, Prober, ProberConfig};
+use lagtrail_core::monitor::Control;
+use lagtrail_core::speed::{Options, Origin, Refusal, ServerChoice, ServerKind, ThreadTransfers};
+use lagtrail_probe::{CancellationToken, Prober, ProberConfig};
 
 use super::*;
 use crate::db::Db;
@@ -132,8 +132,8 @@ fn consents_settings_and_tests_are_stored() {
     assert!(consent.given(ServerKind::Mlab));
     assert_eq!(consent.mlab.unwrap().at, 42);
     assert!(read_consent(&store).given(ServerKind::Mlab));
-    let report = mynetdiag_diagnosis::fixture::speed_report(
-        mynetdiag_diagnosis::fixture::LoadScenario::BloatedUpload,
+    let report = lagtrail_diagnosis::fixture::speed_report(
+        lagtrail_diagnosis::fixture::LoadScenario::BloatedUpload,
     );
     let mut today = report.clone();
     today.started_at = now_ms();
@@ -150,7 +150,7 @@ fn consents_settings_and_tests_are_stored() {
     assert_eq!(view.test_id, Some(id));
     assert_eq!(
         view.findings.first().map(|f| f.id),
-        Some(mynetdiag_diagnosis::FindingId::Bufferbloat)
+        Some(lagtrail_diagnosis::FindingId::Bufferbloat)
     );
     // The used data counts against the policy.
     let settings = SpeedSettings {
@@ -161,14 +161,14 @@ fn consents_settings_and_tests_are_stored() {
     write_settings(&db.lock(), &settings).unwrap();
     let ctx = context(&db.lock(), Some(false));
     assert!(matches!(
-        mynetdiag_core::speed::plan(&ctx, &manual(false), LOOPBACK),
+        lagtrail_core::speed::plan(&ctx, &manual(false), LOOPBACK),
         Err(Refusal::DataLimit { .. })
     ));
 }
 
 #[test]
 fn a_view_follows_the_events_and_a_refusal_is_a_coded_error() {
-    use mynetdiag_core::speed::run::LatencySample;
+    use lagtrail_core::speed::run::LatencySample;
     let mut view = SpeedView::new();
     view.apply(SpeedEvent::Phase {
         phase: Phase::Download,

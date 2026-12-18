@@ -58,16 +58,16 @@ jobs:
           cache: npm
       - run: npm ci
       - name: clippy (spikes feature)
-        run: cargo clippy -p mynetdiag-app --all-targets --features spikes --locked -- -D warnings
+        run: cargo clippy -p lagtrail-app --all-targets --features spikes --locked -- -D warnings
       - name: Rust tests (spikes feature)
-        run: cargo test -p mynetdiag-app --features spikes --locked
+        run: cargo test -p lagtrail-app --features spikes --locked
       - name: Build app with the spike pages
-        run: MYNETDIAG_SPIKES=1 npm run tauri -- build --debug --no-bundle --features spikes
+        run: LAGTRAIL_SPIKES=1 npm run tauri -- build --debug --no-bundle --features spikes
 
       - name: Run chart benchmark
         run: |
-          app=target/debug/mynetdiag-app
-          [ "$RUNNER_OS" = Windows ] && app=target/debug/mynetdiag-app.exe
+          app=target/debug/lagtrail-app
+          [ "$RUNNER_OS" = Windows ] && app=target/debug/lagtrail-app.exe
           run() { if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s "-screen 0 1920x1080x24" "$@"; else "$@"; fi; }
           set +e
           run "$app" --spike=charts-bench --out=spike-out/charts --timeout=25m 2>&1 | tee spike-out-charts.log
@@ -84,8 +84,8 @@ jobs:
 
       - name: Run timers (3 min, not representative)
         run: |
-          app=target/debug/mynetdiag-app
-          [ "$RUNNER_OS" = Windows ] && app=target/debug/mynetdiag-app.exe
+          app=target/debug/lagtrail-app
+          [ "$RUNNER_OS" = Windows ] && app=target/debug/lagtrail-app.exe
           run() { if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s "-screen 0 1280x1024x24" "$@"; else "$@"; fi; }
           run "$app" --spike=timers --app-nap=allow --duration=3m --out=spike-out/timers &
           if [ "$RUNNER_OS" = macOS ]; then

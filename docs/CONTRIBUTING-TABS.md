@@ -112,17 +112,17 @@ hooks `useStartScan`, `useRuns`, `useRun` and the store `useScanStore`.
 
 ## Database
 
-`crates/mynetdiag-store` holds the schema (DESIGN §5.5). A schema change is a new migration:
+`crates/lagtrail-store` holds the schema (DESIGN §5.5). A schema change is a new migration:
 
-1. `crates/mynetdiag-store/migrations/NNNN_<session>_<what>.sql` with the next free number;
+1. `crates/lagtrail-store/migrations/NNNN_<session>_<what>.sql` with the next free number;
 2. one line in `MIGRATIONS` (`src/migrations.rs`).
 
 Merged migrations are never edited. If two sessions picked the same number, the one merged last
 renumbers its file; the test `numbers_are_consecutive` catches it. Queries of one area go in a
 module of the store crate (like `runs.rs`), with tests on `Store::open_in_memory()`. The store
-does not depend on `mynetdiag-core`: it takes and returns rows, and JSON columns as text.
+does not depend on `lagtrail-core`: it takes and returns rows, and JSON columns as text.
 
-The real database (`mynetdiag.sqlite3` in the app's data folder) holds the user's network data.
+The real database (`lagtrail.sqlite3` in the app's data folder) holds the user's network data.
 Never commit it, a copy of it or anything read from it.
 
 ## Run the app
@@ -132,11 +132,11 @@ lock you out (ADR 015 §10):
 
 ```bash
 APPLE_SIGNING_IDENTITY=- npm run tauri -- build --debug --bundles app
-open -n --env MYNETDIAG_DATA_DIR="$PWD/target/dev-data" target/debug/bundle/macos/MyNetDiag.app
+open -n --env LAGTRAIL_DATA_DIR="$PWD/target/dev-data" target/debug/bundle/macos/Lagtrail.app
 ```
 
 Use `open` (not the binary), so macOS attributes permissions to the app (ADR 005). All builds share
-one bundle id: quit other MyNetDiag instances first. A second app on the same data folder exits at
+one bundle id: quit other Lagtrail instances first. A second app on the same data folder exits at
 once (a lock next to the database, ADR 019).
 The database holds real network data; `target/` is not committed.
 

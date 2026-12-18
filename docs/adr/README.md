@@ -33,3 +33,4 @@ Every non-trivial decision and every spike ends with a short record `NNN-title.m
 | [026](026-extended-dns-and-network-tests.md)     | Extended DNS and network tests                             | S21     |
 | [027](027-speed-and-bufferbloat.md)              | Speed test, latency under load and the speed monitors      | S22     |
 | [028](028-releases-and-updates.md)               | Releases, updates and the project website                  | S25     |
+| [029](029-application-name.md)                   | The application name, Lagtrail                             | S25     |

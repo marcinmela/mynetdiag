@@ -29,7 +29,7 @@ English is the default and fallback UI language.
 
 Option 2, with the following details:
 
-- **A new crate `mynetdiag-i18n`** (not on the list in PLAN.md §3, because the code is needed in the
+- **A new crate `lagtrail-i18n`** (not on the list in PLAN.md §3, because the code is needed in the
   Tauri app, the CLI, future reports and `xtask` at the same time). It contains the catalog, pack
   merging, language negotiation, a `Localizer` for texts produced by Rust, pseudo-localization and
   `.ftl` analysis.
@@ -72,6 +72,6 @@ Option 2, with the following details:
 ## Consequences
 
 - Adding a language requires no code changes (verified for `de`, see CHANGELOG S01).
-- Every change in `locales/` rebuilds `mynetdiag-i18n` and the app; this is cheap.
+- Every change in `locales/` rebuilds `lagtrail-i18n` and the app; this is cheap.
 - The duplicated TS/Rust logic must stay in sync; tests on both sides enforce this.
 - Locale-aware formatting of numbers and dates (`Intl`, later `icu4x` in Rust) is not part of S01.

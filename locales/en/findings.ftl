@@ -1,4 +1,4 @@
-# Findings of the diagnosis engine (mynetdiag-diagnosis, ADR 014), shared by the CLI and the app.
+# Findings of the diagnosis engine (lagtrail-diagnosis, ADR 014), shared by the CLI and the app.
 #
 # Each finding has a title and a "-detail" text. The detail may use the facts of the diagnosis as
 # variables, named as in the "diag-fact-" messages below (e.g. { $flow_dead }). Counts and hop

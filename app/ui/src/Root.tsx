@@ -7,7 +7,7 @@ import { I18nProvider, type CatalogSource } from './i18n';
 import { createQueryClient } from './state/queryClient';
 import { theme } from './theme';
 
-const colorSchemeManager = localStorageColorSchemeManager({ key: 'mynetdiag.color-scheme' });
+const colorSchemeManager = localStorageColorSchemeManager({ key: 'lagtrail.color-scheme' });
 
 /** Providers around the app; tests pass the bundled catalog and a fake backend. */
 export function Root({ source, backend }: { source: CatalogSource; backend: Backend }) {

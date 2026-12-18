@@ -1,5 +1,5 @@
 # Fault lab (DESIGN §16, ADR 012): builds the network namespaces of lab/ on a Linux runner,
-# applies each fault scenario and runs crates/mynetdiag-lab/tests/scenarios.rs (the scenarios)
+# applies each fault scenario and runs crates/lagtrail-lab/tests/scenarios.rs (the scenarios)
 # and tests/diagnosis.rs (the diagnosis engine's findings on them, S10) against it.
 # The lab needs root (sudo on the runner) and stays inside its own namespaces.
 name: Fault lab
@@ -43,11 +43,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Build the lab tests
-        run: cargo test -p mynetdiag-lab --locked --no-run
+        run: cargo test -p lagtrail-lab --locked --no-run
       - name: Run the lab tests
         env:
           # Keep the last lab for the status dump below.
-          MYNETDIAG_LAB_KEEP: '1'
+          LAGTRAIL_LAB_KEEP: '1'
         run: lab/run-tests.sh
       - name: Lab status (on failure)
         if: failure()

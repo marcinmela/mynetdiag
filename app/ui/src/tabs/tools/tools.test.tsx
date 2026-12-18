@@ -145,7 +145,7 @@ describe('ping', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Copy results' }));
     await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
     const text = writeText.mock.calls[0]![0];
-    expect(text).toContain('MyNetDiag · Ping · example.com (192.0.2.10)');
+    expect(text).toContain('Lagtrail · Ping · example.com (192.0.2.10)');
     expect(text).toContain('Stopped');
     expect(text).toContain('3: no answer');
     expect(text).toContain('Sent: 3, Answered: 2, Lost: 1');

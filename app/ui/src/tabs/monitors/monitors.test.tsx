@@ -132,7 +132,7 @@ async function openMonitors() {
 }
 
 beforeEach(() => {
-  localStorage.removeItem('mynetdiag.monitors');
+  localStorage.removeItem('lagtrail.monitors');
   useMonitorsStore.setState({
     selected: null,
     range: '6h',
@@ -326,7 +326,7 @@ describe('Monitors tab', () => {
     expect((max as HTMLInputElement).checked).toBe(false);
     fireEvent.click(max);
     await waitFor(() => expect((max as HTMLInputElement).checked).toBe(true));
-    expect(JSON.parse(localStorage.getItem('mynetdiag.monitors')!).state).toEqual({
+    expect(JSON.parse(localStorage.getItem('lagtrail.monitors')!).state).toEqual({
       showMax: true,
     });
   });

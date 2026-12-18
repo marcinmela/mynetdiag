@@ -33,7 +33,7 @@ Acceptance:
 
 ## Decisions
 
-### 1. One crate, pure: `mynetdiag-report`
+### 1. One crate, pure: `lagtrail-report`
 
 | Module      | Role                                                                              |
 | ----------- | --------------------------------------------------------------------------------- |
@@ -53,7 +53,7 @@ Acceptance:
   packs). Finding texts come from `findings.ftl`, and changes, conclusions and matrix rows from
   `comparisons.ftl`, so the report says what the tabs say. Report-only texts are in
   `reports.ftl` (`reports-doc-*`, `reports-request-*`, `reports-ticket-*`). The message ids of
-  changes and conclusions moved from the app to `mynetdiag_diagnosis::experiments::messages`, so
+  changes and conclusions moved from the app to `lagtrail_diagnosis::experiments::messages`, so
   the Comparisons tab and the report share one table.
 - **Which run is the evidence.** The newest run on the home network with the fault, else the
   newest run with the fault, else the newest usable run. Its findings fill "Evidence" and the
@@ -83,7 +83,7 @@ Acceptance:
     IPv4-mapped forms;
   - MACs: `aa:bb:…`, `aa-bb-…`, `aabb.ccdd.eeff`.
 
-  **Found by value:** what is [registered](../../crates/mynetdiag-report/src/anonymize.rs): the
+  **Found by value:** what is [registered](../../crates/lagtrail-report/src/anonymize.rs): the
   public address from the fingerprint, also in its dashed form (`203-0-113-7` inside a reverse DNS
   name), and the computer's own global addresses (the `local_addr` of its probes, for IPv6).
   SSIDs are registered too once the fingerprint has them (S20).
@@ -120,16 +120,16 @@ Acceptance:
   file system and no package manager. `cargo tree` shows no network crate under `typst`
   (no `ureq`, `reqwest`, `hyper` or TLS).
 - **Fonts:** Libertinus Serif (regular, bold, italic) and DejaVu Sans Mono are compiled in. They
-  are copied from `typst-assets` 0.15.1 into `crates/mynetdiag-report/fonts/` with their licences
+  are copied from `typst-assets` 0.15.1 into `crates/lagtrail-report/fonts/` with their licences
   (OFL 1.1, the DejaVu licence). No system font is read, so a report looks the same everywhere.
   The `fonts` feature of `typst-assets` would compile in all 31 files, about 8 MB more.
-- **No date, author or computer name** in the PDF's metadata; the creator is "MyNetDiag".
+- **No date, author or computer name** in the PDF's metadata; the creator is "Lagtrail".
 - **Measured on this Mac (arm64, release, LTO, `codegen-units = 1`):**
 
   | Build                                                                 | Binary  | Stripped    |
   | --------------------------------------------------------------------- | ------- | ----------- |
-  | `mynetdiag-app` before S19                                            | 14.9 MB | 12.4 MB     |
-  | `mynetdiag-app` with S19                                              | 50.8 MB | 43.3 MB     |
+  | `lagtrail-app` before S19                                             | 14.9 MB | 12.4 MB     |
+  | `lagtrail-app` with S19                                               | 50.8 MB | 43.3 MB     |
   | Spike: Typst, the four fonts and a minimal world (empty Rust: 0.5 MB) | —       | 30.8 MB     |
   | Spike with the `fonts` feature instead                                | —       | about 39 MB |
   - The template passes only the language subtag to Typst, plus the region when there is one
@@ -159,7 +159,7 @@ Acceptance:
 
 | Entry              | What                                                                                                                                                                                                                 |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `manifest.json`    | format `mynetdiag-evidence-bundle`, version 1, app and version, when, language, the anonymisation options and how many values of each class were replaced, every other file with its size and SHA-256                |
+| `manifest.json`    | format `lagtrail-evidence-bundle`, version 1, app and version, when, language, the anonymisation options and how many values of each class were replaced, every other file with its size and SHA-256                 |
 | `report.json`      | the document (§1): what an import shows                                                                                                                                                                              |
 | `report.html`      | self-contained, with no script or external resource, and a CSP that forbids both                                                                                                                                     |
 | `report.md`        | GitHub-flavoured Markdown                                                                                                                                                                                            |
@@ -171,10 +171,10 @@ Acceptance:
   from the computer: no owner, no path, no user name. The same report gives the same bytes, and a
   test checks it.
 - **NDJSON and S17.** The bundle's raw data uses S17's export format (ADR 022) and its writer,
-  `mynetdiag_core::export::JsonWriter`: the same header line (`format` `mynetdiag-export`,
+  `lagtrail_core::export::JsonWriter`: the same header line (`format` `lagtrail-export`,
   version 1, `contents` `report-runs`), then records with a `type`. A run here is a `reportRun`
   record, not S17's `run`, `result` and `finding` records: it carries what the report used (the
-  experiment's letter, the change, the verdict and the scan report as `mynetdiag scan --json`
+  experiment's letter, the change, the verdict and the scan report as `lagtrail scan --json`
   prints it), not the stored rows. A new record type does not change the format's version. A test
   checks the header.
 - **Reading is display only** (DESIGN §15):
@@ -194,7 +194,7 @@ Acceptance:
   - `reports_preview`: the document and the ticket text for a stored run, an experiment or the
     demo, in the chosen language and with the chosen anonymisation;
   - `reports_save`: PDF, HTML, Markdown or the bundle, to a file picked in the system's save
-    dialog. The suggested name is `mynetdiag-report-<date>`, in Downloads;
+    dialog. The suggested name is `lagtrail-report-<date>`, in Downloads;
   - `reports_import`: opens a bundle picked in the system's open dialog.
 - **Dialogs:** `tauri-plugin-dialog` 2.9 (MIT/Apache-2.0), called from Rust only. No JavaScript
   permission of the plugin is granted, so the WebView cannot open dialogs or read files itself.

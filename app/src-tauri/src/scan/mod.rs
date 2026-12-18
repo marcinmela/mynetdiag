@@ -2,7 +2,7 @@
 //!
 //! One scan at a time. [`Scans`] owns the state of the current run; events announce changes and
 //! `scan_status` reads the state, so a window that missed an event catches up. The run itself
-//! is `mynetdiag_core::scan::run` on the engine thread (ADR 009), with the network change
+//! is `lagtrail_core::scan::run` on the engine thread (ADR 009), with the network change
 //! watcher bridged in (ADR 013). When it ends, the report and its diagnosis (ADR 014) go to the
 //! database in one transaction.
 
@@ -11,13 +11,13 @@ pub mod persist;
 use std::sync::{Arc, Mutex};
 use std::time::SystemTime;
 
-use mynetdiag_core::changes;
-use mynetdiag_core::fingerprint::Fingerprint;
-use mynetdiag_core::scan::{self, Progress, ScanOptions, ScanOutcome, ScanReport, SystemEnv};
-use mynetdiag_core::suite::{self, DnsCheckTargets, QuickScanTargets, Suite, SuiteId};
-use mynetdiag_diagnosis::{Finding, FindingId, Level, messages};
-use mynetdiag_probe::CancellationToken;
-use mynetdiag_store::{NewRun, RunId, RunState, RunSummary};
+use lagtrail_core::changes;
+use lagtrail_core::fingerprint::Fingerprint;
+use lagtrail_core::scan::{self, Progress, ScanOptions, ScanOutcome, ScanReport, SystemEnv};
+use lagtrail_core::suite::{self, DnsCheckTargets, QuickScanTargets, Suite, SuiteId};
+use lagtrail_diagnosis::{Finding, FindingId, Level, messages};
+use lagtrail_probe::CancellationToken;
+use lagtrail_store::{NewRun, RunId, RunState, RunSummary};
 use serde::Serialize;
 
 use crate::db::Db;
@@ -149,7 +149,7 @@ impl RunListItem {
 pub struct RunDetail {
     #[serde(flatten)]
     pub summary: RunListItem,
-    /// The report as `mynetdiag scan --json` prints it; `None` if the run did not finish.
+    /// The report as `lagtrail scan --json` prints it; `None` if the run did not finish.
     pub report: Option<ScanReport>,
     pub findings: Vec<Finding>,
     /// Index of the main finding in `findings`.
@@ -347,7 +347,7 @@ impl Scans {
                 .permissions
                 .record_local_network(local.local_network, Source::Scan);
         }
-        let diagnosis = mynetdiag_diagnosis::diagnose(&report);
+        let diagnosis = lagtrail_diagnosis::diagnose(&report);
         let saved = match persist::to_rows(&report, &diagnosis, SystemTime::now()) {
             Ok(rows) => self
                 .inner
@@ -413,7 +413,7 @@ impl Scans {
         })
     }
 
-    pub fn runs(&self, limit: u32) -> mynetdiag_store::Result<Vec<RunListItem>> {
+    pub fn runs(&self, limit: u32) -> lagtrail_store::Result<Vec<RunListItem>> {
         Ok(self
             .inner
             .db

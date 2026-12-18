@@ -6,14 +6,14 @@
 use std::net::IpAddr;
 use std::time::Duration;
 
-use mynetdiag_core::fingerprint::{Fingerprint, LocalFingerprint};
-use mynetdiag_core::scan::{ScanReport, Series, SkipReason, StepResult, StepStatus};
-use mynetdiag_core::suite::{Probe, StepKind, Target};
-use mynetdiag_diagnosis::{Finding, FindingId, Kind, Level, Segment, messages};
-use mynetdiag_platform::local::LocalSnapshot;
-use mynetdiag_platform::local::interfaces::{Duplex, InterfaceKind};
-use mynetdiag_probe::{ProbeResult, ProbeStatus};
-use mynetdiag_store::RunId;
+use lagtrail_core::fingerprint::{Fingerprint, LocalFingerprint};
+use lagtrail_core::scan::{ScanReport, Series, SkipReason, StepResult, StepStatus};
+use lagtrail_core::suite::{Probe, StepKind, Target};
+use lagtrail_diagnosis::{Finding, FindingId, Kind, Level, Segment, messages};
+use lagtrail_platform::local::LocalSnapshot;
+use lagtrail_platform::local::interfaces::{Duplex, InterfaceKind};
+use lagtrail_probe::{ProbeResult, ProbeStatus};
+use lagtrail_store::RunId;
 use serde::Serialize;
 
 use crate::commands::connection::{Current, NetworkView, gateway};
@@ -291,7 +291,7 @@ pub fn summarize(
         same_network: l.report.fingerprint.as_ref().and_then(|scanned| {
             gateway(fingerprint)?;
             gateway(scanned)?;
-            Some(mynetdiag_core::network::same_network(fingerprint, scanned))
+            Some(lagtrail_core::network::same_network(fingerprint, scanned))
         }),
     });
     let main = last.and_then(|l| {

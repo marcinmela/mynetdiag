@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MyNetDiag",
+  "productName": "Lagtrail",
   "version": "0.1.0",
-  "identifier": "org.mynetdiag.desktop",
+  "identifier": "org.lagtrail.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "MyNetDiag",
+        "title": "Lagtrail",
         "width": 1200,
         "height": 800,
         "minWidth": 900,
@@ -40,9 +40,9 @@
     "active": true,
     "targets": "all",
     "category": "Utility",
-    "publisher": "MyNetDiag contributors",
-    "copyright": "MyNetDiag contributors, MIT OR Apache-2.0",
-    "homepage": "https://github.com/marcinmela/mynetdiag",
+    "publisher": "Lagtrail contributors",
+    "copyright": "Lagtrail contributors, MIT OR Apache-2.0",
+    "homepage": "https://github.com/marcinmela/lagtrail",
     "license": "MIT OR Apache-2.0",
     "shortDescription": "Internet connection diagnostics and monitoring",
     "icon": [

@@ -113,7 +113,7 @@ monitors-gap-network-change = The network changed
 monitors-gap-metered = Metered connection
 monitors-gap-offline = Offline
 monitors-gap-paused = Paused by you
-monitors-gap-not-running = MyNetDiag was not running
+monitors-gap-not-running = Lagtrail was not running
 monitors-gap-load = A speed test was running
 
 ## Editor

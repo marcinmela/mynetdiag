@@ -1,5 +1,5 @@
 // The Connection tab on a fake backend. The snapshot is written by hand with documentation
-// addresses and the synthetic LAN placeholders (ADR 007); never paste `mynetdiag local --json`.
+// addresses and the synthetic LAN placeholders (ADR 007); never paste `lagtrail local --json`.
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { fakeBackend, type FakeBackend, type PermissionsStatus } from '../../api';

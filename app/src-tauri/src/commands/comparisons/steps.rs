@@ -10,11 +10,11 @@ use std::sync::mpsc::RecvTimeoutError;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use mynetdiag_core::fingerprint::Fingerprint;
-use mynetdiag_diagnosis::experiments::{self, Change, Check, Expect, NetworkRelation};
-use mynetdiag_platform::local::events::Watcher;
-use mynetdiag_platform::local::interfaces::InterfaceKind;
-use mynetdiag_store::{ExperimentId, RunId};
+use lagtrail_core::fingerprint::Fingerprint;
+use lagtrail_diagnosis::experiments::{self, Change, Check, Expect, NetworkRelation};
+use lagtrail_platform::local::events::Watcher;
+use lagtrail_platform::local::interfaces::InterfaceKind;
+use lagtrail_store::{ExperimentId, RunId};
 use serde::Serialize;
 use std::net::IpAddr;
 
@@ -430,7 +430,7 @@ mod tests {
     use std::cell::Cell;
     use std::sync::Mutex as StdMutex;
 
-    use mynetdiag_diagnosis::fixture;
+    use lagtrail_diagnosis::fixture;
 
     use super::*;
     use crate::events::testing::recording_bus;

@@ -8,7 +8,7 @@
 
 ## Context
 
-S17 completes milestone M3 ("MyNetDiag can run in the background for weeks and shows the connection
+S17 completes milestone M3 ("Lagtrail can run in the background for weeks and shows the connection
 quality history"). Its scope:
 
 - CSV and JSON/NDJSON export (§12.2);
@@ -49,7 +49,7 @@ annotations as events (editing JSON text in place).
 
 ### 2. Alerts: per-minute hysteresis on measured minutes
 
-`mynetdiag_core::monitor::alerts` is a pure state machine plus `evaluate(store, now)`.
+`lagtrail_core::monitor::alerts` is a pure state machine plus `evaluate(store, now)`.
 
 - **Metrics**, per minute of raw samples:
   - `failures`: timeouts and errors, % of the minute's measured probes (skipped and blocked probes
@@ -78,7 +78,7 @@ annotations as events (editing JSON text in place).
 - **A synthetic database** (`--monitors-seed-week`) runs no writer, so it never notifies or scans.
 
 **System notifications on macOS use `UNUserNotificationCenter`**
-(`mynetdiag_platform::notify`), not `tauri-plugin-notification`. On macOS the plugin goes through
+(`lagtrail_platform::notify`), not `tauri-plugin-notification`. On macOS the plugin goes through
 the deprecated `NSUserNotification` (`mac-notification-sys`) and drops its result: on macOS 27 no
 banner appeared and nothing reported an error. `UNUserNotificationCenter` asks for permission on
 the first alert (the system's prompt), and a delegate asks for banners also while the app is in
@@ -91,7 +91,7 @@ clearing; otherwise it is S16's quick look at the last minutes.
 
 ### 3. Export: a module of the core, streamed from the database
 
-`mynetdiag_core::export` writes to any `impl Write`; the store has no serde and `mynetdiag-report`
+`lagtrail_core::export` writes to any `impl Write`; the store has no serde and `lagtrail-report`
 is S19's, so the core is the shared place S19's evidence bundle can call. The app writes the file
 from the database (`commands/export.rs`); data never passes through the UI (a week of raw samples
 is about half a million rows, 32 MB of CSV).
@@ -117,7 +117,7 @@ is about half a million rows, 32 MB of CSV).
 **NDJSON** (`.ndjson`) and **JSON** (`.json`): the format for import and for S19's bundle.
 
 - NDJSON is one object per line. The first line is the header:
-  `{"type":"header","format":"mynetdiag-export","version":1,"contents":…,"from":…,"to":…,"created":…,"app":"0.1.0"}`.
+  `{"type":"header","format":"lagtrail-export","version":1,"contents":…,"from":…,"to":…,"created":…,"app":"0.1.0"}`.
 - JSON is one document with the same objects: `{"header":{…},"records":[…]}`.
 - Every record has a `type`. Field names are camelCase, times Unix milliseconds, JSON columns
   embedded as JSON (not as strings):
@@ -163,9 +163,9 @@ exports).
   _Rejected:_ redrawing the page through SVG `foreignObject` on a canvas (canvases such as charts do
   not serialise, fonts and styles must be inlined, and WebKit may taint the canvas). This is the
   app's only `unsafe` code, so the app crate's lint is `unsafe_code = "deny"` (not the workspace's
-  `forbid`) with one module allowed, as in `mynetdiag-platform`. Windows and Linux return
+  `forbid`) with one module allowed, as in `lagtrail-platform`. Windows and Linux return
   `not-supported` until stage 7 (WebView2 has `CapturePreview`, WebKitGTK `get_snapshot`).
-- **The stamp:** the tab's name, "MyNetDiag", the date and the network's name (when the user named
+- **The stamp:** the tab's name, "Lagtrail", the date and the network's name (when the user named
   it) in the bottom right corner, fixed over the content, so it is in the picture wherever the tab
   is scrolled.
 - **Hide IP and MAC addresses** (on by default): IPv4, IPv6 and MAC addresses are **replaced with
@@ -176,7 +176,7 @@ exports).
 - **Only the visible part** is captured, not a whole scrolled page.
 
 **Shared with S19:** the list of what counts as an identifier is the UI's own
-(`components/export/mask.ts`). S19 owns per-field anonymisation of reports in `mynetdiag-report`;
+(`components/export/mask.ts`). S19 owns per-field anonymisation of reports in `lagtrail-report`;
 the two lists should be unified later (a follow-up noted in the PR).
 
 ### 7. History and events tab
@@ -202,7 +202,7 @@ is left for later).
 
 ## Consequences
 
-- **S19** can write its bundle's data with `mynetdiag_core::export` (NDJSON format above) and reuse
+- **S19** can write its bundle's data with `lagtrail_core::export` (NDJSON format above) and reuse
   `export_save_image`/the dialog pattern. If it needs a migration, it takes 0004.
 - **S20, S21, S22** add their metrics to `alerts::Metric` (RSSI, DNS protocols, bufferbloat) and
   their texts.

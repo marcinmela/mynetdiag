@@ -1,8 +1,8 @@
 //! Synthetic values only (ADR 007).
 
-use mynetdiag_core::wifi::{History, SignalPoint, WifiRead};
-use mynetdiag_platform::permissions::PermissionState;
-use mynetdiag_platform::wifi::{Band, WifiConnection};
+use lagtrail_core::wifi::{History, SignalPoint, WifiRead};
+use lagtrail_platform::permissions::PermissionState;
+use lagtrail_platform::wifi::{Band, WifiConnection};
 
 use super::*;
 

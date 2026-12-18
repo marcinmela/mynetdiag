@@ -14,9 +14,9 @@
 
 use std::time::Duration;
 
-use mynetdiag_probe::dig::Transport;
-use mynetdiag_probe::http_timing::HttpMethod;
-use mynetdiag_store::Store;
+use lagtrail_probe::dig::Transport;
+use lagtrail_probe::http_timing::HttpMethod;
+use lagtrail_store::Store;
 use serde_json::{Value, json};
 
 use super::probes::split_server_port;
@@ -130,7 +130,7 @@ pub fn monitor_for(request: &ToolRequest) -> Result<(&'static str, Value, Durati
 #[derive(Debug)]
 pub enum SaveError {
     Unsupported(Unsupported),
-    Storage(mynetdiag_store::Error),
+    Storage(lagtrail_store::Error),
 }
 
 /// Inserts a paused monitor for `request` and returns its id. `interval` defaults to the
@@ -145,7 +145,7 @@ pub fn save(
     let interval_ms = i64::try_from(interval.as_millis()).unwrap_or(i64::MAX);
     let row = store
         .create_monitor(
-            &mynetdiag_store::NewMonitor {
+            &lagtrail_store::NewMonitor {
                 name: "",
                 kind,
                 config: &config.to_string(),
@@ -160,7 +160,7 @@ pub fn save(
 
 #[cfg(test)]
 mod tests {
-    use mynetdiag_probe::DnsRecordType;
+    use lagtrail_probe::DnsRecordType;
 
     use super::*;
 
@@ -250,7 +250,7 @@ mod tests {
         assert_eq!(config["protocol"], "dot");
         assert_eq!(config["tlsName"], "dns.example.com");
         assert!(
-            mynetdiag_core::monitor::config::MonitorConfig::from_json(&config.to_string()).is_ok()
+            lagtrail_core::monitor::config::MonitorConfig::from_json(&config.to_string()).is_ok()
         );
         let mut doh = dns("192.0.2.53", Transport::Doh);
         if let ToolRequest::Dns { doh_path, .. } = &mut doh {
@@ -259,7 +259,7 @@ mod tests {
         let config = monitor_for(&doh).unwrap().1;
         assert_eq!(config["dohPath"], "/resolve");
         assert!(
-            mynetdiag_core::monitor::config::MonitorConfig::from_json(&config.to_string()).is_ok()
+            lagtrail_core::monitor::config::MonitorConfig::from_json(&config.to_string()).is_ok()
         );
     }
 
@@ -318,7 +318,7 @@ mod tests {
         assert_eq!((kind.as_str(), interval), ("publicIp", 600_000));
         // The scheduler can read what was saved, with its kind and interval limits (S15).
         for m in store.monitors().unwrap() {
-            let config = mynetdiag_core::monitor::MonitorConfig::from_json(&m.config).unwrap();
+            let config = lagtrail_core::monitor::MonitorConfig::from_json(&m.config).unwrap();
             assert_eq!(config.kind(), m.kind);
             assert!(m.name.is_empty(), "named automatically by the Monitors tab");
             config

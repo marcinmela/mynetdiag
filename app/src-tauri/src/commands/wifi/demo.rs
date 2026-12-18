@@ -2,11 +2,9 @@
 //! computer's radio, so it can be developed and pictured without the real network. The names are
 //! `ExampleNet-5G`, `ExampleNet` and `Neighbour-n`; the access points are RFC 7042 addresses.
 
-use mynetdiag_core::wifi::{self, Environment};
-use mynetdiag_platform::permissions::PermissionState;
-use mynetdiag_platform::wifi::{
-    Band, NearbyNetwork, Security, Standard, WifiConnection, parse_mac,
-};
+use lagtrail_core::wifi::{self, Environment};
+use lagtrail_platform::permissions::PermissionState;
+use lagtrail_platform::wifi::{Band, NearbyNetwork, Security, Standard, WifiConnection, parse_mac};
 
 use super::{ConnectionView, WifiStatusView};
 use crate::monitors::seed_wifi::ACCESS_POINTS;

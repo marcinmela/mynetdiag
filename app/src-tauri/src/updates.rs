@@ -30,7 +30,7 @@ use crate::state::AppState;
 /// first (docs/RELEASING.md, "Renaming").
 macro_rules! repository {
     () => {
-        "marcinmela/mynetdiag"
+        "marcinmela/lagtrail"
     };
 }
 
@@ -179,21 +179,21 @@ fn info(update: &Update) -> UpdateInfo {
     }
 }
 
-pub fn read_settings(store: &mynetdiag_store::Store) -> UpdateSettings {
+pub fn read_settings(store: &lagtrail_store::Store) -> UpdateSettings {
     UpdateSettings::from_json(store.kv_get(SETTINGS_KEY).ok().flatten().as_deref())
 }
 
 pub fn write_settings(
-    store: &mynetdiag_store::Store,
+    store: &lagtrail_store::Store,
     settings: &UpdateSettings,
-) -> mynetdiag_store::Result<()> {
+) -> lagtrail_store::Result<()> {
     store.kv_set(
         SETTINGS_KEY,
         &serde_json::to_string(settings).expect("settings serialize"),
     )
 }
 
-pub fn read_last_check(store: &mynetdiag_store::Store) -> Option<LastCheck> {
+pub fn read_last_check(store: &lagtrail_store::Store) -> Option<LastCheck> {
     store
         .kv_get(LAST_CHECK_KEY)
         .ok()
@@ -201,7 +201,7 @@ pub fn read_last_check(store: &mynetdiag_store::Store) -> Option<LastCheck> {
         .and_then(|t| serde_json::from_str(&t).ok())
 }
 
-fn write_last_check(store: &mynetdiag_store::Store, last: &LastCheck) {
+fn write_last_check(store: &lagtrail_store::Store, last: &LastCheck) {
     let text = serde_json::to_string(last).expect("last check serializes");
     if let Err(e) = store.kv_set(LAST_CHECK_KEY, &text) {
         eprintln!("updates: {e}");
@@ -342,11 +342,11 @@ pub fn setup<R: Runtime>(app: &AppHandle<R>) {
 
 fn notify<R: Runtime>(app: &AppHandle<R>, version: &str) {
     let l10n = app.state::<AppState>().localizer();
-    let mut args = mynetdiag_i18n::FluentArgs::new();
+    let mut args = lagtrail_i18n::FluentArgs::new();
     args.set("version", version.to_owned());
     let title = l10n.format("settings-updates-notification-title", Some(&args));
     let body = l10n.format("settings-updates-notification-body", Some(&args));
-    crate::monitors::notify::show_with_id(app, format!("mynetdiag-update-{version}"), title, body);
+    crate::monitors::notify::show_with_id(app, format!("lagtrail-update-{version}"), title, body);
 }
 
 #[cfg(test)]
@@ -430,7 +430,7 @@ mod tests {
 
     #[test]
     fn settings_and_the_last_check_are_kept_in_the_store() {
-        let store = mynetdiag_store::Store::open_in_memory().unwrap();
+        let store = lagtrail_store::Store::open_in_memory().unwrap();
         assert_eq!(read_settings(&store), UpdateSettings::default());
         assert_eq!(read_last_check(&store), None);
         let s = UpdateSettings {
@@ -573,7 +573,7 @@ mod tests {
         assert!(!found.signature.is_empty());
         assert_eq!(
             info(&found).notes.as_deref(),
-            Some("https://github.com/example/mynetdiag/releases/tag/v1.3.0-beta.1")
+            Some("https://github.com/example/lagtrail/releases/tag/v1.3.0-beta.1")
         );
         assert_eq!(info(&found).date.as_deref(), Some("2026-12-18T10:00:00Z"));
 

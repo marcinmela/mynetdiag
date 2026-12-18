@@ -23,7 +23,7 @@ interface OverviewNetwork {
 
 /**
  * "Screenshot of this tab" at the bottom of the sidebar (DESIGN §12.3): the visible tab as one
- * image with the date, the network's name and "MyNetDiag", optionally with addresses hidden.
+ * image with the date, the network's name and "Lagtrail", optionally with addresses hidden.
  */
 export function CaptureButton() {
   const t = useT();

@@ -13,10 +13,10 @@ traceroute on Windows (R1) and ICMP without root on Linux distributions (R9).
 
 ## How it was checked
 
-`crates/mynetdiag-probe/examples/capabilities` prints a matrix for one OS:
+`crates/lagtrail-probe/examples/capabilities` prints a matrix for one OS:
 
 ```sh
-cargo run -p mynetdiag-probe --example capabilities -- --target 1.1.1.1
+cargo run -p lagtrail-probe --example capabilities -- --target 1.1.1.1
 ```
 
 | Check               | What it does                                                                                                                                                       |
@@ -101,7 +101,7 @@ Notes:
 
 ## Decision
 
-**Unprivileged probes in the core** (`mynetdiag-probe`, S05 and S07):
+**Unprivileged probes in the core** (`lagtrail-probe`, S05 and S07):
 
 | OS      | ICMP echo                                         | ICMP errors for TTL-limited UDP/TCP probes                                                                                                                               |
 | ------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -137,7 +137,7 @@ raw sockets for reliable loss direction (R4), ICMP echo on Linux systems that bl
 (as an alternative to the sysctl), and per-flow traceroute on Windows if both unprivileged paths
 above fail.
 
-**`unsafe` code.** Windows probes call IP Helper and Winsock through FFI. `mynetdiag-probe`
+**`unsafe` code.** Windows probes call IP Helper and Winsock through FFI. `lagtrail-probe`
 therefore uses its own lint table with `unsafe_code = "deny"` instead of the workspace's `forbid`;
 only modules with an explicit `#[allow(unsafe_code)]` and a `SAFETY:` comment on each block may use
 it (`examples/capabilities/windows.rs` and, since S05, `src/sys/windows.rs`). macOS and Linux probes stay safe Rust (`socket2`,

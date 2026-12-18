@@ -1,6 +1,6 @@
-# Translating MyNetDiag
+# Translating Lagtrail
 
-MyNetDiag uses the [Fluent](https://projectfluent.org/) format (`.ftl`). English is the default and
+Lagtrail uses the [Fluent](https://projectfluent.org/) format (`.ftl`). English is the default and
 fallback language: any text missing from a translation appears in English. This means a partial
 translation works right away. Technical details: [ADR 001](adr/001-translations.md).
 
@@ -93,9 +93,9 @@ English and Polish). From then on, `i18n check` in CI reports an error for every
 You can also try a translation in the installed app, without compiling:
 
 1. Open **Settings → Translation packs** and copy the folder path. By default:
-   - macOS: `~/Library/Application Support/org.mynetdiag.desktop/translations/`
-   - Windows: `%APPDATA%\org.mynetdiag.desktop\translations\`
-   - Linux: `~/.local/share/org.mynetdiag.desktop/translations/`
+   - macOS: `~/Library/Application Support/org.lagtrail.desktop/translations/`
+   - Windows: `%APPDATA%\org.lagtrail.desktop\translations\`
+   - Linux: `~/.local/share/org.lagtrail.desktop/translations/`
 2. Put a folder named after the language code there, e.g. `de/`, with `.ftl` files (it may contain
    only some of the files and only some of the messages).
 3. Optionally add `de/language.toml`:

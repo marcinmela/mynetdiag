@@ -4,11 +4,11 @@
 use std::net::IpAddr;
 use std::time::Duration;
 
-use mynetdiag_core::fingerprint::{Lookup, PublicFingerprint};
-use mynetdiag_probe::dig::{DigFlags, DigRecord, DigResult, Transport};
-use mynetdiag_probe::http_timing::{HttpError, HttpResult};
-use mynetdiag_probe::trace::{HopVerdict, PathTrace};
-use mynetdiag_probe::{ProbeResult, ProbeStatus};
+use lagtrail_core::fingerprint::{Lookup, PublicFingerprint};
+use lagtrail_probe::dig::{DigFlags, DigRecord, DigResult, Transport};
+use lagtrail_probe::http_timing::{HttpError, HttpResult};
+use lagtrail_probe::trace::{HopVerdict, PathTrace};
+use lagtrail_probe::{ProbeResult, ProbeStatus};
 use serde::Serialize;
 
 pub fn ms(d: Duration) -> f64 {
@@ -55,7 +55,7 @@ pub struct Sample {
 impl Sample {
     pub fn of(seq: u32, result: &ProbeResult) -> Sample {
         let from = match &result.reply {
-            Some(mynetdiag_probe::Reply::IcmpEcho { from, .. }) => Some(*from),
+            Some(lagtrail_probe::Reply::IcmpEcho { from, .. }) => Some(*from),
             _ => result.icmp.and_then(|i| i.from),
         };
         Sample {
@@ -435,7 +435,7 @@ impl WhoamiResult {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mynetdiag_probe::{ErrorCode, SkipReason};
+    use lagtrail_probe::{ErrorCode, SkipReason};
 
     fn sample(seq: u32, status: ProbeStatus, rtt: Option<f64>, late: Option<f64>) -> Sample {
         Sample {

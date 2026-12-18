@@ -19,9 +19,9 @@ a name stick, without deciding how S15 tags runs and samples.
 
 ## Decisions
 
-### 1. Recognizing a network (`mynetdiag_core::network`)
+### 1. Recognizing a network (`lagtrail_core::network`)
 
-[`agreement(a, b)`](../../crates/mynetdiag-core/src/network.rs) compares two fingerprints:
+[`agreement(a, b)`](../../crates/lagtrail-core/src/network.rs) compares two fingerprints:
 
 - **The gateway address must be equal.** Without a gateway (offline, or a tunnel without a next
   hop) a network cannot be recognized, and the UI does not offer a name.
@@ -49,7 +49,7 @@ _Rejected:_
 - The public address or AS as a required part: they need lookups, and the Connection tab sends
   nothing.
 
-### 2. Storing names (`mynetdiag-store::networks`)
+### 2. Storing names (`lagtrail-store::networks`)
 
 - The existing `network` table (`label`, `fingerprint`, `first_seen`) is enough: **no migration**.
   S15 is likely to add the next migrations, and a migration of S12 would only add a renumbering.
@@ -68,8 +68,8 @@ _Rejected:_
 - The public address, its AS and the first public hop come from the newest stored scan **on the
   same network** (decision 1), with the scan's time shown. The tab never runs the lookups itself
   (DESIGN §15); without a scan it says that a quick scan finds them.
-- `snapshot` and `fingerprint` reach the UI as the JSON of `mynetdiag local --json` and
-  `mynetdiag scan --json` (snake_case), typed in `tabs/connection/types.ts`.
+- `snapshot` and `fingerprint` reach the UI as the JSON of `lagtrail local --json` and
+  `lagtrail scan --json` (snake_case), typed in `tabs/connection/types.ts`.
 - Everything of S06 is shown: interfaces (relevant ones by default, as `Interface::is_relevant`;
   a switch shows all), the default route and other connections, DNS resolvers, VPN tunnels and
   services, proxy, the routing table and the counters with UDP/TCP statistics (folded). Sections
@@ -158,7 +158,7 @@ placeholder numbers (DESIGN §5.3):
   on `scanFinished`, the no-scan and other-network states, Polish; the chart option (gaps, no
   sampling, no animation, typed arrays); the Connection tab's fingerprint, interfaces, DNS, VPN
   and proxy, permissions, naming and renaming, a network without a gateway, Polish.
-- **Live, macOS 27** (ad-hoc signed debug bundle opened with `open`, its own `MYNETDIAG_DATA_DIR`,
+- **Live, macOS 27** (ad-hoc signed debug bundle opened with `open`, its own `LAGTRAIL_DATA_DIR`,
   in Polish, 2026-12-13). No values are recorded here.
   - Before any scan, the Overview showed the network chip (unnamed, cable, speed), "No scan yet",
     grey boxes and "—" in the tiles.

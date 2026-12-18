@@ -1,4 +1,4 @@
-use mynetdiag_diagnosis::experiments::{ConclusionId, NetworkRelation, Verdict};
+use lagtrail_diagnosis::experiments::{ConclusionId, NetworkRelation, Verdict};
 
 use super::*;
 use crate::commands::comparisons::demo;
@@ -129,11 +129,11 @@ fn every_id_is_distinct_and_changes_round_trip_through_labels() {
 fn suggestions_while_the_fault_is_there() {
     // The first two runs of the demo: the fault over cable, then over Wi-Fi.
     let full = demo();
-    let experiment = mynetdiag_diagnosis::fixture::original_experiment();
+    let experiment = lagtrail_diagnosis::fixture::original_experiment();
     let details: Vec<RunDetail> = experiment.runs[..1]
         .iter()
         .map(|r| {
-            let d = mynetdiag_diagnosis::diagnose(&r.report);
+            let d = lagtrail_diagnosis::diagnose(&r.report);
             RunDetail {
                 summary: crate::scan::RunListItem {
                     id: 1,
@@ -173,7 +173,7 @@ fn suggestions_while_the_fault_is_there() {
 }
 
 /// The UI tests render the page from this file: it pins the Rust ↔ TypeScript contract.
-/// Regenerate with `UPDATE_DEMO_VIEW=1 cargo test -p mynetdiag-app comparisons_demo_view_json`,
+/// Regenerate with `UPDATE_DEMO_VIEW=1 cargo test -p lagtrail-app comparisons_demo_view_json`,
 /// then `npm run format`.
 #[test]
 fn comparisons_demo_view_json_matches_the_committed_file() {
@@ -186,6 +186,6 @@ fn comparisons_demo_view_json_matches_the_committed_file() {
     let committed: serde_json::Value = serde_json::from_str(&committed).unwrap_or_default();
     assert!(
         committed == view,
-        "regenerate: UPDATE_DEMO_VIEW=1 cargo test -p mynetdiag-app comparisons_demo_view_json"
+        "regenerate: UPDATE_DEMO_VIEW=1 cargo test -p lagtrail-app comparisons_demo_view_json"
     );
 }

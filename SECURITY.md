@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-MyNetDiag has not been released yet. Only the current `main` branch is supported, and fixes land
+Lagtrail has not been released yet. Only the current `main` branch is supported, and fixes land
 there.
 
 ## Reporting a vulnerability
@@ -10,9 +10,9 @@ there.
 Please do not open a public issue, pull request or discussion for a security problem.
 
 Report it privately through GitHub instead: open the
-[Security tab](https://github.com/marcinmela/mynetdiag/security) and choose **Report a
+[Security tab](https://github.com/marcinmela/lagtrail/security) and choose **Report a
 vulnerability**, or use
-[this direct link](https://github.com/marcinmela/mynetdiag/security/advisories/new). Only the
+[this direct link](https://github.com/marcinmela/lagtrail/security/advisories/new). Only the
 maintainer can see the report.
 
 A useful report includes:

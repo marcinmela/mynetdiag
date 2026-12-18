@@ -49,7 +49,7 @@ const TARGETS: &[(&str, &[&str])] = &[
 ];
 
 /// The file names the release workflow gives the updater bundles (it renames macOS's
-/// `MyNetDiag.app.tar.gz`, which carries no version).
+/// `Lagtrail.app.tar.gz`, which carries no version).
 pub fn targets_for(file: &str) -> Option<&'static [&'static str]> {
     TARGETS
         .iter()
@@ -364,7 +364,7 @@ fn append(path: &Path, text: &str) -> Result<(), String> {
 mod tests {
     use super::*;
 
-    const REPO: &str = "example/mynetdiag";
+    const REPO: &str = "example/lagtrail";
 
     fn write(dir: &Path, name: &str, text: &str) {
         std::fs::write(dir.join(name), text).unwrap();
@@ -451,19 +451,19 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         for (file, sig) in [
             (
-                "MyNetDiag_1.3.0-beta.1_universal.app.tar.gz",
+                "Lagtrail_1.3.0-beta.1_universal.app.tar.gz",
                 Some("c2lnLW1hYw=="),
             ),
             (
-                "MyNetDiag_1.3.0-beta.1_x64-setup.exe",
+                "Lagtrail_1.3.0-beta.1_x64-setup.exe",
                 Some("c2lnLW5zaXM=\n"),
             ),
             (
-                "MyNetDiag_1.3.0-beta.1_amd64.AppImage",
+                "Lagtrail_1.3.0-beta.1_amd64.AppImage",
                 Some("c2lnLWFwcGltYWdl"),
             ),
-            ("MyNetDiag_1.3.0-beta.1_amd64.deb", Some("c2lnLWRlYg==")),
-            ("MyNetDiag_1.3.0-beta.1_universal.dmg", None),
+            ("Lagtrail_1.3.0-beta.1_amd64.deb", Some("c2lnLWRlYg==")),
+            ("Lagtrail_1.3.0-beta.1_universal.dmg", None),
         ] {
             write(dir.path(), file, "bundle");
             if let Some(sig) = sig {
@@ -481,7 +481,7 @@ mod tests {
         assert_eq!(m["pub_date"], "2026-12-18T10:00:00Z");
         assert_eq!(
             m["notes"],
-            "https://github.com/example/mynetdiag/releases/tag/v1.3.0-beta.1"
+            "https://github.com/example/lagtrail/releases/tag/v1.3.0-beta.1"
         );
         let platforms = m["platforms"].as_object().unwrap();
         let keys: Vec<&str> = platforms.keys().map(String::as_str).collect();
@@ -500,7 +500,7 @@ mod tests {
         );
         assert_eq!(
             platforms["darwin-x86_64"]["url"],
-            "https://github.com/example/mynetdiag/releases/download/v1.3.0-beta.1/MyNetDiag_1.3.0-beta.1_universal.app.tar.gz"
+            "https://github.com/example/lagtrail/releases/download/v1.3.0-beta.1/Lagtrail_1.3.0-beta.1_universal.app.tar.gz"
         );
         assert_eq!(platforms["windows-x86_64"]["signature"], "c2lnLW5zaXM=");
         // A .deb follows the package manager; the .dmg is not an update bundle.
@@ -521,7 +521,7 @@ mod tests {
     #[test]
     fn a_manifest_needs_signed_bundles_and_valid_inputs() {
         let empty = tempfile::tempdir().unwrap();
-        write(empty.path(), "MyNetDiag_1.0.0_universal.dmg", "x");
+        write(empty.path(), "Lagtrail_1.0.0_universal.dmg", "x");
         assert!(
             manifest(empty.path(), "v1.0.0", REPO, "2026-12-18T10:00:00Z")
                 .unwrap_err()

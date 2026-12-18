@@ -3,7 +3,7 @@
 
 use std::sync::Arc;
 
-use mynetdiag_core::speed::{self as core_speed, Options, Origin, ThreadTransfers};
+use lagtrail_core::speed::{self as core_speed, Options, Origin, ThreadTransfers};
 
 use super::probes::{Failure, resolve};
 use super::request::ToolRequest;

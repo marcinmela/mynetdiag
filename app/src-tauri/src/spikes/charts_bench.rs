@@ -1,7 +1,7 @@
 //! SPIKE (S04, risk R6): window and commands for the ECharts benchmark page.
 //!
 //! Started with `--spike=charts-bench`. Opens `spikes/charts-bench.html` (a separate Vite
-//! entry, built only with `MYNETDIAG_SPIKES=1`) in its own window labelled `spike-bench`.
+//! entry, built only with `LAGTRAIL_SPIKES=1`) in its own window labelled `spike-bench`.
 //! The page runs the benchmark by itself, writes its results through `spike_bench_write`
 //! and quits through `spike_bench_exit`. The two commands are granted at run time to that
 //! window only. A watchdog quits with code 3 if the page never finishes.

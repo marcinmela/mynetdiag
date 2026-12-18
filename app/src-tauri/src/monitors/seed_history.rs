@@ -5,8 +5,8 @@
 //! rule's minutes are counted, and the alerts the same rule would raise without hysteresis
 //! (raise and clear after one minute) are counted next to those it raises with it.
 
-use mynetdiag_core::monitor::alerts::{self, AlertState, Rule, minute_values};
-use mynetdiag_store::{MonitorId, NewAlertRule, NewAnnotation, Store};
+use lagtrail_core::monitor::alerts::{self, AlertState, Rule, minute_values};
+use lagtrail_store::{MonitorId, NewAlertRule, NewAnnotation, Store};
 
 const MINUTE: i64 = 60_000;
 const HOUR: i64 = 60 * MINUTE;
@@ -63,7 +63,7 @@ pub fn seed(
     from: i64,
     now: i64,
     dns_incident: &(i64, i64),
-) -> mynetdiag_store::Result<Vec<RuleReplay>> {
+) -> lagtrail_store::Result<Vec<RuleReplay>> {
     let mut replays = Vec::new();
     let mut rule_ids = Vec::new();
     for &(label, index, metric, threshold, trigger, clear) in RULES {

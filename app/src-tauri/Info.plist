@@ -9,10 +9,10 @@
 <plist version="1.0">
 <dict>
   <key>NSLocalNetworkUsageDescription</key>
-  <string>MyNetDiag tests your router and other devices on your local network to find where connection problems come from.</string>
+  <string>Lagtrail tests your router and other devices on your local network to find where connection problems come from.</string>
   <key>NSLocationUsageDescription</key>
-  <string>macOS shows the Wi-Fi network name and access point only to apps with location access. MyNetDiag does not use your location.</string>
+  <string>macOS shows the Wi-Fi network name and access point only to apps with location access. Lagtrail does not use your location.</string>
   <key>NSLocationWhenInUseUsageDescription</key>
-  <string>macOS shows the Wi-Fi network name and access point only to apps with location access. MyNetDiag does not use your location.</string>
+  <string>macOS shows the Wi-Fi network name and access point only to apps with location access. Lagtrail does not use your location.</string>
 </dict>
 </plist>

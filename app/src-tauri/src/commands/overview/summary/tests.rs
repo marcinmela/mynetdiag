@@ -9,7 +9,7 @@ fn fixture() -> ScanReport {
 
 fn last() -> LastRun {
     let report = fixture();
-    let diagnosis = mynetdiag_diagnosis::diagnose(&report);
+    let diagnosis = lagtrail_diagnosis::diagnose(&report);
     LastRun {
         id: 7,
         started: unix_ms(report.started_at),

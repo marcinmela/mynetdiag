@@ -3,14 +3,14 @@
 // current and the tests here render it, so the two stay in step.
 import type { OutcomeKind, RunId } from '../../api';
 
-/** `mynetdiag_diagnosis::Level`. */
+/** `lagtrail_diagnosis::Level`. */
 export type Level = 'certain' | 'strong' | 'circumstantial' | 'cannot_determine';
 
-/** `mynetdiag_diagnosis::Segment`. */
+/** `lagtrail_diagnosis::Segment`. */
 export type Segment =
   'computer' | 'local_link' | 'router_lan' | 'router_wan_nat' | 'isp' | 'internet' | 'services';
 
-/** `mynetdiag_diagnosis::Kind`. */
+/** `lagtrail_diagnosis::Kind`. */
 export type FindingKind = 'problem' | 'location' | 'note' | 'warning' | 'healthy';
 
 /** `view::Arg`: counts as numbers, everything else formatted. */
@@ -30,7 +30,7 @@ export interface NextStep {
   experiment: boolean;
 }
 
-/** `view::FindingView`. Message ids come from Rust (`mynetdiag_diagnosis::messages`). */
+/** `view::FindingView`. Message ids come from Rust (`lagtrail_diagnosis::messages`). */
 export interface FindingView {
   id: string;
   kind: FindingKind;
@@ -69,13 +69,13 @@ export interface WizardStep {
   state: StepState;
 }
 
-/** `mynetdiag_probe::flow::Attempt`. */
+/** `lagtrail_probe::flow::Attempt`. */
 export type Attempt = 'answered' | 'late' | 'lost' | 'rejected' | 'not_measured';
 
-/** `mynetdiag_probe::flow::FlowVerdict`. */
+/** `lagtrail_probe::flow::FlowVerdict`. */
 export type FlowVerdict = 'alive' | 'dead' | 'mixed' | 'insufficient';
 
-/** `mynetdiag_probe::flow::GroupVerdict`. */
+/** `lagtrail_probe::flow::GroupVerdict`. */
 export type GroupVerdict =
   'no_loss' | 'random_loss' | 'flow_dependent' | 'all_flows_dead' | 'inconclusive';
 
@@ -120,7 +120,7 @@ export interface FlowTest {
   initial: number;
 }
 
-/** `mynetdiag_probe::dig::Transport`. */
+/** `lagtrail_probe::dig::Transport`. */
 export type DnsTransport = 'udp' | 'tcp' | 'dot' | 'doh' | 'doq';
 
 /** `dns_tests::TransportView`. */
@@ -191,7 +191,7 @@ export interface NetTests {
   } | null;
 }
 
-/** `mynetdiag_platform::local::interfaces::InterfaceKind`. */
+/** `lagtrail_platform::local::interfaces::InterfaceKind`. */
 export type InterfaceKind =
   | 'ethernet'
   | 'wifi'

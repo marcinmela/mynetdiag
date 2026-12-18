@@ -181,7 +181,7 @@ describe('History tab', () => {
 
   it('exports the events through Rust', async () => {
     const backend = backendWith({
-      export_data: () => ({ fileName: 'mynetdiag-timeline.csv', records: 4, bytes: 400 }),
+      export_data: () => ({ fileName: 'lagtrail-timeline.csv', records: 4, bytes: 400 }),
     });
     render(<Root source={source()} backend={backend} />);
     await openHistory();

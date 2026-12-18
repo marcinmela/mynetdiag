@@ -1,7 +1,7 @@
-# Command-line version (mynetdiag-cli).
+# Command-line version (lagtrail-cli).
 
 cli-usage =
-    Usage: mynetdiag <command> [options]
+    Usage: lagtrail <command> [options]
 
     Commands:
       local    Show the local connection: interfaces, routes, DNS, proxy, VPN, counters and permissions.
@@ -51,7 +51,7 @@ cli-permission-not-required = not needed on this system
 cli-permission-unknown = could not be determined
 cli-permission-not-checked = not checked
 
-## "mynetdiag local"
+## "lagtrail local"
 
 cli-local-title = { -app-name }: local connection
 cli-local-unsupported = not available on this system yet
@@ -97,7 +97,7 @@ cli-local-permission-local-network = Local network: { $state }
 cli-local-permission-icmp = Ping without administrator rights: { $state }
 cli-local-permission-cli = On macOS, the command-line tool gets these permissions from the app it runs in, such as the terminal, not from { -app-name }.
 
-## "mynetdiag local --watch"
+## "lagtrail local --watch"
 
 cli-watch-started = Watching for network changes ({ $source }). Press Ctrl+C to stop.
 cli-watch-source-route-socket = notified by the system
@@ -112,7 +112,7 @@ cli-event-addresses = { $interface }: addresses changed.
 cli-event-dns = The DNS servers changed.
 cli-event-local-network = Local network permission: { $state }
 
-## "mynetdiag scan"
+## "lagtrail scan"
 
 cli-scan-title = { -app-name }: Quick scan
 cli-scan-progress-fingerprint = Reading the network fingerprint…

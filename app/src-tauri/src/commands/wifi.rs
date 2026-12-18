@@ -16,11 +16,11 @@
 
 use std::time::Duration;
 
-use mynetdiag_core::monitor::MonitorConfig;
-use mynetdiag_core::wifi::{self, Environment, History, Quality, StoredSample, WifiRead};
-use mynetdiag_platform::permissions::{self as platform_permissions, PermissionState};
-use mynetdiag_platform::wifi::{Band, NearbyNetwork, Security, Standard, WifiConnection};
-use mynetdiag_store::MonitorId;
+use lagtrail_core::monitor::MonitorConfig;
+use lagtrail_core::wifi::{self, Environment, History, Quality, StoredSample, WifiRead};
+use lagtrail_platform::permissions::{self as platform_permissions, PermissionState};
+use lagtrail_platform::wifi::{Band, NearbyNetwork, Security, Standard, WifiConnection};
+use lagtrail_store::MonitorId;
 use serde::Serialize;
 use tauri::{AppHandle, State};
 
@@ -66,7 +66,7 @@ impl ConnectionView {
         ConnectionView {
             interface: c.interface.clone(),
             ssid: c.ssid_text(),
-            bssid: c.bssid.map(mynetdiag_platform::wifi::format_mac),
+            bssid: c.bssid.map(lagtrail_platform::wifi::format_mac),
             rssi_dbm: c.rssi_dbm,
             noise_dbm: c.noise_dbm,
             snr_db: snr,
@@ -178,14 +178,14 @@ pub async fn wifi_status(
     } else {
         tauri::async_runtime::spawn_blocking(move || {
             let read = wifi::read();
-            let route = mynetdiag_platform::local::interfaces::read()
+            let route = lagtrail_platform::local::interfaces::read()
                 .1
                 .map(|r| r.interface);
             status_of(
                 &read,
                 location,
                 route.as_deref(),
-                mynetdiag_platform::report::in_app_bundle(),
+                lagtrail_platform::report::in_app_bundle(),
             )
         })
         .await
@@ -322,7 +322,7 @@ pub async fn wifi_scan(state: State<'_, AppState>) -> CommandResult<ScanView> {
     }
     let task = tauri::async_runtime::spawn_blocking(
         || -> Result<(Vec<NearbyNetwork>, WifiRead), String> {
-            let found = mynetdiag_platform::wifi::scan().map_err(|e| e.to_string())?;
+            let found = lagtrail_platform::wifi::scan().map_err(|e| e.to_string())?;
             Ok((found, wifi::read()))
         },
     );

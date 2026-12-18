@@ -11,7 +11,7 @@
 use std::future::Future;
 use std::pin::Pin;
 
-use mynetdiag_probe::Prober;
+use lagtrail_probe::Prober;
 use tokio::sync::mpsc::{UnboundedSender, unbounded_channel};
 
 type Job = Box<dyn FnOnce(Prober) -> Pin<Box<dyn Future<Output = ()>>> + Send>;

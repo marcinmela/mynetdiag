@@ -1,7 +1,7 @@
-use mynetdiag_core::scan::{Invalidation, ScanOutcome};
-use mynetdiag_diagnosis::{FindingId, Kind, Level, Next, Segment};
-use mynetdiag_probe::flow::{Attempt, GroupVerdict};
-use mynetdiag_store::RunId;
+use lagtrail_core::scan::{Invalidation, ScanOutcome};
+use lagtrail_diagnosis::{FindingId, Kind, Level, Next, Segment};
+use lagtrail_probe::flow::{Attempt, GroupVerdict};
+use lagtrail_store::RunId;
 
 use super::*;
 use crate::commands::diagnostics::demo_report;
@@ -150,7 +150,7 @@ fn demo_wizard_reaches_the_experiments() {
 
 /// The UI tests render the page from this file: it pins the Rust ↔ TypeScript contract. The
 /// comparison is of JSON values, so Prettier may format the file. Regenerate with
-/// `UPDATE_DEMO_VIEW=1 cargo test -p mynetdiag-app demo_view_json`, then `npm run format`.
+/// `UPDATE_DEMO_VIEW=1 cargo test -p lagtrail-app demo_view_json`, then `npm run format`.
 #[test]
 fn demo_view_json_matches_the_committed_file() {
     let view = serde_json::to_value(demo_view()).unwrap();
@@ -162,7 +162,7 @@ fn demo_view_json_matches_the_committed_file() {
     let committed: serde_json::Value = serde_json::from_str(&committed).unwrap_or_default();
     assert!(
         committed == view,
-        "regenerate: UPDATE_DEMO_VIEW=1 cargo test -p mynetdiag-app demo_view_json"
+        "regenerate: UPDATE_DEMO_VIEW=1 cargo test -p lagtrail-app demo_view_json"
     );
 }
 
@@ -247,7 +247,7 @@ fn a_cut_short_run_is_partial_and_steps_that_did_not_run_say_why() {
             step.step.kind,
             StepKind::DeadFlowPath { .. } | StepKind::LossDirection
         ) {
-            step.status = StepStatus::Skipped(mynetdiag_core::scan::SkipReason::NoDeadFlows);
+            step.status = StepStatus::Skipped(lagtrail_core::scan::SkipReason::NoDeadFlows);
             step.result = None;
         }
     }
