@@ -4,6 +4,13 @@ Session notes (docs/PLAN.md, definition of done). Newest first.
 
 ## [Unreleased]
 
+### Dependency updates (2026-12-26)
+
+- **Four Dependabot pull requests in one** (#38, #40, #42, #43): `tauri` 2.13.1 with
+  `tauri-runtime-wry` 2.14, `tokio` 1.55, `zip` 9.10, `libc`, `base64` 0.23 in the probe crate (the
+  app already used it), `rustls-platform-verifier` 0.7 (fixes for Windows; the incompatible change
+  is for Android only) and eight npm packages, among them `vite` 8.4.4. No code changes.
+
 ### One command menu: build, install, uninstall, release (2026-12-24)
 
 - **`mise.toml`** (ADR 030): `mise run setup`, `dev`, `build`, `check`, `install`, `uninstall`,
